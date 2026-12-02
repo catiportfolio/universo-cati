@@ -354,27 +354,51 @@
 
   /* ---------- vistas en crema: campañas, muro de fotos, abuelo y Crónica ---------- */
   var COLORES_LLUVIA = ["#f39cc6", "#ff7cc0", "#a9bdf5", "#8fd3ec", "#d2a8f2", "#ffc0df", "#f5b800", "#7dd8b4"];
-  function lluviaSobre(el) {
-    if (calma) return;
-    var mr = el.getBoundingClientRect();
-    for (var k = 0; k < 150; k++) {
-      var e = document.createElement("span"), t = 6 + Math.random() * 12, c = COLORES_LLUVIA[k % COLORES_LLUVIA.length];
-      e.className = "gota"; e.style.width = e.style.height = t + "px"; e.style.background = c; e.style.boxShadow = "0 0 8px " + c;
-      e.style.left = (mr.left - 40 + Math.random() * (mr.width + 80)) + "px"; e.style.top = "-30px";
-      (el.closest("dialog") || document.body).append(e);
-      e.animate([{ transform: "translate(0,0)", opacity: 0 }, { opacity: 1, offset: .1 }, { transform: "translate(" + ((Math.random() - .5) * 80) + "px," + (innerHeight + 60) + "px) rotate(" + (Math.random() * 540) + "deg)", opacity: .2 }],
-        { duration: 1200 + Math.random() * 1000, delay: Math.random() * 1000, easing: "cubic-bezier(.35,.1,.6,1)", fill: "backwards" }).onfinish = (function (x) { return function () { x.remove(); }; })(e);
+  // ovnis que llegan, prenden la luz y dejan caer las fotos
+  var OVNI_SVG = '<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M42 34 C 44 -6, 116 -6, 118 34" fill="rgba(200,240,255,.6)" stroke="#3b0b3f" stroke-width="3"/><ellipse cx="80" cy="40" rx="76" ry="17" fill="#f6efe4" stroke="#3b0b3f" stroke-width="3"/><circle class="luz" cx="36" cy="43" r="5"/><circle class="luz l2" cx="80" cy="49" r="5"/><circle class="luz l3" cx="124" cy="43" r="5"/></svg>';
+  var ovnisActivos = [];
+  function ovnisSobre(el, cuantos) {
+    ovnisActivos.forEach(function (o) { o.remove(); }); ovnisActivos = [];
+    var mr = el.getBoundingClientRect(), capa = el.closest("dialog") || document.body;
+    var arriba = Math.max(mr.top, 70) + 10, abajo = Math.min(mr.bottom, innerHeight), puntos = [];
+    var ancho = Math.min(150, mr.width / 4);
+    for (var i = 0; i < cuantos; i++) {
+      var cx = mr.left + mr.width * (i + .5) / cuantos;
+      var o = h("div", { class: "ovni-reparto", "aria-hidden": "true" });
+      o.innerHTML = '<div class="haz"></div>' + OVNI_SVG;
+      o.style.left = (cx - ancho / 2) + "px"; o.style.top = (arriba - ancho * .22) + "px"; o.style.width = ancho + "px";
+      o.firstChild.style.height = Math.max(120, abajo - arriba) + "px";
+      capa.append(o); ovnisActivos.push(o);
+      puntos.push({ x: cx, y: arriba + ancho * .2 });
+      if (calma) { o.classList.add("luz-on"); continue; }
+      var lado = i % 2 ? 1 : -1;
+      o.animate([{ transform: "translate(" + (lado * 70) + "vw,-30px) rotate(" + (lado * 18) + "deg)" }, { transform: "translate(0,6px) rotate(" + (-lado * 4) + "deg)", offset: .8 }, { transform: "none" }],
+        { duration: 700, delay: i * 120, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
+      (function (o, i) {
+        setTimeout(function () { o.classList.add("luz-on"); }, 650 + i * 120);
+        setTimeout(function () { o.classList.remove("luz-on"); }, 3200 + i * 120);
+        setTimeout(function () {
+          o.animate([{ transform: "none", opacity: 1 }, { transform: "translate(0,-40vh) scale(.5)", opacity: 0 }], { duration: 600, easing: "cubic-bezier(.6,0,.8,.4)", fill: "forwards" }).onfinish = function () { o.remove(); };
+        }, 3500 + i * 120);
+      })(o, i);
     }
+    return puntos;
   }
-  function caer(d, i, r, base) {
-    if (calma) return;
-    d.animate([{ transform: "translateY(-70px) rotate(" + (r * 3) + "deg) scale(.3)", opacity: 0, filter: "brightness(2.2)" },
-      { transform: "translateY(6px) rotate(" + r + "deg) scale(1.06)", opacity: 1, filter: "brightness(1.2)", offset: .7 },
+  // cada foto baja desde el ovni más cercano, por el rayo de luz
+  function caerDesde(d, i, r, puntos) {
+    if (calma || !puntos || !puntos.length) return;
+    var rc = d.getBoundingClientRect(), cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2, o = puntos[0];
+    puntos.forEach(function (p) { if (Math.abs(p.x - cx) < Math.abs(o.x - cx)) o = p; });
+    var dx = o.x - cx, dy = o.y - cy;
+    d.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(.12) rotate(0deg)", opacity: 0, filter: "brightness(2.4)" },
+      { transform: "translate(" + dx * .6 + "px," + dy * .55 + "px) scale(.45) rotate(" + (r / 2) + "deg)", opacity: 1, filter: "brightness(1.8)", offset: .35 },
+      { transform: "translate(0,6px) rotate(" + r + "deg) scale(1.04)", filter: "brightness(1.1)", offset: .85 },
       { transform: "rotate(" + r + "deg)", opacity: 1, filter: "brightness(1)" }],
-      { duration: 650, delay: (base || 500) + i * 110, easing: "cubic-bezier(.2,.8,.3,1.2)", fill: "backwards" });
+      { duration: 1100, delay: 750 + i * 140, easing: "cubic-bezier(.3,.6,.3,1)", fill: "backwards" });
   }
   function abrirDialogo(d) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0; }
   document.querySelectorAll("[data-cerrar]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
+  ["campana", "mundo"].forEach(function (id) { document.getElementById(id).addEventListener("close", function () { ovnisActivos.forEach(function (o) { o.remove(); }); ovnisActivos = []; }); });
 
   // visor de fotos grande
   var visor = document.getElementById("visor"), vimg = document.getElementById("visor-img"), vlista = [], vpos = 0, vantes = null;
@@ -428,7 +452,7 @@
     campG = id;
     campDlg.querySelectorAll(".chip,.pal").forEach(function (e) { e.classList.toggle("on", e.dataset.g === id); });
     document.getElementById("campana-grupo").textContent = "✦ " + g.nombre + " ✦";
-    lluviaSobre(campMesa);
+    var puntos = ovnisSobre(campMesa, 3);
     Array.prototype.slice.call(campMesa.children).forEach(function (c) { var a = c.animate([{ opacity: 1 }, { opacity: 0, transform: c.style.transform + " translateY(-60px) scale(.6)" }], { duration: 280, easing: "ease-in" }); a.onfinish = function () { c.remove(); }; });
     var fotos = g.fotos || [], notas = g.notas || [], pocas = fotos.length <= 2;
     var lista = fotos.map(function (f, i) { return { src: f, alt: notas[i] || g.nombre }; });
@@ -441,7 +465,7 @@
       d.style.zIndex = 10 + i; d.style.transform = "rotate(" + L[3] + "deg)";
       d.addEventListener("click", function () { visorEn(campDlg); abrirVisor(lista, i); });
       d.addEventListener("keydown", function (e) { if (e.key === "Enter") { visorEn(campDlg); abrirVisor(lista, i); } });
-      campMesa.append(d); caer(d, i, L[3]);
+      campMesa.append(d); caerDesde(d, i, L[3], puntos);
     });
   }
 
@@ -453,6 +477,7 @@
     var fotos = [];
     s.items.forEach(function (t) { [t.imagen].concat(t.galeria || []).forEach(function (f) { f = safeUrl(typeof f === "string" ? f : f && f.foto); if (f && fotos.indexOf(f) < 0) fotos.push(f); }); });
     fotos = mezclar(fotos);
+    var puntos = ovnisSobre(muro, window.innerWidth < 700 ? 2 : 4);
     var lista = fotos.map(function (f, i) { return { src: f, alt: s.titulo + ", foto " + (i + 1) }; });
     var cols = fotos.length <= 4 ? 4 : 5, filas = Math.ceil(fotos.length / cols);
     muro.style.setProperty("--filas", filas);
@@ -466,9 +491,8 @@
       d.style.left = x + "%"; d.style.top = y + "%"; d.style.width = ancho + "%"; d.style.zIndex = 10 + k; d.style.transform = "rotate(" + r.toFixed(1) + "deg)";
       d.addEventListener("click", function () { visorEn(mundoDlg); abrirVisor(lista, k); });
       d.addEventListener("keydown", function (e) { if (e.key === "Enter") { visorEn(mundoDlg); abrirVisor(lista, k); } });
-      muro.append(d); caer(d, k, r, 900);
+      muro.append(d); caerDesde(d, k, r, puntos);
     });
-    setTimeout(function () { lluviaSobre(muro); }, calma ? 0 : 600);
   }
   document.getElementById("mundo-lluvia").addEventListener("click", function () { if (muroS) armarMuro(muroS); });
 
@@ -551,7 +575,7 @@
       var cartel = h("span", { class: "cartel-nave c" + i }), el = h("div", { class: "nave-cartel" }, cartel, h("span", { class: "soga" }));
       el.insertAdjacentHTML("beforeend", NAVE); cartel.style.setProperty("--c", COL[i]);
       convoy.append(el);
-      return { el: el, cartel: cartel, fuente: f, x: -400 - i * 520, vel: 70 + i * 12, amp: 16 + i * 6, frec: .006 + i * .0015, fase: i * 2, banda: i };
+      return { el: el, cartel: cartel, fuente: f, x: -300 - i * 420, vel: 165 + i * 18, amp: 16 + i * 6, frec: .006 + i * .0015, fase: i * 2, banda: i };
     });
     function texto(n) { var src = document.querySelector("[data-bind='" + n.fuente + "']"); n.cartel.textContent = src && !src.hidden ? src.textContent : ""; n.el.hidden = !n.cartel.textContent; }
     naves.forEach(texto);
@@ -568,7 +592,7 @@
       if (!document.hidden) naves.forEach(function (n) {
         n.x += n.vel * dt;
         var ancho = n.el.offsetWidth;
-        if (n.x > W + 40) { n.x = -ancho - 60 - Math.random() * 260; texto(n); }
+        if (n.x > W + 40) { n.x = -ancho - 40 - Math.random() * 160; texto(n); }
         var y = (alto / 3) * n.banda + 8 + n.amp * Math.sin(n.x * n.frec + n.fase);
         var incl = Math.cos(n.x * n.frec + n.fase) * n.amp * n.frec * 40;
         n.el.style.transform = "translate(" + n.x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + incl.toFixed(1) + "deg)";

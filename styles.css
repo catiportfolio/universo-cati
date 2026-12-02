@@ -651,3 +651,10 @@ dialog::backdrop { background: rgba(59, 11, 63, .55); backdrop-filter: blur(4px)
 .cartel-nave.c2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(20px, 2.2vw, 28px); color: var(--pink); padding: 4px 16px; }
 .alien, .globo { z-index: 3; }
 @media (max-width: 700px) { .cartel-nave { white-space: normal; max-width: 62vw; } .hero.con-naves .pista-naves { height: 280px; } .nave-cartel svg { width: 70px; } }
+
+/* ovnis que dejan caer las fotos */
+.ovni-reparto { position: fixed; z-index: 60; pointer-events: none; }
+.ovni-reparto svg { position: relative; z-index: 2; width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 14px rgba(59, 11, 63, .25)); animation: flota-alien 2.4s ease-in-out infinite; }
+.ovni-reparto .haz { position: absolute; z-index: 1; left: 18%; right: 18%; top: 55%; transform-origin: 50% 0; scale: 1 0; opacity: 0; transition: scale .5s ease-out, opacity .5s;
+  background: linear-gradient(to bottom, rgba(255, 246, 190, .85), rgba(255, 220, 240, .35) 60%, rgba(255, 255, 255, 0)); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.ovni-reparto.luz-on .haz { scale: 1 1; opacity: 1; }
