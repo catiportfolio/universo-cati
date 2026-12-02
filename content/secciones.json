@@ -1,0 +1,61 @@
+{
+  "secciones": [
+    {
+      "titulo": "Originales",
+      "bajada": "Historias de mi familia, contadas por mí.",
+      "trabajos": [
+        {
+          "titulo": "Mi abuelo vio un ovni",
+          "tipo": "Documental corto · YouTube",
+          "anio": "",
+          "etiqueta": "134 mil vistas",
+          "descripcion": "Mi abuelo cuenta a cámara la noche en que vio un ovni en nuestro pueblo de Santa Cruz. Lo filmé y lo subí a mi canal.",
+          "imagen": "",
+          "link": "",
+          "textoLink": "Ver en YouTube"
+        },
+        {
+          "titulo": "Cati en Crónica",
+          "tipo": "Entrevista · TV",
+          "anio": "",
+          "etiqueta": "Prensa",
+          "descripcion": "Me entrevistaron en Crónica para hablar del video de mi abuelo y del ovni.",
+          "imagen": "",
+          "link": "",
+          "textoLink": "Ver la entrevista"
+        }
+      ]
+    },
+    {
+      "titulo": "Campañas que todavía no existen",
+      "bajada": "Ideas de campañas que estoy esperando hacer realidad.",
+      "trabajos": []
+    },
+    {
+      "titulo": "Fotografía",
+      "bajada": "Lo que veo cuando tengo una cámara en la mano.",
+      "trabajos": []
+    },
+    {
+      "titulo": "Fotos editadas",
+      "bajada": "",
+      "trabajos": []
+    },
+    {
+      "titulo": "Frente a cámara",
+      "bajada": "Cuando la foto soy yo.",
+      "trabajos": [
+        {
+          "titulo": "Flash",
+          "tipo": "Modelo · Foto analógica",
+          "anio": "",
+          "etiqueta": "",
+          "descripcion": "",
+          "imagen": "/images/cati-flash.jpg",
+          "link": "",
+          "textoLink": ""
+        }
+      ]
+    }
+  ]
+}
