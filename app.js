@@ -207,7 +207,7 @@
   var mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!calma && mouse) {
     // polvo de hada que sigue al mouse
-    var COLORES = ["#ec4f9c", "#f7a8cb", "#fbd5e5", "#ff7ab8"];
+    var COLORES = ["#ff1f8e", "#ff7cc0", "#ffc0df", "#ff4fa8"];
     var ultimo = 0;
     document.addEventListener("pointermove", function (e) {
       var ahora = performance.now();
