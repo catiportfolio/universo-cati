@@ -59,6 +59,16 @@
         <svg class="b1"><use href="#chispa"/></svg><svg class="b2"><use href="#chispa"/></svg><svg class="b3"><use href="#chispa"/></svg><svg class="b4"><use href="#chispa"/></svg><svg class="b5"><use href="#chispa"/></svg><svg class="b6"><use href="#chispa"/></svg><svg class="b7"><use href="#chispa"/></svg>
       </div>
 
+      <!-- Cati extraterrestre -->
+      <button class="alien" id="alien" type="button" aria-label="Cati, la extraterrestre. Tocala para que haga algo">
+        <span class="alien-cuerpo">
+          <img src="/images/personaje/cati-alien.webp" alt="" width="760" height="878">
+          <span class="antena-luz a1" aria-hidden="true"></span><span class="antena-luz a2" aria-hidden="true"></span>
+        </span>
+        <span class="estela" aria-hidden="true"></span>
+      </button>
+      <p class="globo" id="globo" role="status" aria-live="polite"></p>
+
       <div class="hero-text">
         <p class="etiqueta">bienvenidx al universo de</p>
         <h1 id="hero-nombre" class="giant" data-bind="nombre">Cati</h1>
@@ -127,6 +137,7 @@
       <img class="planeta p-contacto" src="/images/planetas/lila.webp" alt="" aria-hidden="true" width="520" height="520">
       <div class="gutter contact-inner">
         <h2 id="contacto-titulo" class="contact-title">¿Hacemos algo juntxs?</h2>
+        <div class="asomada" aria-hidden="true"><img src="/images/personaje/cati-alien-cabeza.webp" alt="" width="360" height="361"><span class="globo-chico">¡escribime!</span></div>
         <ul class="contact-list" id="contact-list"></ul>
       </div>
     </section>
@@ -142,8 +153,13 @@
     <div id="ficha-body"></div>
   </dialog>
 
-  <button class="ovni-volador" id="ovni-volador" type="button" aria-label="Un ovni: tocalo para leer la historia del abuelo" hidden>
-    <svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="42" rx="56" ry="14" fill="#f6efe4" stroke="#17120f" stroke-width="3"/><path d="M34 38 C 36 8, 84 8, 86 38" fill="#ffc0df" stroke="#17120f" stroke-width="3"/><circle cx="30" cy="44" r="4" fill="#ff1f8e"/><circle cx="60" cy="48" r="4" fill="#ff1f8e"/><circle cx="90" cy="44" r="4" fill="#ff1f8e"/></svg>
+  <button class="ovni-volador" id="ovni-volador" type="button" aria-label="Cati maneja un ovni: tocalo para leer la historia del abuelo" hidden>
+    <img class="piloto" src="/images/personaje/cati-alien-cabeza.webp" alt="" width="360" height="361">
+    <svg viewBox="0 0 160 70" aria-hidden="true">
+      <path d="M42 34 C 44 -6, 116 -6, 118 34" fill="rgba(200,240,255,.35)" stroke="#3b0b3f" stroke-width="3"/>
+      <ellipse cx="80" cy="40" rx="76" ry="17" fill="#f6efe4" stroke="#3b0b3f" stroke-width="3"/>
+      <circle cx="36" cy="43" r="5" fill="#ff1f8e"/><circle cx="80" cy="49" r="5" fill="#ffd84d"/><circle cx="124" cy="43" r="5" fill="#ff1f8e"/>
+    </svg>
   </button>
 
   <dialog id="historia" class="historia" aria-labelledby="historia-titulo">

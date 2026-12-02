@@ -81,6 +81,12 @@ collections:
               - { label: Título, name: titulo, widget: string }
               - { label: Dato, name: dato, widget: string }
           - { label: Palabras de la cinta rosa, name: temas, widget: list, hint: "Separalas con comas." }
+          - label: Frases de la extraterrestre
+            name: frasesPersonaje
+            widget: list
+            required: false
+            field: { label: Frase, name: frase, widget: string }
+            hint: "Lo que dice Cati extraterrestre en el globito cuando la tocan. La primera es el saludo."
           - { label: Mail, name: mail, widget: string, required: false }
           - { label: Teléfono, name: telefono, widget: string, required: false }
           - { label: Instagram (link), name: instagram, widget: string, required: false }

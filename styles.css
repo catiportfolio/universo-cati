@@ -139,6 +139,62 @@ a { color: inherit; }
 .bajar span { animation: baja 1.6s ease-in-out infinite; }
 @keyframes baja { 50% { transform: translateY(4px); } }
 
+/* ---------- Cati extraterrestre ---------- */
+.alien { all: unset; cursor: pointer; position: absolute; z-index: 1; right: 3%; top: 4%; width: min(27vw, 360px); }
+.alien:focus-visible { outline: 3px dashed var(--texto); outline-offset: 6px; border-radius: 20px; }
+.alien-cuerpo { position: relative; display: block; transform-origin: 50% 70%; rotate: var(--lean, 0deg); transition: rotate .4s ease-out; animation: flota-alien 4.5s ease-in-out infinite; }
+.alien-cuerpo img { display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, .55)) drop-shadow(0 10px 30px rgba(194, 0, 107, .35)); }
+@keyframes flota-alien { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
+.antena-luz { position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 246, 176, .95), rgba(255, 216, 77, .5) 40%, transparent 70%); animation: antena 1.6s ease-in-out infinite; }
+.antena-luz.a1 { left: 46.5%; top: 2.6%; }
+.antena-luz.a2 { left: 70.5%; top: 5.2%; animation-delay: .8s; }
+@keyframes antena { 0%, 100% { scale: .6; opacity: .5; } 50% { scale: 1.5; opacity: 1; } }
+.estela { position: absolute; left: 22%; right: 22%; bottom: -4%; height: 18%; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .9), rgba(255, 216, 77, .5) 35%, rgba(255, 31, 142, .2) 60%, transparent 72%);
+  filter: blur(6px); animation: estela 4.5s ease-in-out infinite; }
+@keyframes estela { 0%, 100% { opacity: .9; scale: 1; } 50% { opacity: .5; scale: .8 1.2; } }
+/* llegada y cosas divertidas */
+.alien.llega { animation: llega 1.6s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes llega { from { transform: translate(60vw, -40vh) rotate(40deg) scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.alien-cuerpo.pirueta { animation: pirueta 1s cubic-bezier(.4, 0, .2, 1); }
+@keyframes pirueta { 0% { transform: rotate(0); } 60% { transform: rotate(380deg) scale(1.05); } 100% { transform: rotate(360deg); } }
+.alien-cuerpo.salto { animation: salto .9s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes salto { 0% { transform: translateY(0) scale(1); } 20% { transform: translateY(8px) scale(1.06, .92); } 55% { transform: translateY(-90px) scale(.96, 1.05); } 100% { transform: translateY(0) scale(1); } }
+.alien-cuerpo.baile { animation: baile 1.4s ease-in-out; }
+@keyframes baile { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-10deg) translateX(-10px); } 35% { transform: rotate(10deg) translateX(10px); } 55% { transform: rotate(-8deg) translateX(-8px); } 75% { transform: rotate(8deg) translateX(8px); } }
+.alien-cuerpo.saluda { animation: saluda 1.2s ease-in-out; }
+@keyframes saluda { 0%, 100% { transform: rotate(0) scale(1); } 20% { transform: rotate(-6deg) scale(1.08); } 40% { transform: rotate(6deg) scale(1.08); } 60% { transform: rotate(-6deg) scale(1.08); } 80% { transform: rotate(3deg) scale(1.04); } }
+.alien-cuerpo.abducida { animation: abducida 1.6s ease-in-out; }
+@keyframes abducida { 0% { transform: none; } 40% { transform: translateY(-50px) scale(.7) rotate(-15deg); opacity: .6; filter: brightness(1.8); } 100% { transform: none; opacity: 1; } }
+/* globito de diálogo */
+.globo {
+  position: absolute; z-index: 3; right: calc(3% + min(27vw, 360px) * .72); top: 9%; max-width: 250px; margin: 0;
+  background: #fff; color: var(--texto); border: 3px solid var(--texto); border-radius: 22px; padding: 12px 16px;
+  font-family: var(--f-type); font-weight: 700; font-size: 15px; line-height: 1.35; box-shadow: 5px 5px 0 var(--pink);
+  opacity: 0; transform: scale(.6) translateY(10px); transform-origin: 100% 100%; transition: opacity .25s, transform .35s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none;
+}
+.globo::after { content: ""; position: absolute; right: -14px; bottom: 14px; width: 22px; height: 22px; background: #fff; border-right: 3px solid var(--texto); border-bottom: 3px solid var(--texto); transform: rotate(-45deg) skew(10deg, 10deg); }
+.globo.ver { opacity: 1; transform: none; }
+.globo:empty { display: none; }
+@media (max-width: 700px) {
+  .hero { padding-bottom: min(110vw, 460px); }
+  .alien { width: 58vw; right: 2%; top: auto; bottom: 10px; }
+  .globo { right: auto; left: 18px; top: auto; bottom: calc(58vw * 1.05); max-width: 210px; font-size: 14px; }
+  .globo::after { right: 26px; bottom: -14px; transform: rotate(45deg); }
+}
+@media (min-width: 701px) { .giant { font-size: clamp(110px, 17vw, 260px); } .hero-text { max-width: 62%; } }
+
+/* Cati se asoma en contacto */
+.contact-inner { position: relative; }
+.asomada { position: absolute; right: 4%; bottom: 0; width: min(24vw, 220px); translate: 0 70%; transition: translate .8s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; }
+.asomada img { width: 100%; height: auto; display: block; rotate: -8deg; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .6)); }
+.asomada.ver { translate: 0 8%; }
+.globo-chico { position: absolute; left: -40%; top: 6%; background: #fff; border: 3px solid var(--texto); border-radius: 18px; padding: 6px 12px; font-family: var(--f-type); font-weight: 700; color: var(--texto); box-shadow: 4px 4px 0 var(--pink); rotate: -6deg; white-space: nowrap; }
+@media (max-width: 700px) { .asomada { width: 130px; } .globo-chico { left: -70%; font-size: 13px; } }
+
 /* ---------- cinta ---------- */
 .tape-wrap { overflow: hidden; padding-block: 8px; margin-top: -8px; position: relative; z-index: 3; }
 .tape { background: var(--pink); color: var(--ink); overflow: hidden; transform: rotate(-1.4deg); margin: 0 -10px; box-shadow: 0 0 40px rgba(255, 31, 142, .5); }
@@ -199,14 +255,15 @@ a { color: inherit; }
 @keyframes sacude { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-8deg) translateY(-6px); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg) translateY(-10px); } 80% { transform: rotate(3deg); } }
 
 .ovni-volador {
-  all: unset; position: fixed; left: 0; top: 30vh; z-index: 45; width: 92px; cursor: pointer;
-  transform: translateX(-140px); filter: drop-shadow(0 6px 14px rgba(255, 31, 142, .6));
+  all: unset; position: fixed; left: 0; top: 30vh; z-index: 45; width: 150px; cursor: pointer;
+  transform: translateX(-220px); filter: drop-shadow(0 6px 14px rgba(255, 31, 142, .6));
 }
-.ovni-volador svg { width: 100%; height: auto; display: block; }
+.ovni-volador svg { width: 100%; height: auto; display: block; position: relative; }
+.ovni-volador .piloto { position: absolute; left: 27%; width: 46%; bottom: 52%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 95%); mask-image: linear-gradient(to bottom, #000 70%, transparent 95%); }
 .ovni-volador.vuela { animation: cruza 11s linear forwards; }
 .ovni-volador.vuela.al-reves { animation-name: cruza-vuelta; }
 @keyframes cruza {
-  0% { transform: translate(-140px, 0) rotate(-6deg); }
+  0% { transform: translate(-220px, 0) rotate(-6deg); }
   25% { transform: translate(25vw, -30px) rotate(5deg); }
   50% { transform: translate(50vw, 20px) rotate(-4deg); }
   75% { transform: translate(75vw, -24px) rotate(6deg); }
@@ -215,7 +272,7 @@ a { color: inherit; }
 @keyframes cruza-vuelta {
   0% { transform: translate(calc(100vw + 40px), 0) rotate(6deg); }
   50% { transform: translate(45vw, -26px) rotate(-5deg); }
-  100% { transform: translate(-140px, 10px) rotate(6deg); }
+  100% { transform: translate(-220px, 10px) rotate(6deg); }
 }
 
 /* ---------- trabajos ---------- */
@@ -269,7 +326,7 @@ a { color: inherit; }
 .card:hover .holo { opacity: 1; }
 
 /* ---------- sobre mí: planeta Cati ---------- */
-.sobre { position: relative; overflow: hidden; isolation: isolate; }
+.sobre { position: relative; overflow-x: clip; isolation: isolate; }
 .planeta.p-sobre { width: min(30vw, 340px); left: -8%; top: 4%; }
 .planeta.p-sobre2 { width: min(12vw, 130px); right: 6%; bottom: 8%; }
 .contact { overflow: hidden; }
@@ -381,6 +438,6 @@ dialog::backdrop { background: rgba(59, 11, 63, .55); backdrop-filter: blur(4px)
 @keyframes pop-card { from { transform: translateY(40px) rotate(-6deg) scale(.9); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nebulosa, .planeta, .brillos svg, .letra, .wordmark svg, .bajar span, .tape-track, .ovni-btn .ovni, .luz, .ovni-pista, .mundo .bola, .deco-inline, .pop { animation: none !important; }
+  .nebulosa, .planeta, .brillos svg, .alien, .alien-cuerpo, .antena-luz, .estela, .letra, .wordmark svg, .bajar span, .tape-track, .ovni-btn .ovni, .luz, .ovni-pista, .mundo .bola, .deco-inline, .pop { animation: none !important; }
   .card .pic, .btn, .mundo .bola { transition: none; }
 }

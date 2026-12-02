@@ -63,6 +63,7 @@
       if (v) el.textContent = v; else if (el.getAttribute("data-bind") === "cita") el.hidden = true;
     });
     if (p.nombre) document.title = "Universo " + p.nombre;
+    if (p.frasesPersonaje && p.frasesPersonaje.length) FRASES = p.frasesPersonaje.filter(Boolean);
 
     renderTape(p.temas && p.temas.length ? p.temas : ["cine", "moda", "fotografía"]);
 
@@ -507,6 +508,62 @@
     if (mouse) document.addEventListener("pointermove", function (e) { mxp = e.clientX / window.innerWidth - .5; myp = e.clientY / window.innerHeight - .5; pedir(); }, { passive: true });
     moverPlanetas();
   }
+
+  /* ---------- Cati extraterrestre ---------- */
+  var FRASES = ["¡Hola, terrícola! Bienvenidx a mi universo."];
+  var alien = document.getElementById("alien");
+  var cuerpo = alien && alien.querySelector(".alien-cuerpo");
+  var globo = document.getElementById("globo");
+  var fraseN = 0, globoT = null, ocupada = false;
+  function decir(texto, ms) {
+    if (!globo || !texto) return;
+    globo.textContent = texto;
+    globo.classList.add("ver");
+    clearTimeout(globoT);
+    globoT = setTimeout(function () { globo.classList.remove("ver"); }, ms || 4200);
+  }
+  var ACCIONES = ["pirueta", "salto", "baile", "saluda", "abducida"];
+  function hacer(acc) {
+    if (!cuerpo || calma || ocupada) return;
+    ocupada = true;
+    cuerpo.classList.add(acc);
+    setTimeout(function () { cuerpo.classList.remove(acc); ocupada = false; }, 1700);
+  }
+  if (alien) {
+    if (!calma) alien.classList.add("llega");
+    setTimeout(function () { decir(FRASES[0], 4800); hacer("saluda"); }, calma ? 300 : 1700);
+    fraseN = 1;
+    alien.addEventListener("click", function (e) {
+      if (e.clientX) estallido(e.clientX, e.clientY, 16);
+      hacer(ACCIONES[Math.floor(Math.random() * ACCIONES.length)]);
+      decir(FRASES[fraseN % FRASES.length]); fraseN++;
+    });
+    if (!calma) {
+      (function solita() {
+        setTimeout(function () {
+          if (!document.hidden && alien.getBoundingClientRect().bottom > 0) {
+            hacer(ACCIONES[Math.floor(Math.random() * ACCIONES.length)]);
+            if (Math.random() < .4) { decir(FRASES[fraseN % FRASES.length], 3800); fraseN++; }
+          }
+          solita();
+        }, 8000 + Math.random() * 6000);
+      })();
+      if (mouse) {
+        var heroEl = document.querySelector(".hero");
+        heroEl.addEventListener("pointermove", function (e) {
+          var r = alien.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          cuerpo.style.setProperty("--lean", Math.max(-10, Math.min(10, dx / 40)).toFixed(1) + "deg");
+        });
+        heroEl.addEventListener("pointerleave", function () { cuerpo.style.setProperty("--lean", "0deg"); });
+      }
+    }
+  }
+  // se asoma en contacto
+  var asomada = document.querySelector(".asomada");
+  if (asomada && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { asomada.classList.toggle("ver", en[0].isIntersecting); }, { threshold: .4 }).observe(asomada.parentElement);
+  } else if (asomada) asomada.classList.add("ver");
 
   /* ---------- magia con el mouse ---------- */
   if (!calma && mouse) {
