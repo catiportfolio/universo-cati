@@ -141,58 +141,83 @@
   }
 
   /* ---------- secciones ---------- */
-  var BG = ["", "alt", "alt2"];
-  function renderSecciones(secciones) {
-    var cont = document.getElementById("trabajos");
-    cont.textContent = "";
-    secciones.forEach(function (s, si) {
-      var items = (s.trabajos || []).filter(function (t) { return t && t.titulo; });
-      if (!items.length) return;
-      var grid = h("div", { class: "grid" });
-      items.forEach(function (t, ti) { grid.append(card(t, (si + ti) % 3, s.titulo)); });
-      cont.append(h("section", { class: "work-section gutter", "aria-label": s.titulo },
-        h("header", {},
-          h("div", {}, h("h2", { class: "section-title", text: s.titulo }), s.bajada ? h("p", { class: "bajada", text: s.bajada }) : null),
-          h("span", { class: "count", text: items.length === 1 ? "1 trabajo" : items.length + " trabajos" })),
-        grid));
-    });
-    if (!cont.children.length) cont.hidden = true;
-  }
+  /* ---------- trabajos: sistema solar y burbujas ---------- */
+  var IMG_PLANETAS = ["gigante-rosa", "lila", "celeste", "dorado", "luna"];
+  // dónde va cada planeta en la escena (en % del ancho y alto) y su tamaño
+  var LUGARES = [[20, 26, 1.15], [80, 22, .95], [27, 80, .9], [74, 78, 1.05], [52, 8, .8], [92, 52, .8], [7, 56, .85]];
+  var SECCIONES = [];
   function tapa(t) {
     if (safeUrl(t.imagen)) return safeUrl(t.imagen);
     var g = (t.galeria || []).map(function (f) { return safeUrl(typeof f === "string" ? f : f && f.foto); }).filter(Boolean);
     return g[0] || "";
   }
-  function picture(t, variant) {
-    var src = tapa(t);
-    var pic = h("span", { class: "pic" });
-    if (src) pic.append(h("img", { src: src, alt: "", loading: "lazy" }));
-    else pic.append(h("span", { class: "gen " + BG[variant] }, h("span", { class: "t", text: t.titulo }), use(variant === 1 ? "chispa" : "flor")));
-    return pic;
+  function renderSecciones(secciones) {
+    var cont = document.getElementById("trabajos");
+    var escena = document.getElementById("sistema-solar");
+    escena.querySelectorAll(".mundo-btn").forEach(function (n) { n.remove(); });
+    SECCIONES = secciones.map(function (s) {
+      return { titulo: s.titulo, bajada: s.bajada, items: (s.trabajos || []).filter(function (t) { return t && t.titulo; }) };
+    }).filter(function (s) { return s.items.length; });
+    if (!SECCIONES.length) { cont.hidden = true; return; }
+    SECCIONES.forEach(function (s, i) {
+      var lugar = LUGARES[i % LUGARES.length];
+      s.img = "/images/planetas/" + IMG_PLANETAS[i % IMG_PLANETAS.length] + ".webp";
+      var btn = h("button", { class: "mundo-btn", type: "button", "aria-label": "Viajar al planeta " + s.titulo + ", " + s.items.length + (s.items.length === 1 ? " trabajo" : " trabajos") },
+        h("img", { src: s.img, alt: "", loading: "lazy" }),
+        h("span", { class: "mundo-nombre" + (s.titulo.length <= 16 ? " corto" : ""), text: s.titulo }),
+        h("span", { class: "mundo-cuenta", text: s.items.length === 1 ? "1 trabajo" : s.items.length + " trabajos" }));
+      btn.style.setProperty("--x", lugar[0] + "%"); btn.style.setProperty("--y", lugar[1] + "%");
+      btn.style.setProperty("--t", lugar[2]); btn.style.setProperty("--i", i);
+      btn.addEventListener("click", function () { irAlMundo(s); });
+      escena.append(btn);
+    });
   }
-  function card(t, variant, seccion) {
+
+  var mundoDlg = document.getElementById("mundo");
+  function irAlMundo(s) {
+    document.getElementById("mundo-titulo").textContent = s.titulo;
+    var baj = document.getElementById("mundo-bajada");
+    baj.textContent = s.bajada || ""; baj.hidden = !s.bajada;
+    document.getElementById("mundo-planeta").src = s.img;
+    var ul = document.getElementById("burbujas");
+    ul.textContent = "";
+    s.items.forEach(function (t, i) { var li = h("li", {}, burbuja(t, i, s.titulo)); li.style.setProperty("--n", i); ul.append(li); });
+    mundoDlg.classList.remove("viajando"); void mundoDlg.offsetWidth;
+    if (typeof mundoDlg.showModal === "function") mundoDlg.showModal(); else mundoDlg.setAttribute("open", "");
+    mundoDlg.scrollTop = 0;
+    if (!calma) mundoDlg.classList.add("viajando");
+  }
+  document.getElementById("mundo-volver").addEventListener("click", function () { mundoDlg.close(); });
+  mundoDlg.addEventListener("close", function () { mundoDlg.classList.remove("viajando"); });
+
+  function burbuja(t, i, seccion) {
+    var src = tapa(t);
     var meta = [t.tipo, t.anio].filter(Boolean).join(" · ");
-    var n = [t.imagen].concat(t.galeria || []).filter(Boolean).length;
-    if (n > 1) meta = (meta ? meta + " · " : "") + n + " fotos";
-    var el = h("button", { class: "card", type: "button", onclick: function () { openFicha(t, seccion); } },
-      h("span", { class: "tape-bit", "aria-hidden": "true" }),
+    var bola = h("span", { class: "burbuja-bola" },
+      src ? h("img", { src: src, alt: "", loading: "lazy" }) : h("span", { class: "burbuja-texto", text: t.titulo }),
+      h("span", { class: "holo", "aria-hidden": "true" }),
+      h("span", { class: "reflejo", "aria-hidden": "true" }));
+    var btn = h("button", { class: "burbuja", type: "button", "aria-label": "Abrir " + t.titulo },
       t.etiqueta ? h("span", { class: "label", text: t.etiqueta }) : null,
-      picture(t, variant),
+      bola,
       h("span", { class: "cap" }, h("b", { text: t.titulo }), meta ? h("span", { text: meta }) : null));
-    var pic = el.querySelector(".pic");
-    pic.append(h("span", { class: "holo", "aria-hidden": "true" }));
+    btn.style.setProperty("--i", i);
     if (!calma && mouse) {
-      el.addEventListener("pointermove", function (e) {
-        var r = pic.getBoundingClientRect();
+      btn.addEventListener("pointermove", function (e) {
+        var r = bola.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        pic.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(1) + "deg");
-        pic.style.setProperty("--ry", ((x - 0.5) * 18).toFixed(1) + "deg");
-        pic.style.setProperty("--gx", (x * 100).toFixed(0) + "%");
-        pic.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+        bola.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); bola.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+        bola.style.setProperty("--rx", ((0.5 - y) * 18).toFixed(1) + "deg"); bola.style.setProperty("--ry", ((x - 0.5) * 18).toFixed(1) + "deg");
       });
-      el.addEventListener("pointerleave", function () { ["--rx", "--ry"].forEach(function (v) { pic.style.setProperty(v, "0deg"); }); });
+      btn.addEventListener("pointerleave", function () { bola.style.setProperty("--rx", "0deg"); bola.style.setProperty("--ry", "0deg"); });
     }
-    return el;
+    btn.addEventListener("click", function (e) {
+      var r = bola.getBoundingClientRect();
+      estallido(r.left + r.width / 2, r.top + r.height / 2, 22);
+      btn.classList.add("revienta");
+      setTimeout(function () { openFicha(t, seccion); btn.classList.remove("revienta"); }, calma ? 0 : 320);
+    });
+    return btn;
   }
 
   /* ---------- galería con flechas y deslizar ---------- */
@@ -364,12 +389,12 @@
       });
     }, { threshold: 0.15 });
     var observar = function () {
-      document.querySelectorAll(".card, .work-section header, .feature-title, .mundo, .contact-title, .section-title").forEach(function (el, i) {
+      document.querySelectorAll(".mundo-btn, .feature-title, .mundo, .contact-title, .section-title").forEach(function (el, i) {
         if (!el.dataset.pop) { el.dataset.pop = "1"; el.style.setProperty("--d", (i % 4) * 0.08 + "s"); io.observe(el); }
       });
     };
     observar();
-    new MutationObserver(observar).observe(document.getElementById("trabajos"), { childList: true });
+    new MutationObserver(observar).observe(document.getElementById("sistema-solar"), { childList: true });
   }
 
   /* ---------- el viaje Santa Cruz → Buenos Aires ---------- */

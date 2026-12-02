@@ -142,7 +142,19 @@
       </div>
     </section>
 
-    <div id="trabajos" class="works"></div>
+    <section id="trabajos" class="works" aria-labelledby="trabajos-titulo">
+      <div class="gutter works-head">
+        <p class="etiqueta">mis trabajos</p>
+        <h2 id="trabajos-titulo" class="section-title">Mis mundos</h2>
+        <p class="works-pista">Cada planeta es una parte de mi trabajo. <b>Tocá uno para viajar.</b></p>
+      </div>
+      <div class="sistema-solar" id="sistema-solar">
+        <svg class="orbitas" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="310" rx="170" ry="80"/><ellipse cx="500" cy="310" rx="330" ry="160"/><ellipse cx="500" cy="310" rx="470" ry="270"/>
+        </svg>
+        <div class="sol" aria-hidden="true"><span>universo<br>cati</span></div>
+      </div>
+    </section>
 
 
     <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
@@ -159,6 +171,20 @@
     <span>Universo Cati · Buenos Aires</span>
     <svg class="deco-inline" aria-hidden="true"><use href="#chispa"/></svg>
   </footer>
+
+  <dialog id="mundo" class="mundo-dialog" aria-labelledby="mundo-titulo">
+    <div class="hiperespacio" aria-hidden="true"></div>
+    <img class="mundo-planeta" id="mundo-planeta" src="/images/planetas/gigante-rosa.webp" alt="" aria-hidden="true">
+    <div class="mundo-nave" aria-hidden="true"><img src="/images/personaje/cati-alien-cabeza.webp" alt=""><svg viewBox="0 0 160 70"><path d="M42 34 C 44 -6, 116 -6, 118 34" fill="rgba(200,240,255,.45)" stroke="#3b0b3f" stroke-width="3"/><ellipse cx="80" cy="40" rx="76" ry="17" fill="#f6efe4" stroke="#3b0b3f" stroke-width="3"/><circle cx="36" cy="43" r="5" fill="#ff1f8e"/><circle cx="80" cy="49" r="5" fill="#ffd84d"/><circle cx="124" cy="43" r="5" fill="#ff1f8e"/></svg></div>
+    <div class="mundo-inner gutter">
+      <button class="volver" type="button" id="mundo-volver">← volver al sistema solar</button>
+      <p class="etiqueta" id="mundo-etiqueta">llegaste al planeta</p>
+      <h2 class="section-title" id="mundo-titulo"></h2>
+      <p class="mundo-bajada" id="mundo-bajada"></p>
+      <p class="works-pista">Tocá una burbuja para abrirla.</p>
+      <ul class="burbujas" id="burbujas"></ul>
+    </div>
+  </dialog>
 
   <dialog id="ficha" aria-labelledby="ficha-titulo">
     <button class="close" type="button" aria-label="Cerrar" id="ficha-cerrar">✕</button>

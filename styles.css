@@ -298,46 +298,95 @@ a { color: inherit; }
   100% { transform: translate(-220px, 10px) rotate(6deg); }
 }
 
-/* ---------- trabajos ---------- */
-.works { display: flex; flex-direction: column; gap: 90px; padding-block: 100px 110px; position: relative; }
-.work-section header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 38px; border-bottom: 3px solid var(--texto); padding-bottom: 14px; }
-.work-section .bajada { font-family: var(--f-serif); font-size: clamp(20px, 2vw, 26px); color: var(--texto); margin: 6px 0 0; max-width: 40ch; }
-.work-section .count { font-family: var(--f-type); font-size: 14px; color: var(--texto); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 48px 32px; }
+/* ---------- trabajos: sistema solar ---------- */
+.works { position: relative; padding-block: 100px 110px; }
+.works-head { display: grid; gap: 10px; margin-bottom: 20px; }
+.works-pista { margin: 0; font-size: 16px; color: var(--texto); }
+.works-pista b { background: #fff; padding: 1px 8px; border-radius: 999px; color: var(--pink); }
+.sistema-solar { position: relative; height: clamp(520px, 52vw, 700px); margin-inline: max(18px, env(safe-area-inset-left, 0px)); }
+.orbitas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbitas ellipse { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.5; stroke-dasharray: 3 9; vector-effect: non-scaling-stroke; }
+.sol { position: absolute; left: 50%; top: 50%; width: clamp(110px, 12vw, 160px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 40% 35%, #fffbe0, #ffd84d 45%, #ff9a6b 80%); box-shadow: 0 0 40px 12px rgba(255, 216, 77, .8), 0 0 120px 40px rgba(255, 154, 107, .45);
+  animation: late 4s ease-in-out infinite; }
+.sol span { font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; font-size: clamp(12px, 1.2vw, 16px); line-height: 1; color: var(--texto); letter-spacing: .06em; }
+@keyframes late { 50% { box-shadow: 0 0 60px 18px rgba(255, 216, 77, .9), 0 0 160px 60px rgba(255, 154, 107, .5); } }
+.mundo-btn { all: unset; cursor: pointer; --cx: -50%; --cy: -50%; position: absolute; left: var(--x); top: var(--y); translate: var(--cx) var(--cy); width: calc(clamp(130px, 15vw, 210px) * var(--t, 1));
+  display: grid; justify-items: center; gap: 6px; text-align: center; z-index: 2; animation: flota-mundo 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.4s); }
+@keyframes flota-mundo { 0%, 100% { translate: var(--cx) var(--cy); } 50% { translate: var(--cx) calc(var(--cy) - 14px); } }
+.mundo-btn img { width: 100%; height: auto; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), filter .3s; filter: drop-shadow(0 10px 24px rgba(194, 0, 107, .35)); }
+.mundo-btn:hover img, .mundo-btn:focus-visible img { transform: scale(1.12) rotate(-6deg); filter: drop-shadow(0 0 30px rgba(255, 255, 255, .9)) brightness(1.08); }
+.mundo-btn:focus-visible { outline: 3px dashed var(--texto); outline-offset: 8px; border-radius: 20px; }
+.mundo-nombre { font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; font-size: clamp(14px, 1.4vw, 19px); line-height: 1; color: var(--pink); background: #fff; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--texto); box-shadow: 3px 3px 0 var(--texto); width: fit-content; max-width: min(100%, 22ch); overflow-wrap: anywhere; }
+.mundo-nombre.corto { white-space: nowrap; max-width: none; }
+.mundo-cuenta { font-size: 13px; font-weight: 700; color: var(--texto); }
+.mundo-btn:hover .mundo-nombre::after { content: " →"; }
+@media (max-width: 700px) {
+  .sistema-solar { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; padding-block: 20px; }
+  .orbitas, .sol { display: none; }
+  .mundo-btn { --cx: 0px; --cy: 0px; position: relative; left: auto; top: auto; width: 100%; }
+  .mundo-btn img { width: 78%; }
+}
 
-.card { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 12px; position: relative; min-width: 0; }
-.card:nth-child(3n+1) { transform: rotate(-1.2deg); }
-.card:nth-child(3n+2) { transform: rotate(.9deg) translateY(10px); }
-.card:nth-child(3n) { transform: rotate(-.4deg); }
-.card:focus-visible { outline: 2px dashed var(--texto); outline-offset: 6px; }
-.card .pic {
-  position: relative; aspect-ratio: 4 / 5; max-width: 100%; background: #fff; border: 4px solid #fff;
-  overflow: hidden; border-radius: 6px; transition: transform .25s ease, box-shadow .25s ease;
-  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  box-shadow: 0 0 0 rgba(255, 31, 142, 0);
-}
-.card:hover .pic, .card:focus-visible .pic { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); box-shadow: 0 18px 50px rgba(194, 0, 107, .45); }
-.card .pic img { width: 100%; height: 100%; object-fit: cover; }
-.card .tape-bit {
-  position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-4deg);
-  background: rgba(255, 192, 223, .75); z-index: 4;
-}
-.card .gen { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 52px 18px 18px; color: var(--ink);
-  background: radial-gradient(circle at 75% 80%, #ffc0df, transparent 45%), linear-gradient(160deg, #ff7cc0, #ff1f8e); }
-.card .gen.alt { background: radial-gradient(circle at 75% 80%, #f3dcff, transparent 45%), linear-gradient(160deg, #d9a3ff, #b56cff); }
-.card .gen.alt2 { background: radial-gradient(circle at 75% 80%, #fff0f8, transparent 45%), linear-gradient(160deg, #ffc0df, #ff7cc0); }
-.card .gen .t {
-  font-family: var(--f-poster); font-weight: 900; font-stretch: 90%; text-transform: uppercase;
-  font-size: clamp(30px, 3.2vw, 40px); line-height: .88; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere;
-}
-.card .gen svg { width: 56px; height: 56px; align-self: flex-end; fill: var(--star); filter: drop-shadow(0 0 8px #fff); }
-.card .label {
-  position: absolute; left: -2px; top: 16px; z-index: 5; background: var(--ink); color: var(--bubble);
-  font-family: var(--f-type); font-weight: 700; font-size: 13px; padding: 3px 10px; letter-spacing: .04em;
-}
-.card .cap b { display: block; font-family: var(--f-serif); font-weight: 400; font-size: 25px; line-height: 1.05; color: var(--texto); }
-.card .cap span { font-size: 14px; color: var(--muted); font-weight: 700; }
-/* brillo holográfico */
+/* ---------- el viaje al planeta ---------- */
+.mundo-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; box-shadow: none; overflow-y: auto; overflow-x: hidden;
+  color: var(--texto); background:
+    radial-gradient(ellipse 40% 30% at 80% 20%, rgba(255, 31, 142, .55), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 60%, rgba(181, 108, 255, .4), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 30% 95%, rgba(255, 216, 77, .8), transparent 70%),
+    linear-gradient(170deg, #ff6fb7, #ff9aa8 45%, #ffc76b 80%, #ffe27a); }
+.mundo-dialog::backdrop { background: #ff6fb7; }
+.mundo-inner { position: relative; z-index: 2; padding-block: calc(env(safe-area-inset-top, 0px) + 28px) 120px; display: grid; gap: 12px; }
+.volver { justify-self: start; font-family: var(--f-type); font-weight: 700; font-size: 15px; background: #fff; color: var(--texto); border: 2px solid var(--texto); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--texto); margin-bottom: 18px; }
+.volver:hover { background: var(--sun); }
+.mundo-bajada { font-family: var(--f-serif); font-size: clamp(22px, 2.4vw, 30px); margin: 0; max-width: 40ch; }
+.mundo-planeta { position: fixed; z-index: 0; right: -12vw; bottom: -30vh; width: min(70vw, 900px); pointer-events: none; opacity: .9; }
+.mundo-nave { position: fixed; z-index: 1; right: 4vw; top: 12vh; width: 120px; pointer-events: none; animation: flota-alien 3.5s ease-in-out infinite; }
+.mundo-nave img { position: absolute; left: 27%; width: 46%; bottom: 52%; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 95%); mask-image: linear-gradient(to bottom, #000 70%, transparent 95%); }
+.mundo-nave svg { width: 100%; height: auto; display: block; position: relative; }
+.hiperespacio { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .95) 0 .4deg, transparent .6deg 6deg); mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 8%, #000 40%); mask-image: radial-gradient(circle at 50% 50%, transparent 8%, #000 40%); }
+.mundo-dialog.viajando .hiperespacio { animation: hiper .9s ease-in forwards; }
+@keyframes hiper { 0% { opacity: 0; transform: scale(.4); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(2.6); } }
+.mundo-dialog.viajando .mundo-planeta { animation: acerca 1.1s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes acerca { from { transform: scale(.15) translate(-60vw, -60vh); opacity: 0; } to { transform: none; opacity: .9; } }
+.mundo-dialog.viajando .mundo-nave { animation: nave-llega 1.2s cubic-bezier(.2, .8, .3, 1.2) both, flota-alien 3.5s 1.2s ease-in-out infinite; }
+@keyframes nave-llega { from { transform: translate(-80vw, 30vh) rotate(-20deg) scale(.4); } to { transform: none; } }
+.mundo-dialog.viajando .mundo-inner > * { animation: aparece .6s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: .55s; }
+.mundo-dialog.viajando .burbujas li { animation: aparece .7s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.75s + var(--n, 0) * .08s); }
+@keyframes aparece { from { opacity: 0; transform: translateY(30px) scale(.8); } to { opacity: 1; transform: none; } }
+
+/* ---------- burbujas holográficas ---------- */
+.burbujas { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 44px 30px; max-width: 1100px; }
+.burbuja { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 12px; text-align: center; position: relative; width: 100%;
+  animation: orbita 5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.1s); }
+.burbuja:focus-visible { outline: 3px dashed var(--texto); outline-offset: 8px; border-radius: 24px; }
+.burbuja-bola { position: relative; width: min(100%, 220px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate;
+  transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease, box-shadow .3s;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 0 0 9px rgba(255, 124, 192, .55), 0 18px 40px rgba(194, 0, 107, .35); }
+.burbuja-bola::before { /* anillo tornasolado que gira */
+  content: ""; position: absolute; inset: -40%; z-index: 4; pointer-events: none; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(255, 124, 192, .55), rgba(200, 160, 255, .5), rgba(140, 240, 255, .5), rgba(255, 220, 150, .5), rgba(255, 124, 192, .55));
+  -webkit-mask-image: radial-gradient(circle, transparent 47%, #000 52%); mask-image: radial-gradient(circle, transparent 47%, #000 52%); mix-blend-mode: screen;
+  animation: gira 6s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.burbuja-bola img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.burbuja-texto { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; font-size: 24px; line-height: .95; color: var(--texto);
+  background: radial-gradient(circle at 35% 30%, #fff0f8, #ff9fd2 55%, #ff5fb0); }
+.burbuja-bola .holo { z-index: 3; opacity: .35; }
+.burbuja:hover .burbuja-bola .holo { opacity: 1; }
+.burbuja .reflejo { position: absolute; z-index: 5; left: 16%; top: 10%; width: 34%; height: 22%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, .9), transparent 70%); rotate: -30deg; }
+.burbuja:hover .burbuja-bola { box-shadow: 0 0 0 4px #fff, 0 0 0 10px rgba(255, 216, 77, .8), 0 22px 50px rgba(194, 0, 107, .45); }
+.burbuja .label { position: absolute; top: 6px; left: 50%; translate: -50% 0; z-index: 6; background: var(--texto); color: var(--blush); font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.burbuja .cap b { display: block; font-family: var(--f-serif); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--texto); }
+.burbuja .cap span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.burbuja.revienta .burbuja-bola { animation: revienta .32s ease-in forwards; }
+@keyframes revienta { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(.2); opacity: 0; } }
+@media (max-width: 700px) { .burbujas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; } .burbuja .cap b { font-size: 19px; } .mundo-nave { width: 80px; top: auto; bottom: 18vh; } .mundo-planeta { width: 110vw; right: -40vw; bottom: -20vh; } }
+
+/* brillo holográfico (compartido) */
 .holo {
   position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: color-dodge;
   background:
@@ -346,7 +395,6 @@ a { color: inherit; }
   background-size: 100% 100%, 250% 250%;
   background-position: 0 0, var(--gx, 50%) var(--gy, 50%);
 }
-.card:hover .holo { opacity: 1; }
 
 /* ---------- sobre mí: planeta Cati ---------- */
 .sobre { position: relative; overflow-x: clip; isolation: isolate; }
@@ -456,11 +504,10 @@ dialog::backdrop { background: rgba(59, 11, 63, .55); backdrop-filter: blur(4px)
 }
 @keyframes polvo { from { transform: translate(0, 0) scale(var(--s)) rotate(0); opacity: 1; } to { transform: translate(var(--dx), 34px) scale(0) rotate(160deg); opacity: 0; } }
 .pop { animation: pop .7s cubic-bezier(.2, 1.4, .4, 1) var(--d, 0s) both; }
-.card.pop { animation-name: pop-card; }
 @keyframes pop { from { transform: translateY(26px) scale(.96); } to { transform: none; } }
 @keyframes pop-card { from { transform: translateY(40px) rotate(-6deg) scale(.9); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nebulosa, .planeta, .brillos svg, .nave-llegada, .alien, .alien-cuerpo, .alien-cuerpo .brazo, .antena-luz, .estela, .letra, .wordmark svg, .bajar span, .tape-track, .ovni-btn .ovni, .luz, .ovni-pista, .mundo .bola, .deco-inline, .pop { animation: none !important; }
+  .nebulosa, .planeta, .brillos svg, .nave-llegada, .sol, .mundo-btn, .burbuja, .burbuja-bola::before, .mundo-nave, .alien, .alien-cuerpo, .alien-cuerpo .brazo, .antena-luz, .estela, .letra, .wordmark svg, .bajar span, .tape-track, .ovni-btn .ovni, .luz, .ovni-pista, .mundo .bola, .deco-inline, .pop { animation: none !important; }
   .card .pic, .btn, .mundo .bola { transition: none; }
 }
