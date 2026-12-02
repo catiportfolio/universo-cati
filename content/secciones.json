@@ -215,7 +215,7 @@
       "bajada": "Lo que veo cuando tengo una cámara en la mano.",
       "trabajos": [
         {
-          "titulo": "Fotografía analógica",
+          "titulo": "Blanco y negro analógico",
           "tipo": "Fotografía · Blanco y negro",
           "anio": "",
           "etiqueta": "",
@@ -225,6 +225,22 @@
             "/images/fotografia/foto-03.jpg",
             "/images/fotografia/foto-04.jpg",
             "/images/fotografia/foto-05.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        },
+        {
+          "titulo": "Sesión en las sierras",
+          "tipo": "Fotografía · Color",
+          "anio": "",
+          "etiqueta": "",
+          "imagen": "/images/fotografia/foto-06.jpg",
+          "galeria": [
+            "/images/fotografia/foto-07.jpg",
+            "/images/fotografia/foto-08.jpg",
+            "/images/fotografia/foto-09.jpg",
+            "/images/fotografia/foto-10.jpg"
           ],
           "descripcion": "",
           "link": "",
