@@ -411,7 +411,7 @@
     var n = Math.round(W * H / 4200);
     estrellas = [];
     for (var i = 0; i < n; i++) {
-      estrellas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3,
+      estrellas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .5,
         prof: Math.random() * .6 + .1, fase: Math.random() * Math.PI * 2, vel: Math.random() * 1.5 + .5,
         rosa: Math.random() < .35 });
     }
@@ -426,7 +426,7 @@
       var dx = e.x - raton.x, dy = y - raton.y, cerca = dx * dx + dy * dy < 14000;
       var r = e.r * (cerca ? 2.2 : 1);
       ctx.globalAlpha = Math.max(.15, cerca ? 1 : brillo);
-      ctx.fillStyle = e.rosa ? "#ff9fd2" : "#fff4fa";
+      ctx.fillStyle = e.rosa ? "#fff27a" : "#ffffff";
       ctx.beginPath(); ctx.arc(e.x, y, r, 0, Math.PI * 2); ctx.fill();
       if (e.r > 1.3 || cerca) { ctx.globalAlpha *= .35; ctx.beginPath(); ctx.arc(e.x, y, r * 3, 0, Math.PI * 2); ctx.fill(); }
     }
