@@ -5,26 +5,28 @@
       "bajada": "Historias de mi familia, contadas por mí.",
       "trabajos": [
         {
-          "titulo": "Mi abuelo vio un ovni",
-          "tipo": "Documental corto · YouTube",
+          "descripcion": "Mi abuelo cuenta a cámara la noche en que vio un ovni en nuestro pueblo Puerto Deseado, Santa Cruz. El me pidio que lo filme para contar su historia y yo con gusto lo hice. ",
           "anio": "",
-          "etiqueta": "134 mil vistas",
-          "descripcion": "Mi abuelo cuenta a cámara la noche en que vio un ovni en nuestro pueblo de Santa Cruz. Lo filmé y lo subí a mi canal.",
           "imagen": "",
-          "link": "",
-          "textoLink": "Ver en YouTube",
-          "galeria": []
+          "tipo": "Documental corto · YouTube",
+          "etiqueta": "134 mil vistas",
+          "galeria": [
+            "/images/uploads/abuelo-ovni.png"
+          ],
+          "titulo": "Mi abuelo vio un ovni",
+          "link": "https://youtu.be/HTGxsvUsmlE?si=BzQVkaVsF4jBVOKi",
+          "textoLink": "Ver en YouTube"
         },
         {
-          "titulo": "Cati en Crónica",
-          "tipo": "Entrevista · TV",
-          "anio": "",
-          "etiqueta": "Prensa",
           "descripcion": "Me entrevistaron en Crónica para hablar del video de mi abuelo y del ovni.",
+          "anio": "",
           "imagen": "",
+          "tipo": "Entrevista · TV",
+          "etiqueta": "Prensa",
+          "galeria": [],
+          "titulo": "Cati en Crónica",
           "link": "",
-          "textoLink": "Ver la entrevista",
-          "galeria": []
+          "textoLink": "Ver la entrevista"
         }
       ]
     },
@@ -48,15 +50,15 @@
       "bajada": "Cuando la foto soy yo.",
       "trabajos": [
         {
-          "titulo": "Flash",
-          "tipo": "Modelo · Foto analógica",
-          "anio": "",
-          "etiqueta": "",
           "descripcion": "",
+          "anio": "",
           "imagen": "/images/cati-flash.jpg",
+          "tipo": "Modelo · Foto analógica",
+          "etiqueta": "",
+          "galeria": [],
+          "titulo": "Flash",
           "link": "",
-          "textoLink": "",
-          "galeria": []
+          "textoLink": ""
         }
       ]
     }
