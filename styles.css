@@ -111,28 +111,29 @@ a { color: inherit; }
   pointer-events: none;
 }
 .hada-wrap { position: relative; width: 82%; margin: 0 auto; isolation: isolate; }
-.wings { position: absolute; left: 53%; top: 34%; width: 200%; transform: translate(-50%, -47%); z-index: 0; overflow: visible; pointer-events: none; }
-.wing { transform-box: view-box; transform-origin: 400px 275px; }
-.wing-l { animation: flap-l 3.2s ease-in-out infinite; }
-.wing-r { animation: flap-r 3.2s ease-in-out infinite; }
-@keyframes flap-l { 0%, 100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(4deg) scaleX(.9); } }
-@keyframes flap-r { 0%, 100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(-4deg) scaleX(.9); } }
-.w-up { fill: url(#ala); fill-opacity: .88; stroke: #ec4f9c; stroke-opacity: .7; stroke-width: 2.5; }
-.w-low { fill: url(#ala-low); fill-opacity: .9; stroke: #ec4f9c; stroke-opacity: .7; stroke-width: 2.5; }
-.w-shine { fill: #fff; opacity: .7; }
-.w-vein { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: .9; }
-.glitter circle { fill: #fff; filter: drop-shadow(0 0 3px #fff); }
-.glitter circle:nth-child(odd) { fill: #ffd84d; }
+/* alas: la raíz de cada ala (2.1 % / 53 % de la imagen) va en la espalda */
+.ala {
+  position: absolute; left: 52%; top: 33%; width: 86%; height: auto; z-index: 0; pointer-events: none;
+  transform-origin: 2.1% 53%;
+  --base: translate(-2.1%, -53%);
+  transform: var(--base);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .7));
+}
+.ala-i { --base: translate(-2.1%, -53%) scaleX(-1); }
+.ala-d { animation: aletea 2.8s ease-in-out infinite; }
+.ala-i { animation: aletea 2.8s ease-in-out infinite; }
+@keyframes aletea {
+  0%, 100% { transform: var(--base) rotate(0deg) scaleX(1); }
+  50% { transform: var(--base) rotate(-5deg) scaleX(.88); }
+}
 
 /* Cati recortada, con brillo de hada */
 .hada {
   position: relative; z-index: 1; width: 100%; height: auto; display: block;
   /* el borde derecho y la parte de abajo se funden en la luz */
-  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 99%), linear-gradient(to bottom, #000 78%, transparent 97%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, #000 86%, transparent 99%), linear-gradient(to bottom, #000 78%, transparent 97%);
-  mask-composite: intersect;
-  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255, 255, 255, .9)) drop-shadow(0 0 30px rgba(236, 79, 156, .35));
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 93%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 93%);
+  filter: drop-shadow(6px 8px 0 rgba(236, 79, 156, .55)) drop-shadow(0 0 24px rgba(255, 255, 255, .8));
 }
 /* pradera con flores que tapa el corte de la foto */
 .niebla { display: none; }
@@ -329,6 +330,6 @@ dialog::backdrop { background: rgba(23, 18, 15, .55); backdrop-filter: blur(3px)
 @keyframes polvo { from { transform: translate(0, 0) scale(var(--s)) rotate(0); opacity: 1; } to { transform: translate(var(--dx), 34px) scale(0) rotate(160deg); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .wing, .orb, .deco, .tape-track, .feature-art .ovni, .sparkle-field i { animation: none !important; }
+  .ala, .orb, .deco, .tape-track, .feature-art .ovni, .sparkle-field i { animation: none !important; }
   .card .pic, .btn { transition: none; }
 }
