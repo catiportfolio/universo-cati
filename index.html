@@ -59,10 +59,21 @@
         <svg class="b1"><use href="#chispa"/></svg><svg class="b2"><use href="#chispa"/></svg><svg class="b3"><use href="#chispa"/></svg><svg class="b4"><use href="#chispa"/></svg><svg class="b5"><use href="#chispa"/></svg><svg class="b6"><use href="#chispa"/></svg><svg class="b7"><use href="#chispa"/></svg>
       </div>
 
+      <!-- la nave que trae a Cati -->
+      <div class="nave-llegada" id="nave-llegada" aria-hidden="true">
+        <svg class="rayo-llegada" viewBox="0 0 100 160" preserveAspectRatio="none"><defs><linearGradient id="luz-rayo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></linearGradient></defs><path d="M38 0 L62 0 L100 160 L0 160Z" fill="url(#luz-rayo)"/></svg>
+        <svg class="nave-svg" viewBox="0 0 160 70">
+          <path d="M42 34 C 44 -6, 116 -6, 118 34" fill="rgba(200,240,255,.55)" stroke="#3b0b3f" stroke-width="3"/>
+          <ellipse cx="80" cy="40" rx="76" ry="17" fill="#f6efe4" stroke="#3b0b3f" stroke-width="3"/>
+          <circle class="luz" cx="36" cy="43" r="5"/><circle class="luz l2" cx="80" cy="49" r="5"/><circle class="luz l3" cx="124" cy="43" r="5"/>
+        </svg>
+      </div>
+
       <!-- Cati extraterrestre -->
       <button class="alien" id="alien" type="button" aria-label="Cati, la extraterrestre. Tocala para que haga algo">
         <span class="alien-cuerpo">
-          <img src="/images/personaje/cati-alien.webp" alt="" width="760" height="878">
+          <img class="cuerpo-img" src="/images/personaje/cati-alien-cuerpo.webp" alt="" width="760" height="878">
+          <img class="brazo" src="/images/personaje/cati-alien-brazo.webp" alt="" width="760" height="878">
           <span class="antena-luz a1" aria-hidden="true"></span><span class="antena-luz a2" aria-hidden="true"></span>
         </span>
         <span class="estela" aria-hidden="true"></span>

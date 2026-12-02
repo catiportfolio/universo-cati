@@ -510,7 +510,7 @@
   }
 
   /* ---------- Cati extraterrestre ---------- */
-  var FRASES = ["¡Hola, terrícola! Bienvenidx a mi universo."];
+  var FRASES = ["¡Hola, terrícola! Te presento mi portfolio."];
   var alien = document.getElementById("alien");
   var cuerpo = alien && alien.querySelector(".alien-cuerpo");
   var globo = document.getElementById("globo");
@@ -522,16 +522,28 @@
     clearTimeout(globoT);
     globoT = setTimeout(function () { globo.classList.remove("ver"); }, ms || 4200);
   }
-  var ACCIONES = ["pirueta", "salto", "baile", "saluda", "abducida"];
+  var ACCIONES = ["saluda", "pirueta", "saluda", "salto", "baile", "saluda", "abducida"];
   function hacer(acc) {
     if (!cuerpo || calma || ocupada) return;
     ocupada = true;
     cuerpo.classList.add(acc);
-    setTimeout(function () { cuerpo.classList.remove(acc); ocupada = false; }, 1700);
+    setTimeout(function () { cuerpo.classList.remove(acc); ocupada = false; }, acc === "saluda" ? 2300 : 1700);
   }
   if (alien) {
-    if (!calma) alien.classList.add("llega");
-    setTimeout(function () { decir(FRASES[0], 4800); hacer("saluda"); }, calma ? 300 : 1700);
+    var nave = document.getElementById("nave-llegada");
+    var saludar = function () { decir(FRASES[0], 5200); hacer("saluda"); };
+    if (calma || !nave) setTimeout(saludar, 300);
+    else {
+      // llega la nave, prende el rayo, baja Cati, la nave sigue viaje y ella saluda
+      alien.classList.add("esperando");
+      nave.classList.add("entra");
+      setTimeout(function () { nave.classList.add("rayo-on"); }, 1500);
+      setTimeout(function () { alien.classList.add("baja"); alien.classList.remove("esperando"); }, 1800);
+      setTimeout(function () { nave.classList.remove("rayo-on"); }, 3100);
+      setTimeout(function () { nave.classList.remove("entra"); nave.classList.add("sale"); }, 3400);
+      setTimeout(function () { saludar(); alien.classList.remove("baja"); }, 3600);
+      setTimeout(function () { nave.classList.remove("sale"); nave.style.display = "none"; }, 5000);
+    }
     fraseN = 1;
     alien.addEventListener("click", function (e) {
       if (e.clientX) estallido(e.clientX, e.clientY, 16);
