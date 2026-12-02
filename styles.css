@@ -103,14 +103,15 @@ a { color: inherit; }
 .loop { display: none; color: var(--ink); width: 220px; height: auto; position: absolute; right: -40px; bottom: -70px; }
 @media (min-width: 900px) { .loop { display: block; } }
 
-.fairy { position: relative; margin: 0 auto; width: min(100%, 470px); z-index: 1; padding: 70px 0 40px; }
+.fairy { position: relative; margin: 0 auto; width: min(100%, 470px); z-index: 1; padding: 90px 0 0; isolation: isolate; }
 /* halo mágico detrás de la foto */
 .aura {
   position: absolute; left: 50%; top: 46%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -2;
   background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(251, 213, 229, .8) 28%, rgba(232, 212, 255, .45) 48%, rgba(212, 245, 230, .25) 62%, transparent 72%);
   pointer-events: none;
 }
-.wings { position: absolute; left: 50%; top: 2%; width: 178%; transform: translateX(-50%); z-index: -1; overflow: visible; pointer-events: none; }
+.hada-wrap { position: relative; width: 82%; margin: 0 auto; isolation: isolate; }
+.wings { position: absolute; left: 53%; top: 34%; width: 200%; transform: translate(-50%, -47%); z-index: 0; overflow: visible; pointer-events: none; }
 .wing { transform-box: view-box; transform-origin: 400px 275px; }
 .wing-l { animation: flap-l 3.2s ease-in-out infinite; }
 .wing-r { animation: flap-r 3.2s ease-in-out infinite; }
@@ -123,22 +124,29 @@ a { color: inherit; }
 .glitter circle { fill: #fff; filter: drop-shadow(0 0 3px #fff); }
 .glitter circle:nth-child(odd) { fill: #ffd84d; }
 
-/* foto impresa, como polaroid */
-.print {
-  position: relative; width: 66%; margin: 0 auto; background: #fffdf8; padding: 10px 10px 0;
-  transform: rotate(-3deg); box-shadow: 0 18px 40px rgba(23, 18, 15, .25), 0 0 0 1px rgba(23, 18, 15, .08);
+/* Cati recortada, con brillo de hada */
+.hada {
+  position: relative; z-index: 1; width: 100%; height: auto; display: block;
+  /* el borde derecho y la parte de abajo se funden en la luz */
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 99%), linear-gradient(to bottom, #000 78%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 86%, transparent 99%), linear-gradient(to bottom, #000 78%, transparent 97%);
+  mask-composite: intersect;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255, 255, 255, .9)) drop-shadow(0 0 30px rgba(236, 79, 156, .35));
 }
-.print::before { /* cinta scotch */
-  content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 28px; transform: translateX(-50%) rotate(3deg);
-  background: rgba(247, 168, 203, .75); z-index: 2;
-}
-.print-photo { position: relative; aspect-ratio: 930 / 1338; max-width: 100%; overflow: hidden; background: var(--ink); }
-.print-photo img { width: 100%; height: 100%; object-fit: cover; }
-.print-cap { font-family: var(--f-script); font-size: clamp(24px, 2.6vw, 32px); color: var(--pink); text-align: center; margin: 0; padding: 6px 0 10px; line-height: 1.1; }
-.stamp {
-  position: absolute; right: 12px; bottom: 10px; font-family: var(--f-type); font-weight: 700; font-size: 14px;
-  color: var(--stamp); letter-spacing: .12em; text-shadow: 0 0 6px rgba(255, 138, 31, .8);
-}
+/* pradera con flores que tapa el corte de la foto */
+.niebla { display: none; }
+.pradera { display: none; position: absolute; left: 10%; right: 10%; width: 80%; bottom: 18px; width: 100%; height: 70px; z-index: 2; }
+.flores { position: absolute; left: 0; right: 0; bottom: 10px; height: 80px; z-index: 3; pointer-events: none; }
+.fl { position: absolute; stroke: var(--pink); stroke-width: 1.5; }
+.fl.a { width: 46px; height: 46px; left: 6%; bottom: 14px; fill: #fff; animation: spin 18s linear infinite; }
+.fl.b { width: 30px; height: 30px; left: 20%; bottom: 34px; fill: var(--blush); }
+.fl.c { width: 52px; height: 52px; left: 34%; bottom: 4px; fill: #fff; animation: spin 26s linear infinite reverse; }
+.fl.d { width: 28px; height: 28px; left: 50%; bottom: 40px; fill: #e8d4ff; }
+.fl.e { width: 44px; height: 44px; left: 62%; bottom: 10px; fill: var(--bubble); animation: spin 22s linear infinite; }
+.fl.f { width: 32px; height: 32px; left: 78%; bottom: 36px; fill: #fff; }
+.fl.g { width: 48px; height: 48px; left: 88%; bottom: 6px; fill: var(--blush); animation: spin 20s linear infinite reverse; }
+.stamp { display: none; }
 /* luces de hada */
 .orb {
   position: absolute; border-radius: 50%; background: #fff; pointer-events: none;
@@ -312,8 +320,6 @@ dialog::backdrop { background: rgba(23, 18, 15, .55); backdrop-filter: blur(3px)
 .ficha-body p { margin: 0; white-space: pre-line; max-width: 62ch; }
 
 .fairy { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.print { transition: transform .4s ease; }
-.print:hover { transform: rotate(0deg) scale(1.03); }
 .polvo {
   position: fixed; z-index: 200; width: 9px; height: 9px; margin: -4px 0 0 -4px; pointer-events: none;
   background: var(--c); border-radius: 50%; box-shadow: 0 0 8px 2px var(--c);
