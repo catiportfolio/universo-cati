@@ -112,7 +112,7 @@ a { color: inherit; }
 .brillos .b7 { width: 40px; height: 40px; left: 24%; top: 92%; animation-delay: 1.5s; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; padding-block: 72px 96px; overflow: hidden; isolation: isolate; }
+.hero { position: relative; padding-block: 72px 96px; overflow-x: clip; isolation: isolate; }
 @media (min-width: 900px) { .hero { padding-block: 120px 140px; } }
 .hero-text { position: relative; z-index: 2; min-width: 0; max-width: 900px; }
 .giant {
@@ -246,7 +246,7 @@ a { color: inherit; }
 .feature-meta b { background: var(--ink); color: var(--bubble); padding: 1px 8px; margin-right: 10px; font-weight: 700; }
 .feature-text { font-family: var(--f-serif); font-size: clamp(22px, 2.3vw, 30px); line-height: 1.2; max-width: 32ch; margin: 0 0 24px; }
 .feature-art { position: relative; min-width: 0; display: grid; place-items: center; }
-.feature-art img { border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(2deg); }
+.feature-art img:not(.planeta) { border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(2deg); }
 .planeta.p-feature { width: 95%; right: -30%; top: -25%; opacity: .85; }
 
 .btn {
