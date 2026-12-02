@@ -190,32 +190,37 @@
   document.getElementById("mundo-volver").addEventListener("click", function () { mundoDlg.close(); });
   mundoDlg.addEventListener("close", function () { mundoDlg.classList.remove("viajando"); });
 
+  var PLATILLO = '<svg class="platillo" viewBox="0 0 220 70" aria-hidden="true"><ellipse cx="110" cy="30" rx="106" ry="24" fill="#f6efe4" stroke="#3b0b3f" stroke-width="4"/><ellipse cx="110" cy="24" rx="80" ry="10" fill="#ffd1ea" stroke="#3b0b3f" stroke-width="3"/><circle class="luz" cx="40" cy="36" r="6"/><circle class="luz l2" cx="80" cy="44" r="6"/><circle class="luz l3" cx="140" cy="44" r="6"/><circle class="luz" cx="180" cy="36" r="6"/><path d="M80 52 L70 66 M140 52 L150 66" stroke="#3b0b3f" stroke-width="4" stroke-linecap="round"/></svg>';
   function burbuja(t, i, seccion) {
     var src = tapa(t);
     var meta = [t.tipo, t.anio].filter(Boolean).join(" · ");
-    var bola = h("span", { class: "burbuja-bola" },
+    var cupula = h("span", { class: "cupula" },
       src ? h("img", { src: src, alt: "", loading: "lazy" }) : h("span", { class: "burbuja-texto", text: t.titulo }),
       h("span", { class: "holo", "aria-hidden": "true" }),
       h("span", { class: "reflejo", "aria-hidden": "true" }));
-    var btn = h("button", { class: "burbuja", type: "button", "aria-label": "Abrir " + t.titulo },
+    var cuerpo = h("span", { class: "nave-cuerpo" }, cupula);
+    cuerpo.insertAdjacentHTML("beforeend", PLATILLO);
+    var btn = h("button", { class: "navecita", type: "button", "aria-label": "Abrir " + t.titulo },
       t.etiqueta ? h("span", { class: "label", text: t.etiqueta }) : null,
-      bola,
+      cuerpo,
+      h("span", { class: "rayo-nave", "aria-hidden": "true" }),
       h("span", { class: "cap" }, h("b", { text: t.titulo }), meta ? h("span", { text: meta }) : null));
     btn.style.setProperty("--i", i);
     if (!calma && mouse) {
       btn.addEventListener("pointermove", function (e) {
-        var r = bola.getBoundingClientRect();
+        var r = cupula.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        bola.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); bola.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
-        bola.style.setProperty("--rx", ((0.5 - y) * 18).toFixed(1) + "deg"); bola.style.setProperty("--ry", ((x - 0.5) * 18).toFixed(1) + "deg");
+        cupula.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); cupula.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+        cuerpo.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(1) + "deg");
       });
-      btn.addEventListener("pointerleave", function () { bola.style.setProperty("--rx", "0deg"); bola.style.setProperty("--ry", "0deg"); });
+      btn.addEventListener("pointerleave", function () { cuerpo.style.setProperty("--ry", "0deg"); });
     }
-    btn.addEventListener("click", function (e) {
-      var r = bola.getBoundingClientRect();
-      estallido(r.left + r.width / 2, r.top + r.height / 2, 22);
-      btn.classList.add("revienta");
-      setTimeout(function () { openFicha(t, seccion); btn.classList.remove("revienta"); }, calma ? 0 : 320);
+    btn.addEventListener("click", function () {
+      var r = cuerpo.getBoundingClientRect();
+      estallido(r.left + r.width / 2, r.bottom - 10, 22);
+      btn.classList.add("despega");
+      setTimeout(function () { openFicha(t, seccion); }, calma ? 0 : 520);
+      setTimeout(function () { btn.classList.remove("despega"); }, calma ? 0 : 1100);
     });
     return btn;
   }
