@@ -213,7 +213,24 @@
     {
       "titulo": "Fotografía",
       "bajada": "Lo que veo cuando tengo una cámara en la mano.",
-      "trabajos": []
+      "trabajos": [
+        {
+          "titulo": "Fotografía analógica",
+          "tipo": "Fotografía · Blanco y negro",
+          "anio": "",
+          "etiqueta": "",
+          "imagen": "/images/fotografia/foto-01.jpg",
+          "galeria": [
+            "/images/fotografia/foto-02.jpg",
+            "/images/fotografia/foto-03.jpg",
+            "/images/fotografia/foto-04.jpg",
+            "/images/fotografia/foto-05.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        }
+      ]
     },
     {
       "titulo": "Fotos editadas",
