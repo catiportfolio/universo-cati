@@ -82,6 +82,7 @@ collections:
         fields:
           - { label: Nombre, name: nombre, widget: string }
           - { label: Frase de presentación, name: frase, widget: string }
+          - { label: "Lo que hago (debajo de la frase)", name: roles, widget: string, required: false }
           - { label: Cita en rosa, name: cita, widget: string, required: false }
           - { label: Sobre mí, name: bio, widget: text }
           - label: Mis planetas (datos rápidos)
