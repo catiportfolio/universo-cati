@@ -273,7 +273,23 @@
     {
       "titulo": "Yo como modelo",
       "bajada": "Cuando la foto soy yo.",
-      "trabajos": []
+      "trabajos": [
+        {
+          "titulo": "Yo como modelo",
+          "tipo": "Modelo · Blanco y negro",
+          "anio": "",
+          "etiqueta": "",
+          "imagen": "/images/modelo/modelo-01.jpg",
+          "galeria": [
+            "/images/modelo/modelo-02.jpg",
+            "/images/modelo/modelo-03.jpg",
+            "/images/modelo/modelo-04.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        }
+      ]
     }
   ]
 }
