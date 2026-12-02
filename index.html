@@ -80,12 +80,15 @@
       </button>
       <p class="globo" id="globo" role="status" aria-live="polite"></p>
 
+      <div class="convoy" id="convoy" aria-hidden="true"></div>
+
       <div class="hero-text">
         <p class="etiqueta">bienvenido al universo de</p>
         <h1 id="hero-nombre" class="giant" data-bind="nombre">Cati</h1>
-        <p class="type hero-frase" data-bind="frase">Ser de otro planeta.</p>
-        <p class="type hero-roles" data-bind="roles">Productora, directora, fotógrafa, modelo y guionista.</p>
-        <p class="serif-quote" data-bind="cita">Así veo yo el mundo: en color rosa.</p>
+        <p class="type hero-frase en-nave" data-bind="frase">Ser de otro planeta.</p>
+        <p class="type hero-roles en-nave" data-bind="roles">Productora, directora, fotógrafa, modelo y guionista.</p>
+        <p class="serif-quote en-nave" data-bind="cita">Así veo yo el mundo: en color rosa.</p>
+        <div class="pista-naves" id="pista-naves" aria-hidden="true"></div>
         <a class="bajar" href="#sobre-mi">explorá el universo <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -182,10 +185,47 @@
       <p class="etiqueta" id="mundo-etiqueta">llegaste al planeta</p>
       <h2 class="section-title" id="mundo-titulo"></h2>
       <p class="mundo-bajada" id="mundo-bajada"></p>
-      <p class="works-pista">Tocá una estrella de la constelación para abrir el trabajo.</p>
+      <p class="works-pista" id="mundo-pista">Tocá una estrella de la constelación para abrir el trabajo.</p>
+      <button class="boton-lluvia" type="button" id="mundo-lluvia" hidden>✦ Que llueva de nuevo</button>
       <div class="constelacion" id="constelacion"></div>
+      <div class="mesa muro" id="muro" hidden></div>
     </div>
   </dialog>
+
+  <dialog id="campana" class="vista-crema" aria-labelledby="campana-titulo">
+    <div class="campana-escena gutter">
+      <div class="campana-texto">
+        <button class="volver" type="button" data-cerrar>← volver</button>
+        <p class="etiqueta" id="campana-eti"></p>
+        <h2 class="campana-titulo" id="campana-titulo"></h2>
+        <p class="campana-lema" id="campana-lema"></p>
+        <p class="campana-concepto" id="campana-concepto"></p>
+        <div class="chips" id="campana-chips"></div>
+        <p class="works-pista">Pasá el mouse (o tocá) las palabras con <b>✦</b> o los botones.</p>
+        <div class="campana-datos" id="campana-datos"></div>
+        <p id="campana-pres"></p>
+      </div>
+      <div class="campana-lado">
+        <p class="titulo-grupo" id="campana-grupo" aria-live="polite"></p>
+        <div class="mesa" id="campana-mesa"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="especial" class="vista-crema" aria-label="Trabajo">
+    <div class="gutter especial-inner">
+      <button class="volver" type="button" data-cerrar>← volver</button>
+      <div id="especial-body"></div>
+    </div>
+  </dialog>
+
+  <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <img id="visor-img" alt="">
+    <button class="v-cerrar" type="button" aria-label="Cerrar">✕</button>
+    <button class="v-ant" type="button" aria-label="Foto anterior">←</button>
+    <button class="v-sig" type="button" aria-label="Foto siguiente">→</button>
+    <span class="v-cuenta" id="visor-cuenta"></span>
+  </div>
 
   <dialog id="ficha" aria-labelledby="ficha-titulo">
     <button class="close" type="button" aria-label="Cerrar" id="ficha-cerrar">✕</button>

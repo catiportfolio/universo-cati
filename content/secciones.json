@@ -15,7 +15,8 @@
           ],
           "titulo": "Mi abuelo vio un ovni",
           "link": "https://youtu.be/HTGxsvUsmlE?si=BzQVkaVsF4jBVOKi",
-          "textoLink": "Ver en YouTube"
+          "textoLink": "Ver en YouTube",
+          "especial": "abuelo"
         },
         {
           "descripcion": "Me entrevistaron en Crónica para hablar del video de mi abuelo y del ovni.",
@@ -26,7 +27,8 @@
           "galeria": [],
           "titulo": "Cati en Crónica",
           "link": "",
-          "textoLink": "Ver la entrevista"
+          "textoLink": "Ver la entrevista",
+          "especial": "cronica"
         }
       ]
     },
@@ -41,25 +43,8 @@
           "etiqueta": "Producción y dirección",
           "marca": "Grasa",
           "rol": "Productora y directora",
-          "concepto": "Distintas personalidades. Distintos estilos. Distintas formas de expresarse. Lo que une a esta familia no es la similitud, sino la libertad de ser. La verdadera familia no te pide que encajes: te hace lugar.",
-          "detalles": [
-            {
-              "titulo": "Estética",
-              "texto": "Espontánea, cotidiana y auténtica. La interacción entre las personas es la protagonista: imágenes naturales, con movimiento, complicidad y sensación de momento real."
-            },
-            {
-              "titulo": "Casting",
-              "texto": "Una familia elegida: padre, madre y tres hermanos, cada uno con su propio estilo."
-            },
-            {
-              "titulo": "Locación",
-              "texto": "Una casa real, recorrida por ambientes: living, comedor y baño, con props pensados para cada uno."
-            },
-            {
-              "titulo": "Entregables",
-              "texto": "15 fotos."
-            }
-          ],
+          "concepto": "Distintas personalidades. Distintos [estilos|looks]. Lo que une a esta [familia|casting] no es la similitud, sino la [libertad de ser|mundo]. La verdadera familia no te pide que encajes: [te hace lugar|casa].",
+          "detalles": [],
           "imagen": "",
           "galeria": [
             "/images/campanas/grasa/01.jpg",
@@ -73,7 +58,138 @@
           ],
           "descripcion": "",
           "link": "",
-          "textoLink": ""
+          "textoLink": "",
+          "etiquetaCampana": "campaña · propuesta creativa 2026",
+          "lema": "Pertenecer sin parecerse",
+          "datos": [
+            {
+              "titulo": "Marca",
+              "dato": "Grasa"
+            },
+            {
+              "titulo": "Mi rol",
+              "dato": "Productora y directora"
+            },
+            {
+              "titulo": "Entregables",
+              "dato": "15 fotos"
+            }
+          ],
+          "referencias": [
+            {
+              "id": "mundo",
+              "nombre": "Mundo visual",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag10-1.jpg",
+                "/images/campanas/grasa/ref/pag10-3.jpg",
+                "/images/campanas/grasa/ref/pag10-4.jpg",
+                "/images/campanas/grasa/ref/pag10-5.jpg",
+                "/images/campanas/grasa/ref/pag12-0.jpg",
+                "/images/campanas/grasa/ref/pag12-3.jpg",
+                "/images/campanas/grasa/ref/pag12-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "casting",
+              "nombre": "Casting",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag6-0.jpg",
+                "/images/campanas/grasa/ref/pag6-1.jpg",
+                "/images/campanas/grasa/ref/pag6-2.jpg",
+                "/images/campanas/grasa/ref/pag6-3.jpg",
+                "/images/campanas/grasa/ref/pag6-4.jpg"
+              ],
+              "notas": [
+                "padre · silver",
+                "madre · fátima",
+                "hijo",
+                "hija",
+                "hijo"
+              ]
+            },
+            {
+              "id": "looks",
+              "nombre": "Looks",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag7-0.jpg",
+                "/images/campanas/grasa/ref/pag7-1.jpg",
+                "/images/campanas/grasa/ref/pag7-2.jpg",
+                "/images/campanas/grasa/ref/pag7-3.jpg",
+                "/images/campanas/grasa/ref/pag7-4.jpg"
+              ],
+              "notas": [
+                "hermanos",
+                "padre",
+                "hermana",
+                "madre",
+                "hermana"
+              ]
+            },
+            {
+              "id": "casa",
+              "nombre": "Locación",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag8-1.jpg",
+                "/images/campanas/grasa/ref/pag8-2.jpg",
+                "/images/campanas/grasa/ref/pag8-0.jpg"
+              ],
+              "notas": [
+                "living",
+                "comedor",
+                "baño"
+              ]
+            },
+            {
+              "id": "living",
+              "nombre": "Living",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag9b-3.jpg",
+                "/images/campanas/grasa/ref/pag9b-7.jpg",
+                "/images/campanas/grasa/ref/pag9b-2.jpg",
+                "/images/campanas/grasa/ref/pag9b-5.jpg",
+                "/images/campanas/grasa/ref/pag9b-4.jpg",
+                "/images/campanas/grasa/ref/pag9b-6.jpg",
+                "/images/campanas/grasa/ref/pag10-6.jpg",
+                "/images/campanas/grasa/ref/pag10-0.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "comedor",
+              "nombre": "Comedor",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag11b-3.jpg",
+                "/images/campanas/grasa/ref/pag11b-2.jpg",
+                "/images/campanas/grasa/ref/pag11b-6.jpg",
+                "/images/campanas/grasa/ref/pag11b-5.jpg",
+                "/images/campanas/grasa/ref/pag11b-4.jpg",
+                "/images/campanas/grasa/ref/pag12-1.jpg",
+                "/images/campanas/grasa/ref/pag12-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "bano",
+              "nombre": "Baño",
+              "fotos": [
+                "/images/campanas/grasa/ref/pag8-0.jpg",
+                "/images/campanas/grasa/ref/pag14b-0.jpg",
+                "/images/campanas/grasa/ref/pag14b-1.jpg",
+                "/images/campanas/grasa/ref/pag15b-0.jpg",
+                "/images/campanas/grasa/ref/pag15b-1.jpg",
+                "/images/campanas/grasa/ref/pag15b-2.jpg"
+              ],
+              "notas": [
+                "el baño",
+                "padre",
+                "madre",
+                "vic",
+                "valen",
+                "max"
+              ]
+            }
+          ]
         },
         {
           "titulo": "Sadaels",
@@ -82,25 +198,8 @@
           "etiqueta": "",
           "marca": "Sadaels",
           "rol": "",
-          "concepto": "Una figura femenina que atraviesa tres estados: de la levedad etérea a la presencia ritual. La danza como transformación, el cuerpo como portal. Una figura que no se define por lo que es, sino por lo que está siendo.",
-          "detalles": [
-            {
-              "titulo": "Los tres estados",
-              "texto": "Levedad etérea: el cuerpo que flota, la forma que desaparece.\nEl umbral: la tensión, ni frágil ni poderosa, el momento exacto entre los dos.\nLa invocación: trance y expansión, la presencia que no cabe en un cuerpo."
-            },
-            {
-              "titulo": "Styling",
-              "texto": "Cada look tiene que poder moverse: nada que restrinja el cuerpo. La silueta se completa con el movimiento. Sin accesorios, calzado mínimo o descalza, y la paleta avanza también en el vestuario."
-            },
-            {
-              "titulo": "Beauty",
-              "texto": "De la piel luminosa casi sin maquillaje y el pelo suelto, al ojo ahumado en marrón y negro con labios rojos oscuros delineados."
-            },
-            {
-              "titulo": "Paleta",
-              "texto": "Del blanco puro y el pergamino, pasando por el sepia y el bordeaux, hasta la tierra ritual y el negro cálido."
-            }
-          ],
+          "concepto": "Una figura femenina que atraviesa tres estados: de la [levedad etérea|levedad] a la [presencia ritual|invocacion]. La danza como transformación, [el cuerpo como portal|umbral]. Una figura que no se define por lo que es, sino por lo que [está siendo|looks].",
+          "detalles": [],
           "imagen": "",
           "galeria": [
             "/images/campanas/sadaels/01.jpg",
@@ -116,7 +215,95 @@
           ],
           "descripcion": "",
           "link": "",
-          "textoLink": ""
+          "textoLink": "",
+          "etiquetaCampana": "campaña · fotografía y danza",
+          "lema": "La danza como transformación",
+          "datos": [
+            {
+              "titulo": "Marca",
+              "dato": "Sadaels"
+            },
+            {
+              "titulo": "Estados",
+              "dato": "Levedad · Umbral · Invocación"
+            }
+          ],
+          "referencias": [
+            {
+              "id": "levedad",
+              "nombre": "Levedad",
+              "fotos": [
+                "/images/campanas/sadaels/ref/pag5-0.jpg",
+                "/images/campanas/sadaels/ref/pag6s-0.jpg",
+                "/images/campanas/sadaels/ref/pag6s-1.jpg",
+                "/images/campanas/sadaels/ref/pag7-full.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "umbral",
+              "nombre": "Umbral",
+              "fotos": [
+                "/images/campanas/sadaels/ref/pag8-0.jpg",
+                "/images/campanas/sadaels/ref/pag3-0.jpg",
+                "/images/campanas/sadaels/ref/pag9s-0.jpg",
+                "/images/campanas/sadaels/ref/pag10s-0.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "invocacion",
+              "nombre": "Invocación",
+              "fotos": [
+                "/images/campanas/sadaels/ref/pag11-full.jpg",
+                "/images/campanas/sadaels/ref/pag12-0.jpg",
+                "/images/campanas/sadaels/ref/pag12-1.jpg",
+                "/images/campanas/sadaels/ref/pag12-2.jpg",
+                "/images/campanas/sadaels/ref/pag12-3.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "looks",
+              "nombre": "Looks",
+              "fotos": [
+                "/images/campanas/sadaels/ref/pag14-0.jpg",
+                "/images/campanas/sadaels/ref/pag15-0.jpg",
+                "/images/campanas/sadaels/ref/pag15-1.jpg",
+                "/images/campanas/sadaels/ref/pag16-0.jpg",
+                "/images/campanas/sadaels/ref/pag16-1.jpg"
+              ],
+              "notas": [
+                "look 1",
+                "look 2",
+                "look 2",
+                "look 3",
+                "look 3"
+              ]
+            },
+            {
+              "id": "beauty",
+              "nombre": "Beauty",
+              "fotos": [
+                "/images/campanas/sadaels/ref/pag17-0.jpg",
+                "/images/campanas/sadaels/ref/pag17-1.jpg",
+                "/images/campanas/sadaels/ref/pag17-2.jpg"
+              ],
+              "notas": [
+                "levedad",
+                "umbral",
+                "invocación"
+              ]
+            },
+            {
+              "id": "locacion",
+              "nombre": "Locación",
+              "fotos": [
+                "/images/campanas/sadaels/ref/pag18-0.jpg"
+              ],
+              "notas": []
+            }
+          ]
         },
         {
           "titulo": "Te espero despierta",
@@ -125,17 +312,8 @@
           "etiqueta": "",
           "marca": "",
           "rol": "",
-          "concepto": "Una campaña que retrata dos formas distintas de vivir una relación. Él, un hombre de noche, disfruta de las cenas, los encuentros y la vida social. Ella encuentra su felicidad en la tranquilidad de su casa, en sus propios tiempos y en los pequeños momentos cotidianos. No necesitan compartir todos los planes para compartir el mismo amor.",
-          "detalles": [
-            {
-              "titulo": "Ellos",
-              "texto": "Dos personalidades diferentes, dos maneras de disfrutar la vida y un vínculo que permanece."
-            },
-            {
-              "titulo": "Puesta",
-              "texto": "Juego de alturas entre los dos: ella sentada en el piso o en el sillón, él sentado o parado."
-            }
-          ],
+          "concepto": "Él, [un hombre de noche|el], disfruta de las cenas, los encuentros y la vida social. Ella encuentra su felicidad en [la tranquilidad de su casa|ella], en sus propios tiempos. No necesitan compartir todos los planes para compartir [el mismo amor|ellos].",
+          "detalles": [],
           "imagen": "",
           "galeria": [
             "/images/campanas/despierta/01.jpg",
@@ -145,7 +323,60 @@
           ],
           "descripcion": "",
           "link": "",
-          "textoLink": ""
+          "textoLink": "",
+          "etiquetaCampana": "campaña · propuesta creativa",
+          "lema": "Dos formas de vivir el amor",
+          "datos": [
+            {
+              "titulo": "Formato",
+              "dato": "Campaña de fotos"
+            },
+            {
+              "titulo": "Puesta",
+              "dato": "Ella en el piso o el sillón, él sentado o parado"
+            }
+          ],
+          "referencias": [
+            {
+              "id": "ellos",
+              "nombre": "Ellos",
+              "fotos": [
+                "/images/campanas/despierta/ref/ellos-0.jpg",
+                "/images/campanas/despierta/ref/ellos-1.jpg",
+                "/images/campanas/despierta/ref/ellos-2.jpg",
+                "/images/campanas/despierta/ref/ellos-3.jpg",
+                "/images/campanas/despierta/ref/ellos-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "el",
+              "nombre": "Él",
+              "fotos": [
+                "/images/campanas/despierta/ref/el-0.jpg",
+                "/images/campanas/despierta/ref/el-1.jpg",
+                "/images/campanas/despierta/ref/el-2.jpg",
+                "/images/campanas/despierta/ref/el-3.jpg",
+                "/images/campanas/despierta/ref/el-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "ella",
+              "nombre": "Ella",
+              "fotos": [
+                "/images/campanas/despierta/ref/ella-0.jpg",
+                "/images/campanas/despierta/ref/ella-1.jpg",
+                "/images/campanas/despierta/ref/ella-2.jpg",
+                "/images/campanas/despierta/ref/ella-3.jpg",
+                "/images/campanas/despierta/ref/ella-4.jpg",
+                "/images/campanas/despierta/ref/ella-5.jpg",
+                "/images/campanas/despierta/ref/ella-6.jpg",
+                "/images/campanas/despierta/ref/ella-7.jpg"
+              ],
+              "notas": []
+            }
+          ]
         },
         {
           "titulo": "LW Cathy · Talismanes",
@@ -154,17 +385,8 @@
           "etiqueta": "",
           "marca": "LW Cathy",
           "rol": "",
-          "concepto": "Los collares no son solo accesorios: son talismanes, reliquias que cargan memorias, dolor y belleza. Cada fotografía será un retrato íntimo, como si los collares fueran objetos sagrados que protegen, hipnotizan o condenan a quien los lleva.",
-          "detalles": [
-            {
-              "titulo": "Moodboard",
-              "texto": "Retrato antiguo, imaginería religiosa y fotografía de época."
-            },
-            {
-              "titulo": "Makeup",
-              "texto": "Pieles pálidas y labios oscuros, con una belleza melancólica."
-            }
-          ],
+          "concepto": "Los collares no son solo accesorios: son [talismanes|collares], reliquias que cargan [memorias, dolor y belleza|moodboard]. Cada fotografía será un [retrato íntimo|makeup], como si los collares fueran [objetos sagrados|sagrado] que protegen, hipnotizan o condenan a quien los lleva.",
+          "detalles": [],
           "imagen": "",
           "galeria": [
             "/images/campanas/lwcathy/01.jpg",
@@ -176,7 +398,62 @@
           ],
           "descripcion": "",
           "link": "",
-          "textoLink": ""
+          "textoLink": "",
+          "etiquetaCampana": "brief · fotografía de producto",
+          "lema": "Los collares como talismanes",
+          "datos": [
+            {
+              "titulo": "Marca",
+              "dato": "LW Cathy"
+            },
+            {
+              "titulo": "Producto",
+              "dato": "Collares"
+            }
+          ],
+          "referencias": [
+            {
+              "id": "moodboard",
+              "nombre": "Moodboard",
+              "fotos": [
+                "/images/campanas/lwcathy/ref/pag3-0.jpg",
+                "/images/campanas/lwcathy/ref/pag3-1.jpg",
+                "/images/campanas/lwcathy/ref/pag3-3.jpg",
+                "/images/campanas/lwcathy/ref/pag3-5.jpg",
+                "/images/campanas/lwcathy/ref/pag4-1.jpg",
+                "/images/campanas/lwcathy/ref/pag4-4.jpg",
+                "/images/campanas/lwcathy/ref/pag1-full.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "sagrado",
+              "nombre": "Lo sagrado",
+              "fotos": [
+                "/images/campanas/lwcathy/ref/pag3-2.jpg",
+                "/images/campanas/lwcathy/ref/pag2-0.jpg",
+                "/images/campanas/lwcathy/ref/pag3-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "makeup",
+              "nombre": "Makeup",
+              "fotos": [
+                "/images/campanas/lwcathy/ref/pag5-0.jpg",
+                "/images/campanas/lwcathy/ref/pag5-1.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "collares",
+              "nombre": "Collares",
+              "fotos": [
+                "/images/campanas/lwcathy/ref/collares.jpg"
+              ],
+              "notas": []
+            }
+          ]
         },
         {
           "titulo": "Caro Cuore",
@@ -185,28 +462,64 @@
           "etiqueta": "",
           "marca": "Caro Cuore",
           "rol": "",
-          "concepto": "Caro Cuore nos transmite a esa mujer libre, conectada con la naturaleza y con ella misma. Nos muestra la belleza de lo natural.",
-          "detalles": [
-            {
-              "titulo": "Inspiración",
-              "texto": "Para esta producción me inspiré sobre todo en Frontispiece to “The Dial”, de Charles Ricketts (1886). Esa obra me transporta a algún lugar místico: me da intriga, poder, sensualidad y, sobre todo, comodidad."
-            },
-            {
-              "titulo": "Locación",
-              "texto": "Mar Azul, Buenos Aires: el bosque."
-            },
-            {
-              "titulo": "Pelo y maquillaje",
-              "texto": "Pelo larguísimo y ondulado, piel natural."
-            }
-          ],
+          "concepto": "Caro Cuore nos transmite a esa mujer libre, conectada con la [naturaleza|locacion] y [con ella misma|model]. Me inspiré en una obra de Charles Ricketts (1886) que me transporta a un [lugar místico|inspiracion] y me da intriga, poder, sensualidad y, sobre todo, [comodidad|hair].",
+          "detalles": [],
           "imagen": "",
           "galeria": [
             "/images/campanas/carocuore/01.jpg"
           ],
           "descripcion": "",
           "link": "",
-          "textoLink": ""
+          "textoLink": "",
+          "etiquetaCampana": "campaña · moda",
+          "lema": "Una mujer libre",
+          "datos": [
+            {
+              "titulo": "Marca",
+              "dato": "Caro Cuore"
+            },
+            {
+              "titulo": "Locación",
+              "dato": "Mar Azul, Buenos Aires"
+            }
+          ],
+          "referencias": [
+            {
+              "id": "inspiracion",
+              "nombre": "Inspiración",
+              "fotos": [
+                "/images/campanas/carocuore/ref/col-0.jpg",
+                "/images/campanas/carocuore/ref/pag1-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "model",
+              "nombre": "Model",
+              "fotos": [
+                "/images/campanas/carocuore/ref/pag1-2.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "hair",
+              "nombre": "Hair & make up",
+              "fotos": [
+                "/images/campanas/carocuore/ref/pag1-3.jpg",
+                "/images/campanas/carocuore/ref/pag1-6.jpg",
+                "/images/campanas/carocuore/ref/pag1-4.jpg"
+              ],
+              "notas": []
+            },
+            {
+              "id": "locacion",
+              "nombre": "Locación",
+              "fotos": [
+                "/images/campanas/carocuore/ref/pag1-5.jpg"
+              ],
+              "notas": []
+            }
+          ]
         }
       ]
     },
@@ -266,7 +579,8 @@
           "link": "",
           "textoLink": ""
         }
-      ]
+      ],
+      "estilo": "muro"
     },
     {
       "titulo": "Fotos editadas",
@@ -292,7 +606,8 @@
           "link": "",
           "textoLink": ""
         }
-      ]
+      ],
+      "estilo": "muro"
     }
   ]
 }
