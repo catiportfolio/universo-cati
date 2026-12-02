@@ -58,6 +58,10 @@ collections:
           - { label: Imagen, name: imagen, widget: image, required: false, hint: "Opcional. Si no ponés imagen, se muestra el dibujo del ovni." }
           - { label: Link, name: link, widget: string, required: false }
           - { label: Texto del botón, name: textoLink, widget: string, required: false }
+          - { label: "Historia del ovni: título", name: historiaTitulo, widget: string, required: false, hint: "Aparece cuando alguien toca el ovni." }
+          - { label: "Historia del ovni: texto", name: historia, widget: text, required: false, hint: "Contá la historia del abuelo como quieras que la lean. Dejá una línea vacía entre párrafos." }
+          - { label: "Historia del ovni: link al video", name: linkHistoria, widget: string, required: false, hint: "El link de YouTube del video del abuelo." }
+          - { label: "Historia del ovni: texto del botón", name: textoLinkHistoria, widget: string, required: false }
 
       - name: perfil
         label: "Sobre mí y contacto"

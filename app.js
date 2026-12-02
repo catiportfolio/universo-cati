@@ -124,7 +124,9 @@
   }
 
   /* ---------- destacado ---------- */
+  var DESTACADO = {};
   function renderDestacado(d) {
+    DESTACADO = d || {};
     var sec = document.getElementById("destacado");
     if (!d || d.mostrar === false || !d.titulo) return;
     sec.hidden = false;
@@ -202,9 +204,143 @@
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
-  /* ---------- magia con el mouse ---------- */
+  /* ---------- estallido de estrellitas ---------- */
   var calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var ROSAS = ["#ff1f8e", "#ff7cc0", "#ffc0df", "#ff4fa8"];
+  function estallido(x, y, n) {
+    if (calma) return;
+    n = n || 12;
+    for (var i = 0; i < n; i++) {
+      var e = document.createElement("span");
+      e.className = "estallido";
+      var ang = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+      var dist = 40 + Math.random() * 60;
+      e.style.left = x + "px"; e.style.top = y + "px";
+      e.style.setProperty("--tx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      e.style.setProperty("--ty", (Math.sin(ang) * dist).toFixed(1) + "px");
+      e.style.setProperty("--c", ROSAS[i % ROSAS.length]);
+      e.style.setProperty("--s", (0.6 + Math.random() * 0.9).toFixed(2));
+      document.body.appendChild(e);
+      setTimeout(function (el) { el.remove(); }.bind(null, e), 800);
+    }
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("dialog, input, textarea, select")) return;
+    estallido(e.clientX, e.clientY, 10);
+  });
+
+  /* ---------- la historia del ovni ---------- */
+  var hist = document.getElementById("historia");
+  var histTexto = document.getElementById("historia-texto");
+  var tipeando = null;
+  document.getElementById("historia-cerrar").addEventListener("click", function () { hist.close(); });
+  hist.addEventListener("click", function (e) { if (e.target === hist) hist.close(); });
+  hist.addEventListener("close", function () { if (tipeando) { clearInterval(tipeando); tipeando = null; } });
+
+  function abrirHistoria() {
+    var d = DESTACADO;
+    var texto = String(d.historia || d.sinopsis || "").trim();
+    document.getElementById("historia-titulo").textContent = d.historiaTitulo || "La noche del ovni";
+    var acc = document.getElementById("historia-acciones");
+    acc.textContent = "";
+    var link = safeUrl(d.linkHistoria);
+    if (link) acc.append(h("a", { class: "btn", href: link, target: "_blank", rel: "noopener" }, (d.textoLinkHistoria || "Ver el video") + " →"));
+    var parrafos = texto.split(/\n\s*\n/);
+    histTexto.textContent = "";
+    if (typeof hist.showModal === "function") hist.showModal(); else hist.setAttribute("open", "");
+    if (calma) { parrafos.forEach(function (p) { histTexto.append(h("p", { text: p })); }); return; }
+    // máquina de escribir: letra por letra; un toque en el texto la completa
+    var pi = 0, ci = 0, actual = h("p");
+    histTexto.append(actual);
+    acc.hidden = true;
+    function completar() {
+      clearInterval(tipeando); tipeando = null;
+      histTexto.textContent = "";
+      parrafos.forEach(function (p) { histTexto.append(h("p", { text: p })); });
+      acc.hidden = false;
+    }
+    histTexto.onclick = function () { if (tipeando) completar(); };
+    tipeando = setInterval(function () {
+      if (pi >= parrafos.length) { clearInterval(tipeando); tipeando = null; acc.hidden = false; return; }
+      var p = parrafos[pi];
+      ci += 2;
+      actual.textContent = p.slice(0, ci);
+      if (ci >= p.length) { pi++; ci = 0; if (pi < parrafos.length) { actual = h("p"); histTexto.append(actual); } }
+    }, 22);
+  }
+
+  var ovniBtn = document.getElementById("ovni-btn");
+  if (ovniBtn) ovniBtn.addEventListener("click", function () {
+    var r = ovniBtn.getBoundingClientRect();
+    ovniBtn.classList.remove("abduce"); void ovniBtn.offsetWidth; ovniBtn.classList.add("abduce");
+    estallido(r.left + r.width / 2, r.top + r.height * 0.45, 18);
+    setTimeout(abrirHistoria, calma ? 0 : 650);
+    setTimeout(function () { ovniBtn.classList.remove("abduce"); }, 1400);
+  });
+
+  // un ovnicito que cruza la pantalla cada tanto
+  var volador = document.getElementById("ovni-volador");
+  if (volador && !calma) {
+    volador.hidden = false;
+    volador.addEventListener("click", function (e) {
+      estallido(e.clientX, e.clientY, 16);
+      volador.classList.remove("vuela");
+      abrirHistoria();
+    });
+    volador.addEventListener("animationend", function () { volador.classList.remove("vuela"); });
+    function volar() {
+      if (!document.hidden && !volador.classList.contains("vuela")) {
+        volador.style.top = (12 + Math.random() * 55).toFixed(0) + "vh";
+        volador.classList.toggle("al-reves", Math.random() < 0.5);
+        void volador.offsetWidth;
+        volador.classList.add("vuela");
+      }
+      setTimeout(volar, 16000 + Math.random() * 14000);
+    }
+    setTimeout(volar, 5000);
+  }
+
+  /* ---------- letras de CATI que saltan ---------- */
+  var nombre = document.getElementById("hero-nombre");
+  function partirLetras() {
+    var t = nombre.textContent;
+    nombre.textContent = "";
+    nombre.setAttribute("aria-label", t);
+    Array.from(t).forEach(function (ch, i) {
+      var l = h("span", { class: "letra", "aria-hidden": "true", text: ch });
+      l.style.setProperty("--i", i);
+      l.addEventListener("click", function (e) {
+        l.classList.remove("boing"); void l.offsetWidth; l.classList.add("boing");
+        estallido(e.clientX, e.clientY, 14);
+      });
+      nombre.append(l);
+    });
+  }
+  if (nombre) {
+    partirLetras();
+    new MutationObserver(function (m, obs) {
+      if (!nombre.querySelector(".letra")) { obs.disconnect(); partirLetras(); obs.observe(nombre, { childList: true }); }
+    }).observe(nombre, { childList: true });
+  }
+
+  /* ---------- aparecen con un pop al bajar ---------- */
+  if (!calma && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("pop"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    var observar = function () {
+      document.querySelectorAll(".card, .work-section header, .feature-title, .fact, .contact-title, .section-title").forEach(function (el, i) {
+        if (!el.dataset.pop) { el.dataset.pop = "1"; el.style.setProperty("--d", (i % 4) * 0.08 + "s"); io.observe(el); }
+      });
+    };
+    observar();
+    new MutationObserver(observar).observe(document.getElementById("trabajos"), { childList: true });
+  }
+
+  /* ---------- magia con el mouse ---------- */
   if (!calma && mouse) {
     // polvo de hada que sigue al mouse
     var COLORES = ["#ff1f8e", "#ff7cc0", "#ffc0df", "#ff4fa8"];
@@ -231,7 +367,7 @@
       hero.addEventListener("pointermove", function (e) {
         var r = hero.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        hada.style.transform = "translate(" + (x * 18).toFixed(1) + "px," + (y * 14).toFixed(1) + "px)";
+        hada.style.transform = "perspective(900px) rotateY(" + (x * 16).toFixed(1) + "deg) rotateX(" + (-y * 12).toFixed(1) + "deg) translate(" + (x * 10).toFixed(1) + "px," + (y * 8).toFixed(1) + "px)";
       });
       hero.addEventListener("pointerleave", function () { hada.style.transform = ""; });
     }

@@ -66,13 +66,16 @@
           <p id="f-link"></p>
         </div>
         <div class="feature-art" id="f-art">
-          <svg class="ovni" viewBox="0 0 320 260" aria-hidden="true">
-            <path d="M120 150 L60 255 L260 255 L200 150Z" fill="#fbd5e5" opacity=".55"/>
-            <ellipse cx="160" cy="120" rx="140" ry="34" fill="#f6efe4" stroke="#17120f" stroke-width="4"/>
-            <path d="M95 112 C 100 40, 220 40, 225 112" fill="#fbd5e5" stroke="#17120f" stroke-width="4"/>
-            <circle cx="90" cy="124" r="8" fill="#17120f"/><circle cx="160" cy="134" r="8" fill="#17120f"/><circle cx="230" cy="124" r="8" fill="#17120f"/>
-            <path d="M150 58 q 10 -14 20 0" fill="none" stroke="#17120f" stroke-width="3"/>
-          </svg>
+          <button class="ovni-btn" id="ovni-btn" type="button" aria-label="Tocá el ovni para leer la historia del abuelo">
+            <svg class="ovni" viewBox="0 0 320 260" aria-hidden="true">
+              <path class="rayo" d="M120 150 L60 255 L260 255 L200 150Z"/>
+              <ellipse cx="160" cy="120" rx="140" ry="34" fill="#f6efe4" stroke="#17120f" stroke-width="4"/>
+              <path d="M95 112 C 100 40, 220 40, 225 112" fill="#ffc0df" stroke="#17120f" stroke-width="4"/>
+              <circle class="luz l1" cx="90" cy="124" r="8"/><circle class="luz l2" cx="160" cy="134" r="8"/><circle class="luz l3" cx="230" cy="124" r="8"/>
+              <path d="M150 58 q 10 -14 20 0" fill="none" stroke="#17120f" stroke-width="3"/>
+            </svg>
+            <span class="ovni-pista">¡tocá el ovni!</span>
+          </button>
           <svg class="deco c4" aria-hidden="true"><use href="#chispa"/></svg>
           <svg class="deco c5" aria-hidden="true"><use href="#chispa"/></svg>
         </div>
@@ -107,6 +110,20 @@
   <dialog id="ficha" aria-labelledby="ficha-titulo">
     <button class="close" type="button" aria-label="Cerrar" id="ficha-cerrar">✕</button>
     <div id="ficha-body"></div>
+  </dialog>
+
+  <button class="ovni-volador" id="ovni-volador" type="button" aria-label="Un ovni: tocalo para leer la historia del abuelo" hidden>
+    <svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="42" rx="56" ry="14" fill="#f6efe4" stroke="#17120f" stroke-width="3"/><path d="M34 38 C 36 8, 84 8, 86 38" fill="#ffc0df" stroke="#17120f" stroke-width="3"/><circle cx="30" cy="44" r="4" fill="#ff1f8e"/><circle cx="60" cy="48" r="4" fill="#ff1f8e"/><circle cx="90" cy="44" r="4" fill="#ff1f8e"/></svg>
+  </button>
+
+  <dialog id="historia" class="historia" aria-labelledby="historia-titulo">
+    <button class="close" type="button" aria-label="Cerrar" id="historia-cerrar">✕</button>
+    <div class="historia-body">
+      <p class="script">una historia real</p>
+      <h3 id="historia-titulo" class="historia-titulo">La noche del ovni</h3>
+      <div class="historia-texto" id="historia-texto" aria-live="polite"></div>
+      <p class="historia-acciones" id="historia-acciones"></p>
+    </div>
   </dialog>
 
   <script src="/app.js"></script>
