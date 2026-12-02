@@ -11,7 +11,8 @@
           "tipo": "Documental corto · YouTube",
           "etiqueta": "134 mil vistas",
           "galeria": [
-            "/images/uploads/abuelo-ovni.png"
+            "/images/uploads/abuelo-ovni.png",
+            "/images/uploads/ovni-ilustracion.jpg"
           ],
           "titulo": "Mi abuelo vio un ovni",
           "link": "https://youtu.be/HTGxsvUsmlE?si=BzQVkaVsF4jBVOKi",
@@ -20,7 +21,7 @@
         {
           "descripcion": "Me entrevistaron en Crónica para hablar del video de mi abuelo y del ovni.",
           "anio": "",
-          "imagen": "",
+          "imagen": "/images/uploads/cronica-cati-alien.jpg",
           "tipo": "Entrevista · TV",
           "etiqueta": "Prensa",
           "galeria": [],
@@ -32,8 +33,183 @@
     },
     {
       "titulo": "Campañas que todavía no existen",
-      "bajada": "Ideas de campañas que estoy esperando hacer realidad.",
-      "trabajos": []
+      "bajada": "Propuestas creativas que armé para marcas que me encantan.",
+      "trabajos": [
+        {
+          "titulo": "Grasa · Pertenecer sin parecerse",
+          "tipo": "Propuesta creativa · Fotografía",
+          "anio": "2026",
+          "etiqueta": "Producción y dirección",
+          "marca": "Grasa",
+          "rol": "Productora y directora",
+          "concepto": "Distintas personalidades. Distintos estilos. Distintas formas de expresarse. Lo que une a esta familia no es la similitud, sino la libertad de ser. La verdadera familia no te pide que encajes: te hace lugar.",
+          "detalles": [
+            {
+              "titulo": "Estética",
+              "texto": "Espontánea, cotidiana y auténtica. La interacción entre las personas es la protagonista: imágenes naturales, con movimiento, complicidad y sensación de momento real."
+            },
+            {
+              "titulo": "Casting",
+              "texto": "Una familia elegida: padre, madre y tres hermanos, cada uno con su propio estilo."
+            },
+            {
+              "titulo": "Locación",
+              "texto": "Una casa real, recorrida por ambientes: living, comedor y baño, con props pensados para cada uno."
+            },
+            {
+              "titulo": "Entregables",
+              "texto": "15 fotos."
+            }
+          ],
+          "imagen": "",
+          "galeria": [
+            "/images/campanas/grasa/01.jpg",
+            "/images/campanas/grasa/02.jpg",
+            "/images/campanas/grasa/03.jpg",
+            "/images/campanas/grasa/04.jpg",
+            "/images/campanas/grasa/05.jpg",
+            "/images/campanas/grasa/06.jpg",
+            "/images/campanas/grasa/07.jpg",
+            "/images/campanas/grasa/08.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        },
+        {
+          "titulo": "Sadaels",
+          "tipo": "Propuesta creativa · Fotografía y danza",
+          "anio": "",
+          "etiqueta": "",
+          "marca": "Sadaels",
+          "rol": "",
+          "concepto": "Una figura femenina que atraviesa tres estados: de la levedad etérea a la presencia ritual. La danza como transformación, el cuerpo como portal. Una figura que no se define por lo que es, sino por lo que está siendo.",
+          "detalles": [
+            {
+              "titulo": "Los tres estados",
+              "texto": "Levedad etérea: el cuerpo que flota, la forma que desaparece.\nEl umbral: la tensión, ni frágil ni poderosa, el momento exacto entre los dos.\nLa invocación: trance y expansión, la presencia que no cabe en un cuerpo."
+            },
+            {
+              "titulo": "Styling",
+              "texto": "Cada look tiene que poder moverse: nada que restrinja el cuerpo. La silueta se completa con el movimiento. Sin accesorios, calzado mínimo o descalza, y la paleta avanza también en el vestuario."
+            },
+            {
+              "titulo": "Beauty",
+              "texto": "De la piel luminosa casi sin maquillaje y el pelo suelto, al ojo ahumado en marrón y negro con labios rojos oscuros delineados."
+            },
+            {
+              "titulo": "Paleta",
+              "texto": "Del blanco puro y el pergamino, pasando por el sepia y el bordeaux, hasta la tierra ritual y el negro cálido."
+            }
+          ],
+          "imagen": "",
+          "galeria": [
+            "/images/campanas/sadaels/01.jpg",
+            "/images/campanas/sadaels/02.jpg",
+            "/images/campanas/sadaels/03.jpg",
+            "/images/campanas/sadaels/04.jpg",
+            "/images/campanas/sadaels/05.jpg",
+            "/images/campanas/sadaels/06.jpg",
+            "/images/campanas/sadaels/07.jpg",
+            "/images/campanas/sadaels/08.jpg",
+            "/images/campanas/sadaels/09.jpg",
+            "/images/campanas/sadaels/10.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        },
+        {
+          "titulo": "Te espero despierta",
+          "tipo": "Propuesta creativa · Campaña",
+          "anio": "",
+          "etiqueta": "",
+          "marca": "",
+          "rol": "",
+          "concepto": "Una campaña que retrata dos formas distintas de vivir una relación. Él, un hombre de noche, disfruta de las cenas, los encuentros y la vida social. Ella encuentra su felicidad en la tranquilidad de su casa, en sus propios tiempos y en los pequeños momentos cotidianos. No necesitan compartir todos los planes para compartir el mismo amor.",
+          "detalles": [
+            {
+              "titulo": "Ellos",
+              "texto": "Dos personalidades diferentes, dos maneras de disfrutar la vida y un vínculo que permanece."
+            },
+            {
+              "titulo": "Puesta",
+              "texto": "Juego de alturas entre los dos: ella sentada en el piso o en el sillón, él sentado o parado."
+            }
+          ],
+          "imagen": "",
+          "galeria": [
+            "/images/campanas/despierta/01.jpg",
+            "/images/campanas/despierta/02.jpg",
+            "/images/campanas/despierta/03.jpg",
+            "/images/campanas/despierta/04.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        },
+        {
+          "titulo": "LW Cathy · Talismanes",
+          "tipo": "Brief · Fotografía de producto",
+          "anio": "",
+          "etiqueta": "",
+          "marca": "LW Cathy",
+          "rol": "",
+          "concepto": "Los collares no son solo accesorios: son talismanes, reliquias que cargan memorias, dolor y belleza. Cada fotografía será un retrato íntimo, como si los collares fueran objetos sagrados que protegen, hipnotizan o condenan a quien los lleva.",
+          "detalles": [
+            {
+              "titulo": "Moodboard",
+              "texto": "Retrato antiguo, imaginería religiosa y fotografía de época."
+            },
+            {
+              "titulo": "Makeup",
+              "texto": "Pieles pálidas y labios oscuros, con una belleza melancólica."
+            }
+          ],
+          "imagen": "",
+          "galeria": [
+            "/images/campanas/lwcathy/01.jpg",
+            "/images/campanas/lwcathy/02.jpg",
+            "/images/campanas/lwcathy/03.jpg",
+            "/images/campanas/lwcathy/04.jpg",
+            "/images/campanas/lwcathy/05.jpg",
+            "/images/campanas/lwcathy/06.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        },
+        {
+          "titulo": "Caro Cuore",
+          "tipo": "Propuesta creativa · Moda",
+          "anio": "",
+          "etiqueta": "",
+          "marca": "Caro Cuore",
+          "rol": "",
+          "concepto": "Caro Cuore nos transmite a esa mujer libre, conectada con la naturaleza y con ella misma. Nos muestra la belleza de lo natural.",
+          "detalles": [
+            {
+              "titulo": "Inspiración",
+              "texto": "Para esta producción me inspiré sobre todo en Frontispiece to “The Dial”, de Charles Ricketts (1886). Esa obra me transporta a algún lugar místico: me da intriga, poder, sensualidad y, sobre todo, comodidad."
+            },
+            {
+              "titulo": "Locación",
+              "texto": "Mar Azul, Buenos Aires: el bosque."
+            },
+            {
+              "titulo": "Pelo y maquillaje",
+              "texto": "Pelo larguísimo y ondulado, piel natural."
+            }
+          ],
+          "imagen": "",
+          "galeria": [
+            "/images/campanas/carocuore/01.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
+        }
+      ]
     },
     {
       "titulo": "Fotografía",

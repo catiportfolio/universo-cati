@@ -477,6 +477,14 @@ dialog::backdrop { background: rgba(59, 11, 63, .55); backdrop-filter: blur(4px)
 .ficha-body h3 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(32px, 4vw, 46px); line-height: 1; margin: 0; }
 .ficha-body .meta { font-size: 14px; color: #5b4b45; }
 .ficha-body p { margin: 0; white-space: pre-line; max-width: 62ch; }
+.ficha-body small { display: block; font-family: var(--f-type); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); margin-bottom: 4px; }
+.fichas-datos { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.fichas-datos span { font-family: var(--f-serif); font-size: 22px; line-height: 1.1; }
+.concepto { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px 18px; box-shadow: 4px 4px 0 var(--pink); }
+.concepto p { font-family: var(--f-serif); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; max-width: none; }
+.detalles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.detalle { border-top: 2px dashed rgba(23, 18, 15, .25); padding-top: 10px; }
+.detalle p { font-size: 15px; line-height: 1.5; }
 .gal { position: relative; background: var(--ink); }
 .gal-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; }
 .gal-pista::-webkit-scrollbar { display: none; }

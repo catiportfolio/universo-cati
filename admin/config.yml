@@ -42,6 +42,18 @@ collections:
                   - { label: Etiqueta rosa, name: etiqueta, widget: string, required: false, hint: "Ej: Nuevo, Idea, 134 mil vistas" }
                   - { label: Imagen de tapa, name: imagen, widget: image, required: false }
                   - { label: Más fotos (galería), name: galeria, widget: list, required: false, field: { label: Foto, name: foto, widget: image }, hint: "Se ven al abrir el trabajo, pasándolas con flechas." }
+                  - { label: "Marca (para campañas)", name: marca, widget: string, required: false }
+                  - { label: "Mi rol", name: rol, widget: string, required: false, hint: "Ej: Productora y directora" }
+                  - { label: "Concepto (para campañas)", name: concepto, widget: text, required: false, hint: "Aparece destacado en un recuadro." }
+                  - label: "Detalles del brief"
+                    name: detalles
+                    widget: list
+                    required: false
+                    summary: "{{fields.titulo}}"
+                    hint: "Bloques cortos: Estética, Casting, Locación, Styling, Entregables…"
+                    fields:
+                      - { label: Título, name: titulo, widget: string }
+                      - { label: Texto, name: texto, widget: text }
                   - { label: Descripción, name: descripcion, widget: text, required: false }
                   - { label: Link, name: link, widget: string, required: false, hint: "YouTube, Instagram, Drive… Tiene que empezar con https://" }
                   - { label: Texto del botón, name: textoLink, widget: string, required: false, hint: "Ej: Ver en YouTube" }

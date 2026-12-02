@@ -332,6 +332,13 @@
       h("p", { class: "script", text: seccion.toLowerCase() }),
       h("h3", { id: "ficha-titulo", text: t.titulo }),
       h("span", { class: "meta", text: [t.tipo, t.anio, t.etiqueta].filter(Boolean).join(" · ") }),
+      (t.marca || t.rol) ? h("p", { class: "fichas-datos" },
+        t.marca ? h("span", {}, h("small", { text: "Marca" }), t.marca) : null,
+        t.rol ? h("span", {}, h("small", { text: "Mi rol" }), t.rol) : null) : null,
+      t.concepto ? h("div", { class: "concepto" }, h("small", { text: "Concepto" }), h("p", { text: t.concepto })) : null,
+      (t.detalles && t.detalles.length) ? h("div", { class: "detalles" }, t.detalles.filter(function (x) { return x && (x.titulo || x.texto); }).map(function (x) {
+        return h("div", { class: "detalle" }, h("small", { text: x.titulo }), h("p", { text: x.texto }));
+      })) : null,
       t.descripcion ? h("p", { text: t.descripcion }) : null,
       link ? h("p", {}, h("a", { class: "btn", href: link, target: "_blank", rel: "noopener" }, (t.textoLink || "Ver") + " →")) : null));
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
