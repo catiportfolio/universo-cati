@@ -50,10 +50,14 @@
   <main id="inicio">
     <section class="hero gutter" aria-labelledby="hero-nombre">
       <!-- planetas de la portada -->
-      <svg class="planeta p-grande" data-vel="0.25" aria-hidden="true"><use href="#planeta-anillo"/></svg>
-      <svg class="planeta p-lila" data-vel="0.45" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#pl-lila)"/><circle cx="34" cy="38" r="7" fill="#3d1470" opacity=".35"/><circle cx="60" cy="64" r="10" fill="#3d1470" opacity=".25"/></svg>
-      <svg class="planeta p-chicle" data-vel="0.6" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#pl-chicle)"/></svg>
-      <svg class="planeta p-luna" data-vel="0.8" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffe6f3"/><circle cx="36" cy="40" r="9" fill="#f4bfdc"/><circle cx="62" cy="62" r="6" fill="#f4bfdc"/><circle cx="64" cy="32" r="4" fill="#f4bfdc"/></svg>
+      <img class="planeta p-grande" data-vel="0.25" src="/images/planetas/gigante-rosa.webp" alt="" aria-hidden="true" width="959" height="573">
+      <img class="planeta p-lila" data-vel="0.45" src="/images/planetas/lila.webp" alt="" aria-hidden="true" width="520" height="520">
+      <img class="planeta p-chicle" data-vel="0.6" src="/images/planetas/dorado.webp" alt="" aria-hidden="true" width="520" height="520">
+      <img class="planeta p-luna" data-vel="0.8" src="/images/planetas/luna.webp" alt="" aria-hidden="true" width="360" height="360">
+      <img class="planeta p-celeste" data-vel="0.5" src="/images/planetas/celeste.webp" alt="" aria-hidden="true" width="533" height="355">
+      <div class="brillos" aria-hidden="true">
+        <svg class="b1"><use href="#chispa"/></svg><svg class="b2"><use href="#chispa"/></svg><svg class="b3"><use href="#chispa"/></svg><svg class="b4"><use href="#chispa"/></svg><svg class="b5"><use href="#chispa"/></svg><svg class="b6"><use href="#chispa"/></svg><svg class="b7"><use href="#chispa"/></svg>
+      </div>
 
       <div class="hero-text">
         <p class="etiqueta">bienvenidx al universo de</p>
@@ -76,7 +80,7 @@
           <p id="f-link"></p>
         </div>
         <div class="feature-art" id="f-art">
-          <svg class="planeta p-feature" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#pl-chicle)"/><circle cx="30" cy="40" r="8" fill="#b0306f" opacity=".3"/><circle cx="62" cy="66" r="11" fill="#b0306f" opacity=".25"/></svg>
+          <img class="planeta p-feature" src="/images/planetas/gigante-rosa.webp" alt="" aria-hidden="true" width="959" height="573">
           <button class="ovni-btn" id="ovni-btn" type="button" aria-label="Tocá el ovni para leer la historia del abuelo">
             <svg class="ovni" viewBox="0 0 320 260" aria-hidden="true">
               <path class="rayo" d="M120 150 L60 255 L260 255 L200 150Z"/>
@@ -94,7 +98,8 @@
     <div id="trabajos" class="works"></div>
 
     <section class="sobre" id="sobre-mi" aria-labelledby="sobre-titulo">
-      <svg class="planeta p-sobre" data-vel="0.3" aria-hidden="true"><use href="#planeta-anillo"/></svg>
+      <img class="planeta p-sobre" data-vel="0.3" src="/images/planetas/celeste.webp" alt="" aria-hidden="true" width="533" height="355">
+      <img class="planeta p-sobre2" data-vel="0.55" src="/images/planetas/dorado.webp" alt="" aria-hidden="true" width="520" height="520">
       <div class="sobre-inner gutter">
         <p class="etiqueta">planeta cati</p>
         <h2 id="sobre-titulo" class="section-title">Sobre mí</h2>
@@ -119,6 +124,7 @@
     </section>
 
     <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+      <img class="planeta p-contacto" src="/images/planetas/lila.webp" alt="" aria-hidden="true" width="520" height="520">
       <div class="gutter contact-inner">
         <h2 id="contacto-titulo" class="contact-title">¿Hacemos algo juntxs?</h2>
         <ul class="contact-list" id="contact-list"></ul>

@@ -72,17 +72,11 @@
 
     var facts = document.getElementById("facts");
     facts.textContent = "";
-    var COLORES_PLANETA = [
-      ["#ffd1ea", "#ff5fb0", "#8a0f5a", "rgba(255,31,142,.55)", "block"],
-      ["#f3dcff", "#b56cff", "#3d1470", "rgba(181,108,255,.55)", "none"],
-      ["#fff0f8", "#ff9fd2", "#b0306f", "rgba(255,159,210,.55)", "block"],
-      ["#ffe6f3", "#f4bfdc", "#a35a86", "rgba(255,230,243,.5)", "none"]
-    ];
+    var PLANETAS = ["gigante-rosa", "lila", "celeste", "dorado", "luna"];
     (p.datos || []).filter(function (d) { return d.titulo || d.dato; }).forEach(function (d, i) {
-      var c = COLORES_PLANETA[i % COLORES_PLANETA.length];
-      var bola = h("span", { class: "bola", "aria-hidden": "true" });
-      bola.style.setProperty("--c1", c[0]); bola.style.setProperty("--c2", c[1]); bola.style.setProperty("--c3", c[2]);
-      bola.style.setProperty("--glow", c[3]); bola.style.setProperty("--anillo", c[4]); bola.style.setProperty("--i", i);
+      var bola = h("span", { class: "bola", "aria-hidden": "true" },
+        h("img", { src: "/images/planetas/" + PLANETAS[i % PLANETAS.length] + ".webp", alt: "", loading: "lazy" }));
+      bola.style.setProperty("--i", i);
       var btn = h("button", { class: "mundo", type: "button" }, bola,
         h("span", { class: "titulo-dato", text: d.titulo }), h("span", { class: "dato", text: d.dato }));
       btn.addEventListener("click", function (e) { if (e.clientX) estallido(e.clientX, e.clientY, 14); });
@@ -403,40 +397,76 @@
   var cielo = document.getElementById("cielo");
   var ctx = cielo && cielo.getContext ? cielo.getContext("2d") : null;
   var estrellas = [], fugaces = [], W = 0, H = 0, dpr = 1, raton = { x: -999, y: -999 };
+  var COLOR_ESTRELLA = ["#ffffff", "#ffffff", "#fff27a", "#ffe0f0", "#ffd84d"];
+  // dibujos ya hechos de cada destello (más liviano que dibujarlos cada vez)
+  var sprites = COLOR_ESTRELLA.map(function (c) {
+    var cv = document.createElement("canvas"), n = 64; cv.width = cv.height = n;
+    var g = cv.getContext("2d"), m = n / 2;
+    var rad = g.createRadialGradient(m, m, 0, m, m, m);
+    rad.addColorStop(0, c); rad.addColorStop(.18, c); rad.addColorStop(.35, "rgba(255,255,255,.25)"); rad.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = rad; g.beginPath(); g.arc(m, m, m, 0, Math.PI * 2); g.fill();
+    g.fillStyle = c; g.beginPath();
+    g.moveTo(m, 0); g.quadraticCurveTo(m + 3, m - 3, n, m); g.quadraticCurveTo(m + 3, m + 3, m, n);
+    g.quadraticCurveTo(m - 3, m + 3, 0, m); g.quadraticCurveTo(m - 3, m - 3, m, 0); g.fill();
+    return cv;
+  });
+  var via = null;
   function crearCielo() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     cielo.width = W * dpr; cielo.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(W * H / 4200);
+    var n = Math.round(W * H / 2600);
     estrellas = [];
     for (var i = 0; i < n; i++) {
-      estrellas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .5,
-        prof: Math.random() * .6 + .1, fase: Math.random() * Math.PI * 2, vel: Math.random() * 1.5 + .5,
-        rosa: Math.random() < .35 });
+      var destello = Math.random() < .16;
+      estrellas.push({ x: Math.random() * W, y: Math.random() * H,
+        r: destello ? Math.random() * 9 + 6 : Math.random() * 1.6 + .5,
+        destello: destello, c: Math.floor(Math.random() * COLOR_ESTRELLA.length),
+        prof: Math.random() * .6 + .1, fase: Math.random() * Math.PI * 2, vel: Math.random() * 1.6 + .5, giro: Math.random() * Math.PI });
+    }
+    // vía láctea: una franja de polvo de estrellas en diagonal
+    via = document.createElement("canvas"); via.width = W; via.height = H;
+    var g = via.getContext("2d");
+    g.translate(W / 2, H / 2); g.rotate(-0.42);
+    var largo = Math.hypot(W, H);
+    var banda = g.createLinearGradient(0, -H * .22, 0, H * .22);
+    banda.addColorStop(0, "rgba(255,255,255,0)"); banda.addColorStop(.5, "rgba(255,246,214,.38)"); banda.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = banda; g.fillRect(-largo / 2, -H * .22, largo, H * .44);
+    for (var k = 0; k < W * 1.4; k++) {
+      var gy = (Math.random() + Math.random() + Math.random() - 1.5) * H * .13;
+      g.globalAlpha = Math.random() * .8 + .2;
+      g.fillStyle = Math.random() < .3 ? "#fff27a" : "#ffffff";
+      g.fillRect(Math.random() * largo - largo / 2, gy, Math.random() * 1.6 + .4, Math.random() * 1.6 + .4);
     }
   }
   function dibujarCielo(t) {
     ctx.clearRect(0, 0, W, H);
     var sc = window.scrollY;
+    if (via) { ctx.globalAlpha = .9; ctx.drawImage(via, 0, -((sc * .05) % H)); ctx.drawImage(via, 0, H - ((sc * .05) % H)); }
     for (var i = 0; i < estrellas.length; i++) {
       var e = estrellas[i];
       var y = ((e.y - sc * e.prof) % H + H) % H;
-      var brillo = calma ? .8 : .45 + .55 * Math.sin(t / 1000 * e.vel + e.fase);
-      var dx = e.x - raton.x, dy = y - raton.y, cerca = dx * dx + dy * dy < 14000;
-      var r = e.r * (cerca ? 2.2 : 1);
-      ctx.globalAlpha = Math.max(.15, cerca ? 1 : brillo);
-      ctx.fillStyle = e.rosa ? "#fff27a" : "#ffffff";
-      ctx.beginPath(); ctx.arc(e.x, y, r, 0, Math.PI * 2); ctx.fill();
-      if (e.r > 1.3 || cerca) { ctx.globalAlpha *= .35; ctx.beginPath(); ctx.arc(e.x, y, r * 3, 0, Math.PI * 2); ctx.fill(); }
+      var brillo = calma ? .85 : .5 + .5 * Math.sin(t / 1000 * e.vel + e.fase);
+      var dx = e.x - raton.x, dy = y - raton.y, cerca = dx * dx + dy * dy < 16000;
+      ctx.globalAlpha = Math.max(.2, cerca ? 1 : brillo);
+      if (e.destello) {
+        var tam = e.r * (.55 + .6 * brillo) * (cerca ? 1.6 : 1);
+        ctx.save(); ctx.translate(e.x, y); ctx.rotate(e.giro + (calma ? 0 : t / 4000 * e.vel));
+        ctx.drawImage(sprites[e.c], -tam, -tam, tam * 2, tam * 2); ctx.restore();
+      } else {
+        var r = e.r * (cerca ? 2.4 : 1);
+        ctx.drawImage(sprites[e.c], e.x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4);
+      }
     }
-    // estrellas fugaces
     for (var j = fugaces.length - 1; j >= 0; j--) {
       var f = fugaces[j]; f.x += f.vx; f.y += f.vy; f.vida -= 1;
-      var g = ctx.createLinearGradient(f.x, f.y, f.x - f.vx * 14, f.y - f.vy * 14);
-      g.addColorStop(0, "rgba(255,244,250,.95)"); g.addColorStop(1, "rgba(255,31,142,0)");
+      var gr = ctx.createLinearGradient(f.x, f.y, f.x - f.vx * 16, f.y - f.vy * 16);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.3, "rgba(255,242,122,.8)"); gr.addColorStop(1, "rgba(255,31,142,0)");
       ctx.globalAlpha = Math.min(1, f.vida / 20);
-      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx * 14, f.y - f.vy * 14); ctx.stroke();
+      ctx.strokeStyle = gr; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx * 16, f.y - f.vy * 16); ctx.stroke();
+      ctx.drawImage(sprites[0], f.x - 10, f.y - 10, 20, 20);
       if (f.vida <= 0) fugaces.splice(j, 1);
     }
     ctx.globalAlpha = 1;
@@ -453,7 +483,7 @@
       requestAnimationFrame(animarCielo);
       (function lanzar() {
         if (!document.hidden) fugaces.push({ x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, vx: -(6 + Math.random() * 5), vy: 2.5 + Math.random() * 2, vida: 50 });
-        setTimeout(lanzar, 3500 + Math.random() * 5000);
+        setTimeout(lanzar, 1800 + Math.random() * 3200);
       })();
       if (mouse) document.addEventListener("pointermove", function (e) { raton.x = e.clientX; raton.y = e.clientY; }, { passive: true });
     }
