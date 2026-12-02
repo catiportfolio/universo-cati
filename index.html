@@ -8,7 +8,7 @@
   <meta property="og:title" content="Universo Cati">
   <meta property="og:description" content="Guion, producción, fotografía y modelaje. Todo lo audiovisual, en color rosa.">
   <meta property="og:image" content="/images/cati-flash.jpg">
-  <meta name="theme-color" content="#f6efe4">
+  <meta name="theme-color" content="#14051a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 10 10 4-10 4-3 10-3-10L3 16l10-4z' fill='%23ff1f8e'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,11 +20,26 @@
     <defs>
       <symbol id="chispa" viewBox="0 0 40 40"><path d="M20 0c1.6 10.5 8.6 17.9 20 20-11.4 2.1-18.4 9.5-20 20-1.6-10.5-8.6-17.9-20-20C11.4 17.9 18.4 10.5 20 0z"/></symbol>
       <symbol id="flor" viewBox="0 0 40 40"><path d="M20 2.5l4.6 11.2 12 .9-9.2 7.8 2.9 11.8L20 27.8 9.7 34.2l2.9-11.8-9.2-7.8 12-.9z" stroke-linejoin="round"/></symbol>
+      <radialGradient id="pl-rosa" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd1ea"/><stop offset=".45" stop-color="#ff5fb0"/><stop offset="1" stop-color="#8a0f5a"/></radialGradient>
+      <radialGradient id="pl-lila" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f3dcff"/><stop offset=".5" stop-color="#b56cff"/><stop offset="1" stop-color="#3d1470"/></radialGradient>
+      <radialGradient id="pl-chicle" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff0f8"/><stop offset=".5" stop-color="#ff9fd2"/><stop offset="1" stop-color="#b0306f"/></radialGradient>
+      <linearGradient id="anillo" x1="0" x2="1"><stop offset="0" stop-color="#ffd1ea" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ffd1ea" stop-opacity=".2"/></linearGradient>
+      <!-- planeta con anillo, reutilizable -->
+      <symbol id="planeta-anillo" viewBox="0 0 200 200">
+        <path d="M18 112 C 10 140, 190 100, 182 80" fill="none" stroke="url(#anillo)" stroke-width="7" opacity=".55"/>
+        <circle cx="100" cy="100" r="58" fill="url(#pl-rosa)"/>
+        <path d="M52 78 C 80 70, 130 74, 150 86" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="6"/>
+        <path d="M46 104 C 80 98, 130 104, 156 112" fill="none" stroke="#8a0f5a" stroke-opacity=".25" stroke-width="8"/>
+        <path d="M18 112 C 26 84, 174 62, 182 80" fill="none" stroke="url(#anillo)" stroke-width="7"/>
+      </symbol>
     </defs>
   </svg>
 
+  <canvas class="cielo" id="cielo" aria-hidden="true"></canvas>
+  <div class="nebulosa" aria-hidden="true"></div>
+
   <header class="top gutter">
-    <a class="wordmark" href="#inicio" aria-label="Universo Cati, inicio"><span>u</span><span>n</span><span>i</span><span>v</span><span>e</span><span>r</span><span>s</span><span>o</span>&nbsp;<span>c</span><span>a</span><span>t</span><span>i</span></a>
+    <a class="wordmark" href="#inicio" aria-label="Universo Cati, inicio"><svg aria-hidden="true"><use href="#chispa"/></svg><span class="wm-largo">universo </span>cati</a>
     <nav aria-label="Secciones">
       <a href="#trabajos">trabajos</a>
       <a href="#sobre-mi">sobre mí</a>
@@ -34,24 +49,19 @@
 
   <main id="inicio">
     <section class="hero gutter" aria-labelledby="hero-nombre">
+      <!-- planetas de la portada -->
+      <svg class="planeta p-grande" data-vel="0.25" aria-hidden="true"><use href="#planeta-anillo"/></svg>
+      <svg class="planeta p-lila" data-vel="0.45" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#pl-lila)"/><circle cx="34" cy="38" r="7" fill="#3d1470" opacity=".35"/><circle cx="60" cy="64" r="10" fill="#3d1470" opacity=".25"/></svg>
+      <svg class="planeta p-chicle" data-vel="0.6" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#pl-chicle)"/></svg>
+      <svg class="planeta p-luna" data-vel="0.8" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffe6f3"/><circle cx="36" cy="40" r="9" fill="#f4bfdc"/><circle cx="62" cy="62" r="6" fill="#f4bfdc"/><circle cx="64" cy="32" r="4" fill="#f4bfdc"/></svg>
+
       <div class="hero-text">
-        <p class="script">bienvenidx al universo de</p>
+        <p class="etiqueta">bienvenidx al universo de</p>
         <h1 id="hero-nombre" class="giant" data-bind="nombre">Cati</h1>
         <p class="type hero-frase" data-bind="frase">Ser de otro planeta. Guionista, productora, fotógrafa y modelo.</p>
         <p class="serif-quote" data-bind="cita">Así veo yo el mundo: en color rosa.</p>
-        <svg class="loop" viewBox="0 0 260 140" aria-hidden="true"><path d="M8 110 C 40 20, 150 0, 190 50 S 170 130, 120 100 S 150 30, 250 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M236 28 L251 40 L234 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="bajar" href="#destacado">explorá el universo <span aria-hidden="true">↓</span></a>
       </div>
-
-      <figure class="fairy">
-        <span class="aura" aria-hidden="true"></span>
-        <img class="foto-portada" data-bind-src="foto" src="/images/cati-flash.jpg" alt="Cati, foto con flash" width="930" height="1338">
-        <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span><span class="orb o3" aria-hidden="true"></span><span class="orb o4" aria-hidden="true"></span><span class="orb o5" aria-hidden="true"></span><span class="orb o6" aria-hidden="true"></span><span class="orb o7" aria-hidden="true"></span>
-        <svg class="deco c1" aria-hidden="true"><use href="#chispa"/></svg>
-        <svg class="deco c2" aria-hidden="true"><use href="#chispa"/></svg>
-        <svg class="deco c3" aria-hidden="true"><use href="#chispa"/></svg>
-        <svg class="deco c6" aria-hidden="true"><use href="#chispa"/></svg>
-        <svg class="deco f2" aria-hidden="true"><use href="#flor"/></svg>
-      </figure>
     </section>
 
     <div class="tape-wrap"><div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div></div>
@@ -66,6 +76,7 @@
           <p id="f-link"></p>
         </div>
         <div class="feature-art" id="f-art">
+          <svg class="planeta p-feature" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#pl-chicle)"/><circle cx="30" cy="40" r="8" fill="#b0306f" opacity=".3"/><circle cx="62" cy="66" r="11" fill="#b0306f" opacity=".25"/></svg>
           <button class="ovni-btn" id="ovni-btn" type="button" aria-label="Tocá el ovni para leer la historia del abuelo">
             <svg class="ovni" viewBox="0 0 320 260" aria-hidden="true">
               <path class="rayo" d="M120 150 L60 255 L260 255 L200 150Z"/>
@@ -76,26 +87,24 @@
             </svg>
             <span class="ovni-pista">¡tocá el ovni!</span>
           </button>
-          <svg class="deco c4" aria-hidden="true"><use href="#chispa"/></svg>
-          <svg class="deco c5" aria-hidden="true"><use href="#chispa"/></svg>
         </div>
       </div>
     </section>
 
     <div id="trabajos" class="works"></div>
 
-    <section class="fairyland" id="sobre-mi" aria-labelledby="sobre-titulo">
-      <div class="sparkle-field" aria-hidden="true"></div>
-      <div class="fairyland-inner gutter">
-        <p class="script">detrás de cámara</p>
+    <section class="sobre" id="sobre-mi" aria-labelledby="sobre-titulo">
+      <svg class="planeta p-sobre" data-vel="0.3" aria-hidden="true"><use href="#planeta-anillo"/></svg>
+      <div class="sobre-inner gutter">
+        <p class="etiqueta">planeta cati</p>
         <h2 id="sobre-titulo" class="section-title">Sobre mí</h2>
         <div class="sobre-grid">
           <div class="bio" id="bio"></div>
           <figure class="viaje" aria-label="De Santa Cruz a Buenos Aires">
             <svg viewBox="0 0 220 300" aria-hidden="true">
-              <path id="ruta" d="M60 270 C 20 210, 170 190, 120 130 S 150 50, 170 34" fill="none" stroke="#17120f" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
-              <circle cx="60" cy="270" r="7" fill="#ff1f8e" stroke="#17120f" stroke-width="2.5"/>
-              <circle cx="170" cy="34" r="7" fill="#ff1f8e" stroke="#17120f" stroke-width="2.5"/>
+              <path id="ruta" d="M60 270 C 20 210, 170 190, 120 130 S 150 50, 170 34" fill="none" stroke="#ffc0df" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+              <circle cx="60" cy="270" r="8" fill="url(#pl-lila)"/>
+              <circle cx="170" cy="34" r="10" fill="url(#pl-rosa)"/>
               <g id="viajero" transform="translate(60 270)">
                 <ellipse cx="0" cy="3" rx="17" ry="5" fill="#f6efe4" stroke="#17120f" stroke-width="2"/>
                 <path d="M-9 2 C -8 -9, 8 -9, 9 2" fill="#ffc0df" stroke="#17120f" stroke-width="2"/>
@@ -104,8 +113,8 @@
             <figcaption><span class="lugar desde">Santa Cruz</span><span class="lugar hasta">Buenos Aires</span></figcaption>
           </figure>
         </div>
-        <div class="tarot-head"><p class="script">elegí una carta</p><button type="button" class="mini-btn" id="dar-vuelta">dar vuelta todas</button></div>
-        <ul class="tarot" id="facts"></ul>
+        <p class="etiqueta datos-etiqueta">mis planetas</p>
+        <ul class="sistema" id="facts"></ul>
       </div>
     </section>
 
@@ -119,7 +128,7 @@
 
   <footer class="gutter foot">
     <span>Universo Cati · Buenos Aires</span>
-    <svg class="deco-inline" aria-hidden="true"><use href="#flor"/></svg>
+    <svg class="deco-inline" aria-hidden="true"><use href="#chispa"/></svg>
   </footer>
 
   <dialog id="ficha" aria-labelledby="ficha-titulo">
@@ -134,7 +143,7 @@
   <dialog id="historia" class="historia" aria-labelledby="historia-titulo">
     <button class="close" type="button" aria-label="Cerrar" id="historia-cerrar">✕</button>
     <div class="historia-body">
-      <p class="script">una historia real</p>
+      <p class="etiqueta">una historia real</p>
       <h3 id="historia-titulo" class="historia-titulo">La noche del ovni</h3>
       <div class="historia-texto" id="historia-texto" aria-live="polite"></div>
       <p class="historia-acciones" id="historia-acciones"></p>

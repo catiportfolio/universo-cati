@@ -62,9 +62,6 @@
       var v = p[el.getAttribute("data-bind")];
       if (v) el.textContent = v; else if (el.getAttribute("data-bind") === "cita") el.hidden = true;
     });
-    var foto = safeUrl(p.foto);
-    var img = document.querySelector("[data-bind-src='foto']");
-    if (foto && img) { if (img.tagName.toLowerCase() === "image") img.setAttribute("href", foto); else img.src = foto; }
     if (p.nombre) document.title = "Universo " + p.nombre;
 
     renderTape(p.temas && p.temas.length ? p.temas : ["cine", "moda", "fotografía"]);
@@ -75,35 +72,22 @@
 
     var facts = document.getElementById("facts");
     facts.textContent = "";
-    var ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+    var COLORES_PLANETA = [
+      ["#ffd1ea", "#ff5fb0", "#8a0f5a", "rgba(255,31,142,.55)", "block"],
+      ["#f3dcff", "#b56cff", "#3d1470", "rgba(181,108,255,.55)", "none"],
+      ["#fff0f8", "#ff9fd2", "#b0306f", "rgba(255,159,210,.55)", "block"],
+      ["#ffe6f3", "#f4bfdc", "#a35a86", "rgba(255,230,243,.5)", "none"]
+    ];
     (p.datos || []).filter(function (d) { return d.titulo || d.dato; }).forEach(function (d, i) {
-      var nombreCarta = d.carta || d.titulo || "";
-      var btn = h("button", { class: "carta", type: "button", "aria-pressed": "false",
-          "aria-label": "Carta " + (ROMANOS[i] || i + 1) + ", " + nombreCarta + ": " + (d.titulo || "") + " " + (d.dato || "") },
-        h("span", { class: "carta-in" },
-          h("span", { class: "dorso", "aria-hidden": "true" }, use("flor"), h("span", { class: "num", text: ROMANOS[i] || "" })),
-          h("span", { class: "frente", "aria-hidden": "true" },
-            h("span", { class: "num", text: ROMANOS[i] || "" }),
-            h("span", { class: "titulo-dato", text: d.titulo }),
-            h("span", { class: "dato", text: d.dato }),
-            h("span", { class: "nombre-carta", text: nombreCarta }))));
-      btn.style.setProperty("--r", ((i % 2 ? 1 : -1) * (2 + i)) + "deg");
-      btn.addEventListener("click", function (e) {
-        var on = btn.classList.toggle("abierta");
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-        if (on && e.clientX) estallido(e.clientX, e.clientY, 12);
-      });
+      var c = COLORES_PLANETA[i % COLORES_PLANETA.length];
+      var bola = h("span", { class: "bola", "aria-hidden": "true" });
+      bola.style.setProperty("--c1", c[0]); bola.style.setProperty("--c2", c[1]); bola.style.setProperty("--c3", c[2]);
+      bola.style.setProperty("--glow", c[3]); bola.style.setProperty("--anillo", c[4]); bola.style.setProperty("--i", i);
+      var btn = h("button", { class: "mundo", type: "button" }, bola,
+        h("span", { class: "titulo-dato", text: d.titulo }), h("span", { class: "dato", text: d.dato }));
+      btn.addEventListener("click", function (e) { if (e.clientX) estallido(e.clientX, e.clientY, 14); });
       facts.append(h("li", {}, btn));
     });
-    var todas = document.getElementById("dar-vuelta");
-    todas.onclick = function () {
-      var cartas = facts.querySelectorAll(".carta");
-      var abrir = Array.prototype.some.call(cartas, function (c) { return !c.classList.contains("abierta"); });
-      cartas.forEach(function (c, i) {
-        setTimeout(function () { c.classList.toggle("abierta", abrir); c.setAttribute("aria-pressed", abrir ? "true" : "false"); }, calma ? 0 : i * 140);
-      });
-      todas.textContent = abrir ? "dar vuelta de nuevo" : "dar vuelta todas";
-    };
 
     var ul = document.getElementById("contact-list");
     ul.textContent = "";
@@ -120,7 +104,6 @@
     line("YouTube", p.youtube, true); line("Mi CV", p.cv, true);
     if (!ul.children.length) ul.append(h("li", { class: "empty", text: "Muy pronto vas a encontrar acá cómo escribirme." }));
 
-    sparkleField();
   }
   function copy(text, btn) {
     try {
@@ -136,19 +119,6 @@
       track.append(group);
     }
   }
-  function sparkleField() {
-    var f = document.querySelector(".sparkle-field");
-    if (!f || f.children.length) return;
-    for (var i = 0; i < 34; i++) {
-      var s = h("i");
-      s.style.left = ((i * 37) % 100) + "%";
-      s.style.top = ((i * 53 + 11) % 100) + "%";
-      s.style.animationDelay = ((i % 7) * 0.45) + "s";
-      s.style.transform = "scale(" + (0.4 + (i % 4) * 0.25) + ")";
-      f.append(s);
-    }
-  }
-
   /* ---------- destacado ---------- */
   var DESTACADO = {};
   function renderDestacado(d) {
@@ -378,6 +348,7 @@
       l.style.setProperty("--i", i);
       l.addEventListener("click", function (e) {
         l.classList.remove("boing"); void l.offsetWidth; l.classList.add("boing");
+        setTimeout(function () { l.classList.remove("boing"); }, 650);
         estallido(e.clientX, e.clientY, 14);
       });
       nombre.append(l);
@@ -398,7 +369,7 @@
       });
     }, { threshold: 0.15 });
     var observar = function () {
-      document.querySelectorAll(".card, .work-section header, .feature-title, .carta, .contact-title, .section-title").forEach(function (el, i) {
+      document.querySelectorAll(".card, .work-section header, .feature-title, .mundo, .contact-title, .section-title").forEach(function (el, i) {
         if (!el.dataset.pop) { el.dataset.pop = "1"; el.style.setProperty("--d", (i % 4) * 0.08 + "s"); io.observe(el); }
       });
     };
@@ -428,38 +399,88 @@
     viaje.addEventListener("click", viajar);
   }
 
-  /* ---------- luciérnagas que siguen el mouse en "Sobre mí" ---------- */
-  var bosque = document.getElementById("sobre-mi");
-  if (bosque && !calma && mouse) {
-    var mx = null, my = null, corriendo = false;
-    bosque.addEventListener("pointermove", function (e) {
-      var r = bosque.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (!corriendo) { corriendo = true; requestAnimationFrame(mover); }
-    });
-    bosque.addEventListener("pointerleave", function () { mx = null; });
-    function mover() {
-      var luces = bosque.querySelectorAll(".sparkle-field i"), quieto = true;
-      var r = bosque.getBoundingClientRect();
-      luces.forEach(function (l) {
-        var bx = parseFloat(l.style.left) / 100 * r.width, by = parseFloat(l.style.top) / 100 * r.height;
-        var cx = +l.dataset.x || 0, cy = +l.dataset.y || 0, tx = 0, ty = 0;
-        if (mx !== null) {
-          var dx = mx - bx, dy = my - by, dist = Math.hypot(dx, dy);
-          if (dist < 260) { var k = (1 - dist / 260) * 0.75; tx = dx * k; ty = dy * k; }
-        }
-        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-        if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) quieto = false;
-        l.dataset.x = cx; l.dataset.y = cy;
-        l.style.translate = cx.toFixed(1) + "px " + cy.toFixed(1) + "px";
-      });
-      if (quieto && mx === null) { corriendo = false; return; }
-      requestAnimationFrame(mover);
+  /* ---------- el cielo: estrellas que titilan, fugaces y planetas que flotan ---------- */
+  var cielo = document.getElementById("cielo");
+  var ctx = cielo && cielo.getContext ? cielo.getContext("2d") : null;
+  var estrellas = [], fugaces = [], W = 0, H = 0, dpr = 1, raton = { x: -999, y: -999 };
+  function crearCielo() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cielo.width = W * dpr; cielo.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W * H / 4200);
+    estrellas = [];
+    for (var i = 0; i < n; i++) {
+      estrellas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3,
+        prof: Math.random() * .6 + .1, fase: Math.random() * Math.PI * 2, vel: Math.random() * 1.5 + .5,
+        rosa: Math.random() < .35 });
     }
+  }
+  function dibujarCielo(t) {
+    ctx.clearRect(0, 0, W, H);
+    var sc = window.scrollY;
+    for (var i = 0; i < estrellas.length; i++) {
+      var e = estrellas[i];
+      var y = ((e.y - sc * e.prof) % H + H) % H;
+      var brillo = calma ? .8 : .45 + .55 * Math.sin(t / 1000 * e.vel + e.fase);
+      var dx = e.x - raton.x, dy = y - raton.y, cerca = dx * dx + dy * dy < 14000;
+      var r = e.r * (cerca ? 2.2 : 1);
+      ctx.globalAlpha = Math.max(.15, cerca ? 1 : brillo);
+      ctx.fillStyle = e.rosa ? "#ff9fd2" : "#fff4fa";
+      ctx.beginPath(); ctx.arc(e.x, y, r, 0, Math.PI * 2); ctx.fill();
+      if (e.r > 1.3 || cerca) { ctx.globalAlpha *= .35; ctx.beginPath(); ctx.arc(e.x, y, r * 3, 0, Math.PI * 2); ctx.fill(); }
+    }
+    // estrellas fugaces
+    for (var j = fugaces.length - 1; j >= 0; j--) {
+      var f = fugaces[j]; f.x += f.vx; f.y += f.vy; f.vida -= 1;
+      var g = ctx.createLinearGradient(f.x, f.y, f.x - f.vx * 14, f.y - f.vy * 14);
+      g.addColorStop(0, "rgba(255,244,250,.95)"); g.addColorStop(1, "rgba(255,31,142,0)");
+      ctx.globalAlpha = Math.min(1, f.vida / 20);
+      ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx * 14, f.y - f.vy * 14); ctx.stroke();
+      if (f.vida <= 0) fugaces.splice(j, 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function animarCielo(t) {
+    if (!document.hidden) dibujarCielo(t);
+    if (!calma) requestAnimationFrame(animarCielo);
+  }
+  if (ctx) {
+    crearCielo();
+    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { crearCielo(); if (calma) dibujarCielo(0); }, 150); });
+    if (calma) { dibujarCielo(0); window.addEventListener("scroll", function () { dibujarCielo(0); }, { passive: true }); }
+    else {
+      requestAnimationFrame(animarCielo);
+      (function lanzar() {
+        if (!document.hidden) fugaces.push({ x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, vx: -(6 + Math.random() * 5), vy: 2.5 + Math.random() * 2, vida: 50 });
+        setTimeout(lanzar, 3500 + Math.random() * 5000);
+      })();
+      if (mouse) document.addEventListener("pointermove", function (e) { raton.x = e.clientX; raton.y = e.clientY; }, { passive: true });
+    }
+  }
+
+  // planetas que flotan a distinta velocidad al bajar
+  var planetas = Array.prototype.slice.call(document.querySelectorAll(".planeta[data-vel]"));
+  var mxp = 0, myp = 0;
+  function moverPlanetas() {
+    planetas.forEach(function (pl) {
+      var sec = pl.parentElement.getBoundingClientRect();
+      var v = parseFloat(pl.dataset.vel);
+      var y = -sec.top * v * .35, x = mxp * v * 30, yy = myp * v * 22;
+      pl.style.transform = "translate(" + x.toFixed(1) + "px," + (y + yy).toFixed(1) + "px)";
+    });
+  }
+  if (planetas.length && !calma) {
+    var pend = false;
+    var pedir = function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; moverPlanetas(); }); } };
+    window.addEventListener("scroll", pedir, { passive: true });
+    if (mouse) document.addEventListener("pointermove", function (e) { mxp = e.clientX / window.innerWidth - .5; myp = e.clientY / window.innerHeight - .5; pedir(); }, { passive: true });
+    moverPlanetas();
   }
 
   /* ---------- magia con el mouse ---------- */
   if (!calma && mouse) {
-    // polvo de hada que sigue al mouse
+    // polvo de estrellas que sigue al mouse
     var COLORES = ["#ff1f8e", "#ff7cc0", "#ffc0df", "#ff4fa8"];
     var ultimo = 0;
     document.addEventListener("pointermove", function (e) {
@@ -476,17 +497,5 @@
       document.body.appendChild(d);
       setTimeout(function () { d.remove(); }, 900);
     }, { passive: true });
-
-    // la foto y las alas se mueven apenas siguiendo el mouse
-    var hada = document.querySelector(".fairy");
-    var hero = document.querySelector(".hero");
-    if (hada && hero) {
-      hero.addEventListener("pointermove", function (e) {
-        var r = hero.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        hada.style.transform = "perspective(900px) rotateY(" + (x * 16).toFixed(1) + "deg) rotateX(" + (-y * 12).toFixed(1) + "deg) translate(" + (x * 10).toFixed(1) + "px," + (y * 8).toFixed(1) + "px)";
-      });
-      hero.addEventListener("pointerleave", function () { hada.style.transform = ""; });
-    }
   }
 })();

@@ -71,15 +71,13 @@ collections:
           - { label: Nombre, name: nombre, widget: string }
           - { label: Frase de presentación, name: frase, widget: string }
           - { label: Cita en rosa, name: cita, widget: string, required: false }
-          - { label: Foto principal, name: foto, widget: image, hint: "La foto de la portada. Se muestra adentro de una estrella: elegí una donde tu cara quede arriba al centro." }
           - { label: Sobre mí, name: bio, widget: text }
-          - label: Datos rápidos
+          - label: Mis planetas (datos rápidos)
             name: datos
             widget: list
-            summary: "{{fields.carta}} — {{fields.titulo}}: {{fields.dato}}"
-            hint: "Cada dato es una carta de tarot que se da vuelta."
+            summary: "{{fields.titulo}}: {{fields.dato}}"
+            hint: "Cada dato aparece como un planetita en Sobre mí."
             fields:
-              - { label: Nombre de la carta, name: carta, widget: string, required: false, hint: "Ej: La Estudiante" }
               - { label: Título, name: titulo, widget: string }
               - { label: Dato, name: dato, widget: string }
           - { label: Palabras de la cinta rosa, name: temas, widget: list, hint: "Separalas con comas." }
