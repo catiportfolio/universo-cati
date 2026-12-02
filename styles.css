@@ -95,7 +95,7 @@ a { color: inherit; }
 .hero-text { position: relative; z-index: 2; min-width: 0; }
 .giant {
   font-family: var(--f-poster); font-weight: 900; font-stretch: 125%;
-  font-size: clamp(110px, 21vw, 290px); line-height: .78; letter-spacing: -.04em;
+  font-size: clamp(96px, 15vw, 230px); line-height: .78; letter-spacing: -.04em;
   margin: 6px 0 22px; text-transform: uppercase; color: var(--ink);
 }
 .hero-frase { font-size: clamp(17px, 1.6vw, 20px); max-width: 34ch; margin: 0 0 18px; }
@@ -103,7 +103,7 @@ a { color: inherit; }
 .loop { display: none; color: var(--ink); width: 220px; height: auto; position: absolute; right: -40px; bottom: -70px; }
 @media (min-width: 900px) { .loop { display: block; } }
 
-.fairy { position: relative; margin: 0 auto; width: min(100%, 470px); z-index: 1; padding: 20px 0 0; isolation: isolate; }
+.fairy { position: relative; margin: 0 auto; width: min(100%, 430px); z-index: 1; padding: 20px 0 0; isolation: isolate; }
 @media (min-width: 900px) { .fairy { padding-top: 90px; } }
 /* halo mágico detrás de la foto */
 .aura {
@@ -111,10 +111,7 @@ a { color: inherit; }
   background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(251, 213, 229, .8) 28%, rgba(232, 212, 255, .45) 48%, rgba(212, 245, 230, .25) 62%, transparent 72%);
   pointer-events: none;
 }
-.marco-estrella { display: block; width: 100%; height: auto; overflow: visible; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.marco-estrella:hover { transform: rotate(-4deg) scale(1.03); }
-.estrella-sombra { fill: var(--pink); }
-.estrella-borde { fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linejoin: round; }
+.foto-portada { position: relative; z-index: 2; display: block; width: 100%; height: auto; max-width: 100%; }
 /* alas: la raíz de cada ala va en la espalda de Cati */
 .ala { position: absolute; left: 52%; top: 30%; width: 82%; height: auto; z-index: 0; pointer-events: none;
   filter: drop-shadow(0 0 14px rgba(255, 255, 255, .8)); }
