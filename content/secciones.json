@@ -245,6 +245,22 @@
           "descripcion": "",
           "link": "",
           "textoLink": ""
+        },
+        {
+          "titulo": "Desfile",
+          "tipo": "Fotografía · Moda",
+          "anio": "",
+          "etiqueta": "",
+          "imagen": "/images/fotografia/foto-12.jpg",
+          "galeria": [
+            "/images/fotografia/foto-11.jpg",
+            "/images/fotografia/foto-13.jpg",
+            "/images/fotografia/foto-14.jpg",
+            "/images/fotografia/foto-15.jpg"
+          ],
+          "descripcion": "",
+          "link": "",
+          "textoLink": ""
         }
       ]
     },
