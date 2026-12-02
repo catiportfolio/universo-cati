@@ -12,7 +12,8 @@
           "descripcion": "Mi abuelo cuenta a cámara la noche en que vio un ovni en nuestro pueblo de Santa Cruz. Lo filmé y lo subí a mi canal.",
           "imagen": "",
           "link": "",
-          "textoLink": "Ver en YouTube"
+          "textoLink": "Ver en YouTube",
+          "galeria": []
         },
         {
           "titulo": "Cati en Crónica",
@@ -22,7 +23,8 @@
           "descripcion": "Me entrevistaron en Crónica para hablar del video de mi abuelo y del ovni.",
           "imagen": "",
           "link": "",
-          "textoLink": "Ver la entrevista"
+          "textoLink": "Ver la entrevista",
+          "galeria": []
         }
       ]
     },
@@ -53,7 +55,8 @@
           "descripcion": "",
           "imagen": "/images/cati-flash.jpg",
           "link": "",
-          "textoLink": ""
+          "textoLink": "",
+          "galeria": []
         }
       ]
     }

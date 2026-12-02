@@ -75,9 +75,35 @@
 
     var facts = document.getElementById("facts");
     facts.textContent = "";
-    (p.datos || []).forEach(function (d) {
-      if (d.titulo || d.dato) facts.append(h("div", { class: "fact" }, h("dt", { text: d.titulo }), h("dd", { text: d.dato })));
+    var ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+    (p.datos || []).filter(function (d) { return d.titulo || d.dato; }).forEach(function (d, i) {
+      var nombreCarta = d.carta || d.titulo || "";
+      var btn = h("button", { class: "carta", type: "button", "aria-pressed": "false",
+          "aria-label": "Carta " + (ROMANOS[i] || i + 1) + ", " + nombreCarta + ": " + (d.titulo || "") + " " + (d.dato || "") },
+        h("span", { class: "carta-in" },
+          h("span", { class: "dorso", "aria-hidden": "true" }, use("flor"), h("span", { class: "num", text: ROMANOS[i] || "" })),
+          h("span", { class: "frente", "aria-hidden": "true" },
+            h("span", { class: "num", text: ROMANOS[i] || "" }),
+            h("span", { class: "titulo-dato", text: d.titulo }),
+            h("span", { class: "dato", text: d.dato }),
+            h("span", { class: "nombre-carta", text: nombreCarta }))));
+      btn.style.setProperty("--r", ((i % 2 ? 1 : -1) * (2 + i)) + "deg");
+      btn.addEventListener("click", function (e) {
+        var on = btn.classList.toggle("abierta");
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on && e.clientX) estallido(e.clientX, e.clientY, 12);
+      });
+      facts.append(h("li", {}, btn));
     });
+    var todas = document.getElementById("dar-vuelta");
+    todas.onclick = function () {
+      var cartas = facts.querySelectorAll(".carta");
+      var abrir = Array.prototype.some.call(cartas, function (c) { return !c.classList.contains("abierta"); });
+      cartas.forEach(function (c, i) {
+        setTimeout(function () { c.classList.toggle("abierta", abrir); c.setAttribute("aria-pressed", abrir ? "true" : "false"); }, calma ? 0 : i * 140);
+      });
+      todas.textContent = abrir ? "dar vuelta de nuevo" : "dar vuelta todas";
+    };
 
     var ul = document.getElementById("contact-list");
     ul.textContent = "";
@@ -176,11 +202,45 @@
   }
   function card(t, variant, seccion) {
     var meta = [t.tipo, t.anio].filter(Boolean).join(" · ");
-    return h("button", { class: "card", type: "button", onclick: function () { openFicha(t, seccion); } },
+    var n = (t.galeria || []).filter(Boolean).length;
+    if (n) meta = (meta ? meta + " · " : "") + (n + 1) + " fotos";
+    var el = h("button", { class: "card", type: "button", onclick: function () { openFicha(t, seccion); } },
       h("span", { class: "tape-bit", "aria-hidden": "true" }),
       t.etiqueta ? h("span", { class: "label", text: t.etiqueta }) : null,
       picture(t, variant),
       h("span", { class: "cap" }, h("b", { text: t.titulo }), meta ? h("span", { text: meta }) : null));
+    var pic = el.querySelector(".pic");
+    pic.append(h("span", { class: "holo", "aria-hidden": "true" }));
+    if (!calma && mouse) {
+      el.addEventListener("pointermove", function (e) {
+        var r = pic.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        pic.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(1) + "deg");
+        pic.style.setProperty("--ry", ((x - 0.5) * 18).toFixed(1) + "deg");
+        pic.style.setProperty("--gx", (x * 100).toFixed(0) + "%");
+        pic.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+      });
+      el.addEventListener("pointerleave", function () { ["--rx", "--ry"].forEach(function (v) { pic.style.setProperty(v, "0deg"); }); });
+    }
+    return el;
+  }
+
+  /* ---------- galería con flechas y deslizar ---------- */
+  function galeria(fotos, titulo) {
+    var pista = h("div", { class: "gal-pista", tabindex: "0", "aria-label": "Fotos de " + titulo + ". Usá las flechas para pasar." });
+    fotos.forEach(function (f, i) { pista.append(h("figure", { class: "gal-foto" }, h("img", { src: f, alt: titulo + ", foto " + (i + 1) + " de " + fotos.length, loading: i ? "lazy" : null }))); });
+    var cont = h("span", { class: "gal-cont", text: "1 / " + fotos.length });
+    function ir(d) {
+      var i = Math.round(pista.scrollLeft / pista.clientWidth) + d;
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: calma ? "auto" : "smooth" });
+    }
+    pista.addEventListener("scroll", function () { cont.textContent = (Math.round(pista.scrollLeft / pista.clientWidth) + 1) + " / " + fotos.length; }, { passive: true });
+    pista.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); ir(1); } if (e.key === "ArrowLeft") { e.preventDefault(); ir(-1); } });
+    return h("div", { class: "gal" }, pista,
+      h("button", { class: "gal-btn prev", type: "button", "aria-label": "Foto anterior", onclick: function () { ir(-1); } }, "←"),
+      h("button", { class: "gal-btn next", type: "button", "aria-label": "Foto siguiente", onclick: function () { ir(1); } }, "→"),
+      cont);
   }
 
   /* ---------- ficha ---------- */
@@ -190,10 +250,10 @@
   function openFicha(t, seccion) {
     var body = document.getElementById("ficha-body");
     body.textContent = "";
-    var src = safeUrl(t.imagen);
-    body.append(src
-      ? h("div", { class: "ficha-img" }, h("img", { src: src, alt: t.titulo }))
-      : h("div", { class: "ficha-gen" }, h("span", { class: "t", text: t.titulo })));
+    var fotos = [t.imagen].concat(t.galeria || []).map(function (f) { return safeUrl(typeof f === "string" ? f : f && f.foto); }).filter(Boolean);
+    if (!fotos.length) body.append(h("div", { class: "ficha-gen" }, h("span", { class: "t", text: t.titulo })));
+    else if (fotos.length === 1) body.append(h("div", { class: "ficha-img" }, h("img", { src: fotos[0], alt: t.titulo })));
+    else body.append(galeria(fotos, t.titulo));
     var link = safeUrl(t.link);
     body.append(h("div", { class: "ficha-body" },
       h("p", { class: "script", text: seccion.toLowerCase() }),
@@ -332,12 +392,63 @@
       });
     }, { threshold: 0.15 });
     var observar = function () {
-      document.querySelectorAll(".card, .work-section header, .feature-title, .fact, .contact-title, .section-title").forEach(function (el, i) {
+      document.querySelectorAll(".card, .work-section header, .feature-title, .carta, .contact-title, .section-title").forEach(function (el, i) {
         if (!el.dataset.pop) { el.dataset.pop = "1"; el.style.setProperty("--d", (i % 4) * 0.08 + "s"); io.observe(el); }
       });
     };
     observar();
     new MutationObserver(observar).observe(document.getElementById("trabajos"), { childList: true });
+  }
+
+  /* ---------- el viaje Santa Cruz → Buenos Aires ---------- */
+  var viaje = document.querySelector(".viaje");
+  var ruta = document.getElementById("ruta"), viajero = document.getElementById("viajero");
+  function viajar() {
+    if (!ruta || !viajero) return;
+    var largo = ruta.getTotalLength(), t0 = null, dur = calma ? 1 : 3600;
+    function paso(ts) {
+      if (t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var pt = ruta.getPointAtLength(e * largo);
+      viajero.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") rotate(" + (Math.sin(t * 18) * 8).toFixed(1) + ")");
+      if (t < 1) requestAnimationFrame(paso); else viaje.classList.add("llego");
+    }
+    viaje.classList.remove("llego");
+    requestAnimationFrame(paso);
+  }
+  if (viaje && "IntersectionObserver" in window) {
+    var ioV = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { viajar(); ioV.disconnect(); } }, { threshold: 0.5 });
+    ioV.observe(viaje);
+    viaje.addEventListener("click", viajar);
+  }
+
+  /* ---------- luciérnagas que siguen el mouse en "Sobre mí" ---------- */
+  var bosque = document.getElementById("sobre-mi");
+  if (bosque && !calma && mouse) {
+    var mx = null, my = null, corriendo = false;
+    bosque.addEventListener("pointermove", function (e) {
+      var r = bosque.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (!corriendo) { corriendo = true; requestAnimationFrame(mover); }
+    });
+    bosque.addEventListener("pointerleave", function () { mx = null; });
+    function mover() {
+      var luces = bosque.querySelectorAll(".sparkle-field i"), quieto = true;
+      var r = bosque.getBoundingClientRect();
+      luces.forEach(function (l) {
+        var bx = parseFloat(l.style.left) / 100 * r.width, by = parseFloat(l.style.top) / 100 * r.height;
+        var cx = +l.dataset.x || 0, cy = +l.dataset.y || 0, tx = 0, ty = 0;
+        if (mx !== null) {
+          var dx = mx - bx, dy = my - by, dist = Math.hypot(dx, dy);
+          if (dist < 260) { var k = (1 - dist / 260) * 0.75; tx = dx * k; ty = dy * k; }
+        }
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) quieto = false;
+        l.dataset.x = cx; l.dataset.y = cy;
+        l.style.translate = cx.toFixed(1) + "px " + cy.toFixed(1) + "px";
+      });
+      if (quieto && mx === null) { corriendo = false; return; }
+      requestAnimationFrame(mover);
+    }
   }
 
   /* ---------- magia con el mouse ---------- */

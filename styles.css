@@ -273,10 +273,6 @@ a { color: inherit; }
 .bio { display: grid; gap: 16px; max-width: 62ch; }
 .bio p { margin: 0; }
 .bio p:first-child { font-family: var(--f-serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; margin: 18px 0 0; max-width: 980px; }
-.fact { background: rgba(255, 255, 255, .55); border: 2px solid var(--ink); padding: 12px 14px; border-radius: 999px 999px 10px 10px; text-align: center; }
-.fact dt { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--pink); font-weight: 700; }
-.fact dd { margin: 4px 0 0; font-family: var(--f-serif); font-size: 21px; line-height: 1.15; }
 
 /* ---------- contacto ---------- */
 .contact { background: var(--ink); color: var(--paper); }
@@ -320,6 +316,70 @@ dialog::backdrop { background: rgba(23, 18, 15, .55); backdrop-filter: blur(3px)
   border-radius: 0; animation: polvo .9s ease-out forwards;
 }
 @keyframes polvo { from { transform: translate(0, 0) scale(var(--s)) rotate(0); opacity: 1; } to { transform: translate(var(--dx), 34px) scale(0) rotate(160deg); opacity: 0; } }
+
+/* ---------- sobre mí: viaje y cartas de tarot ---------- */
+.sobre-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
+@media (min-width: 900px) { .sobre-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: 48px; } }
+.viaje { margin: 0; position: relative; width: min(100%, 260px); justify-self: center; cursor: pointer; }
+.viaje svg { width: 100%; height: auto; display: block; overflow: visible; }
+.viaje figcaption .lugar {
+  position: absolute; font-family: var(--f-type); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+  background: var(--ink); color: var(--blush); padding: 2px 8px; white-space: nowrap;
+}
+.viaje .desde { left: 0; bottom: 2%; transform: rotate(-3deg); }
+.viaje .hasta { right: -6%; top: 0; transform: rotate(3deg); background: var(--pink); color: var(--ink); }
+.viaje.llego .hasta { animation: boing .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+
+.tarot-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 26px; }
+.mini-btn { font-family: var(--f-type); font-weight: 700; font-size: 13px; background: transparent; border: 2px solid var(--ink); padding: 4px 12px; cursor: pointer; color: var(--ink); }
+.mini-btn:hover { background: var(--ink); color: var(--blush); }
+.tarot { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 22px; max-width: 980px; }
+.carta { all: unset; cursor: pointer; display: block; width: 100%; aspect-ratio: 2 / 3; perspective: 900px; transform: rotate(var(--r, 0deg)); transition: transform .3s; }
+.carta:hover { transform: rotate(0deg) translateY(-8px); }
+.carta:focus-visible { outline: 3px dashed var(--pink); outline-offset: 6px; }
+.carta-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, 1.3, .5, 1); }
+.carta.abierta .carta-in { transform: rotateY(180deg); }
+.dorso, .frente {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 3px solid var(--ink);
+  border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.dorso {
+  background:
+    radial-gradient(circle at 50% 50%, var(--bubble) 0 22%, transparent 23%),
+    repeating-linear-gradient(45deg, var(--pink) 0 10px, #ff47a3 10px 20px);
+  outline: 2px solid var(--paper); outline-offset: -10px;
+}
+.dorso svg { width: 54px; height: 54px; fill: var(--paper); filter: drop-shadow(0 0 8px #fff); animation: twinkle 3s ease-in-out infinite; }
+.dorso .num { position: absolute; top: 12px; font-family: var(--f-serif); font-size: 20px; color: var(--paper); }
+.frente { transform: rotateY(180deg); background: var(--paper); gap: 8px; outline: 2px solid var(--pink); outline-offset: -10px; }
+.frente .num { font-family: var(--f-serif); font-size: 22px; color: var(--pink); }
+.frente .titulo-dato { font-family: var(--f-type); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--pink); font-weight: 700; }
+.frente .dato { font-family: var(--f-serif); font-size: 22px; line-height: 1.1; }
+.frente .nombre-carta { margin-top: auto; font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; border-top: 2px solid var(--ink); padding-top: 6px; width: 100%; }
+
+/* ---------- trabajos: brillo holográfico ---------- */
+.card .pic { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.card:hover .pic, .card:focus-visible .pic { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-4px, -4px); }
+.holo {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .75), transparent 40%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 124, 192, .55) 35%, rgba(200, 160, 255, .5) 45%, rgba(140, 240, 255, .45) 55%, rgba(255, 220, 150, .4) 65%, transparent 80%);
+  background-size: 100% 100%, 250% 250%;
+  background-position: 0 0, var(--gx, 50%) var(--gy, 50%);
+}
+.card:hover .holo { opacity: 1; }
+
+/* ---------- galería de la ficha ---------- */
+.gal { position: relative; background: var(--ink); }
+.gal-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; }
+.gal-pista::-webkit-scrollbar { display: none; }
+.gal-foto { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: grid; place-items: center; max-height: 70vh; }
+.gal-foto img { max-height: 70vh; width: 100%; object-fit: contain; }
+.gal-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 2px solid var(--ink); background: var(--pink); color: var(--ink); font-size: 20px; font-weight: 700; cursor: pointer; }
+.gal-btn.prev { left: 10px; } .gal-btn.next { right: 10px; }
+.gal-cont { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--blush); font-family: var(--f-type); font-size: 13px; padding: 2px 10px; }
 
 /* ---------- interacción ---------- */
 .estallido {
@@ -391,7 +451,8 @@ dialog::backdrop { background: rgba(23, 18, 15, .55); backdrop-filter: blur(3px)
 @keyframes pop-card { from { transform: translateY(40px) rotate(-6deg) scale(.9); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ovni-btn .ovni, .luz, .ovni-pista, .letra, .pop { animation: none !important; }
+  .ovni-btn .ovni, .luz, .ovni-pista, .letra, .pop, .dorso svg { animation: none !important; }
+  .carta-in { transition: none; }
   .ala, .es, .orb, .deco, .tape-track, .feature-art .ovni, .sparkle-field i { animation: none !important; }
   .card .pic, .btn { transition: none; }
 }

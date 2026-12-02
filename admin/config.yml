@@ -40,7 +40,8 @@ collections:
                   - { label: Tipo, name: tipo, widget: string, required: false, hint: "Ej: Fotografía · Moda" }
                   - { label: Año o estado, name: anio, widget: string, required: false }
                   - { label: Etiqueta rosa, name: etiqueta, widget: string, required: false, hint: "Ej: Nuevo, Idea, 134 mil vistas" }
-                  - { label: Imagen, name: imagen, widget: image, required: false }
+                  - { label: Imagen de tapa, name: imagen, widget: image, required: false }
+                  - { label: Más fotos (galería), name: galeria, widget: list, required: false, field: { label: Foto, name: foto, widget: image }, hint: "Se ven al abrir el trabajo, pasándolas con flechas." }
                   - { label: Descripción, name: descripcion, widget: text, required: false }
                   - { label: Link, name: link, widget: string, required: false, hint: "YouTube, Instagram, Drive… Tiene que empezar con https://" }
                   - { label: Texto del botón, name: textoLink, widget: string, required: false, hint: "Ej: Ver en YouTube" }
@@ -75,8 +76,10 @@ collections:
           - label: Datos rápidos
             name: datos
             widget: list
-            summary: "{{fields.titulo}}: {{fields.dato}}"
+            summary: "{{fields.carta}} — {{fields.titulo}}: {{fields.dato}}"
+            hint: "Cada dato es una carta de tarot que se da vuelta."
             fields:
+              - { label: Nombre de la carta, name: carta, widget: string, required: false, hint: "Ej: La Estudiante" }
               - { label: Título, name: titulo, widget: string }
               - { label: Dato, name: dato, widget: string }
           - { label: Palabras de la cinta rosa, name: temas, widget: list, hint: "Separalas con comas." }
