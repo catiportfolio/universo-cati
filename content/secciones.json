@@ -223,19 +223,7 @@
     {
       "titulo": "Yo como modelo",
       "bajada": "Cuando la foto soy yo.",
-      "trabajos": [
-        {
-          "descripcion": "",
-          "anio": "",
-          "imagen": "/images/cati-flash.jpg",
-          "tipo": "Modelo · Foto analógica",
-          "etiqueta": "",
-          "galeria": [],
-          "titulo": "Flash",
-          "link": "",
-          "textoLink": ""
-        }
-      ]
+      "trabajos": []
     }
   ]
 }
