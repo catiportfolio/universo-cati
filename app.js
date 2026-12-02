@@ -193,8 +193,13 @@
     });
     if (!cont.children.length) cont.hidden = true;
   }
+  function tapa(t) {
+    if (safeUrl(t.imagen)) return safeUrl(t.imagen);
+    var g = (t.galeria || []).map(function (f) { return safeUrl(typeof f === "string" ? f : f && f.foto); }).filter(Boolean);
+    return g[0] || "";
+  }
   function picture(t, variant) {
-    var src = safeUrl(t.imagen);
+    var src = tapa(t);
     var pic = h("span", { class: "pic" });
     if (src) pic.append(h("img", { src: src, alt: "", loading: "lazy" }));
     else pic.append(h("span", { class: "gen " + BG[variant] }, h("span", { class: "t", text: t.titulo }), use(variant === 1 ? "chispa" : "flor")));
@@ -202,8 +207,8 @@
   }
   function card(t, variant, seccion) {
     var meta = [t.tipo, t.anio].filter(Boolean).join(" · ");
-    var n = (t.galeria || []).filter(Boolean).length;
-    if (n) meta = (meta ? meta + " · " : "") + (n + 1) + " fotos";
+    var n = [t.imagen].concat(t.galeria || []).filter(Boolean).length;
+    if (n > 1) meta = (meta ? meta + " · " : "") + n + " fotos";
     var el = h("button", { class: "card", type: "button", onclick: function () { openFicha(t, seccion); } },
       h("span", { class: "tape-bit", "aria-hidden": "true" }),
       t.etiqueta ? h("span", { class: "label", text: t.etiqueta }) : null,
@@ -250,7 +255,8 @@
   function openFicha(t, seccion) {
     var body = document.getElementById("ficha-body");
     body.textContent = "";
-    var fotos = [t.imagen].concat(t.galeria || []).map(function (f) { return safeUrl(typeof f === "string" ? f : f && f.foto); }).filter(Boolean);
+    var fotos = [t.imagen].concat(t.galeria || []).map(function (f) { return safeUrl(typeof f === "string" ? f : f && f.foto); }).filter(Boolean)
+      .filter(function (f, i, a) { return a.indexOf(f) === i; });
     if (!fotos.length) body.append(h("div", { class: "ficha-gen" }, h("span", { class: "t", text: t.titulo })));
     else if (fotos.length === 1) body.append(h("div", { class: "ficha-img" }, h("img", { src: fotos[0], alt: t.titulo })));
     else body.append(galeria(fotos, t.titulo));
