@@ -64,7 +64,7 @@
     });
     var foto = safeUrl(p.foto);
     var img = document.querySelector("[data-bind-src='foto']");
-    if (foto && img) { img.src = foto; img.alt = (p.nombre || "Cati") + ", foto principal"; }
+    if (foto && img) { if (img.tagName.toLowerCase() === "image") img.setAttribute("href", foto); else img.src = foto; }
     if (p.nombre) document.title = "Universo " + p.nombre;
 
     renderTape(p.temas && p.temas.length ? p.temas : ["cine", "moda", "fotografía"]);

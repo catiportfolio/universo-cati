@@ -103,14 +103,18 @@ a { color: inherit; }
 .loop { display: none; color: var(--ink); width: 220px; height: auto; position: absolute; right: -40px; bottom: -70px; }
 @media (min-width: 900px) { .loop { display: block; } }
 
-.fairy { position: relative; margin: 0 auto; width: min(100%, 470px); z-index: 1; padding: 90px 0 0; isolation: isolate; }
+.fairy { position: relative; margin: 0 auto; width: min(100%, 470px); z-index: 1; padding: 20px 0 0; isolation: isolate; }
+@media (min-width: 900px) { .fairy { padding-top: 90px; } }
 /* halo mágico detrás de la foto */
 .aura {
   position: absolute; left: 50%; top: 46%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -2;
   background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(251, 213, 229, .8) 28%, rgba(232, 212, 255, .45) 48%, rgba(212, 245, 230, .25) 62%, transparent 72%);
   pointer-events: none;
 }
-.hada-wrap { position: relative; width: 82%; margin: 0 auto; isolation: isolate; }
+.marco-estrella { display: block; width: 100%; height: auto; overflow: visible; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.marco-estrella:hover { transform: rotate(-4deg) scale(1.03); }
+.estrella-sombra { fill: var(--pink); }
+.estrella-borde { fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linejoin: round; }
 /* alas: la raíz de cada ala va en la espalda de Cati */
 .ala { position: absolute; left: 52%; top: 30%; width: 82%; height: auto; z-index: 0; pointer-events: none;
   filter: drop-shadow(0 0 14px rgba(255, 255, 255, .8)); }
