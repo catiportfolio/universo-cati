@@ -357,42 +357,44 @@ a { color: inherit; }
 .mundo-dialog.viajando .burbujas li { animation: aparece .7s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.75s + var(--n, 0) * .08s); }
 @keyframes aparece { from { opacity: 0; transform: translateY(30px) scale(.8); } to { opacity: 1; transform: none; } }
 
-/* ---------- naves de trabajos ---------- */
-.burbujas { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 56px 34px; max-width: 1100px; }
-.navecita { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 14px; text-align: center; position: relative; width: 100%; }
-.navecita:focus-visible { outline: 3px dashed var(--texto); outline-offset: 8px; border-radius: 24px; }
-.nave-cuerpo { position: relative; z-index: 2; display: grid; justify-items: center; width: min(100%, 240px);
-  transform: perspective(600px) rotateY(var(--ry, 0deg)); transition: transform .3s ease;
-  animation: vuela-nave 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
-@keyframes vuela-nave { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -12px; rotate: 2deg; } }
-.cupula { position: relative; z-index: 1; width: 72%; aspect-ratio: 1 / .82; margin-bottom: -16%; overflow: hidden; isolation: isolate;
-  border-radius: 50% 50% 14% 14% / 62% 62% 18% 18%; border: 4px solid #3b0b3f; background: rgba(200, 240, 255, .5);
-  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .7); }
-.cupula img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cupula::after { /* vidrio tornasolado */
-  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: screen;
-  background: conic-gradient(from 200deg at 50% 100%, rgba(255, 124, 192, .35), rgba(200, 160, 255, .3), rgba(140, 240, 255, .35), rgba(255, 220, 150, .3), rgba(255, 124, 192, .35));
-  animation: tornasol 5s linear infinite; }
-@keyframes tornasol { to { filter: hue-rotate(360deg); } }
-.cupula .holo { z-index: 3; opacity: .3; }
-.navecita:hover .cupula .holo { opacity: 1; }
-.cupula .reflejo { position: absolute; z-index: 5; left: 14%; top: 8%; width: 30%; height: 26%; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse, rgba(255, 255, 255, .95), transparent 70%); rotate: -28deg; }
-.platillo { position: relative; z-index: 2; width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 18px rgba(194, 0, 107, .35)); }
-.burbuja-texto { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: .95; color: var(--texto);
-  background: radial-gradient(circle at 35% 30%, #fff0f8, #ff9fd2 55%, #ff5fb0); }
-.rayo-nave { position: absolute; z-index: 1; top: 52%; left: 50%; width: 62%; height: 46%; translate: -50% 0; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 246, 176, .9), rgba(255, 246, 176, 0)); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-  opacity: 0; scale: 1 .2; transform-origin: 50% 0; transition: opacity .3s, scale .35s ease-out; }
-.navecita:hover .rayo-nave, .navecita:focus-visible .rayo-nave { opacity: 1; scale: 1 1; }
-.navecita .label { position: absolute; top: -10px; left: 50%; translate: -50% 0; z-index: 6; background: var(--texto); color: var(--blush); font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.navecita .cap { position: relative; z-index: 2; }
-.navecita .cap b { display: block; font-family: var(--f-serif); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--texto); }
-.navecita .cap span { font-size: 13px; font-weight: 700; color: var(--muted); }
-.navecita.despega .nave-cuerpo { animation: despega .9s cubic-bezier(.6, -0.3, .7, .4) forwards; }
-.navecita.despega .rayo-nave { opacity: 1; scale: 1 1.4; }
-@keyframes despega { 0% { transform: none; } 25% { transform: translateY(10px) scale(1.05, .95); } 100% { transform: translateY(-120vh) rotate(-12deg) scale(.6); } }
-@media (max-width: 700px) { .burbujas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 14px; } .navecita .cap b { font-size: 19px; } .mundo-nave { width: 80px; top: auto; bottom: 18vh; } .mundo-planeta { width: 110vw; right: -40vw; bottom: -20vh; } }
+/* ---------- constelación de trabajos ---------- */
+.constelacion { position: relative; margin-top: 10px; min-height: 420px; max-width: 1200px; }
+.lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ln { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .95; filter: drop-shadow(0 0 4px #fff); transition: stroke .3s, stroke-width .3s; }
+.ln.tenue { opacity: .45; }
+.ln.activa { stroke: #fff27a; stroke-width: 4; opacity: 1; filter: drop-shadow(0 0 8px #ffd84d); }
+.mundo-dialog.viajando .ln { animation: aparece-linea .5s ease-out both; animation-delay: calc(.9s + var(--k) * .28s); }
+@keyframes aparece-linea { from { opacity: 0; stroke-dashoffset: 60; } }
+.mini { fill: #fff; filter: drop-shadow(0 0 4px #fff); animation: titila-mini 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * 1s); }
+@keyframes titila-mini { 50% { opacity: .3; } }
+.estrella-trabajo { all: unset; cursor: pointer; position: absolute; z-index: 2; display: flex; align-items: center; gap: 14px; translate: -50px -50%; }
+.estrella-trabajo:focus-visible { outline: 3px dashed var(--texto); outline-offset: 6px; border-radius: 14px; }
+.estrella-trabajo .forma { width: 100px; height: 100px; flex: none; overflow: visible; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .9));
+  animation: titila-estrella 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1), filter .3s; }
+@keyframes titila-estrella { 0%, 100% { rotate: -6deg; scale: 1; } 50% { rotate: 6deg; scale: 1.06; } }
+.estrella-trabajo .halo { animation: halo 2s ease-in-out infinite; transform-origin: center; }
+@keyframes halo { 50% { opacity: .65; transform: scale(1.25); } }
+.estrella-trabajo:hover .forma, .estrella-trabajo:focus-visible .forma { scale: 1.25; filter: drop-shadow(0 0 26px #fff) brightness(1.1); }
+.nombre-estrella { display: grid; gap: 2px; text-align: left; max-width: 240px; }
+.nombre-estrella b { font-family: var(--f-serif); font-weight: 400; font-size: 24px; line-height: 1.05; color: var(--texto); }
+.nombre-estrella .m { font-size: 13px; font-weight: 700; color: var(--muted); }
+.nombre-estrella .label { justify-self: start; background: var(--texto); color: var(--blush); font-weight: 700; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+.estrella-trabajo.lado-izq { flex-direction: row-reverse; translate: calc(-100% + 50px) -50%; }
+.estrella-trabajo.lado-izq .nombre-estrella { text-align: right; }
+.estrella-trabajo.lado-izq .nombre-estrella .label { justify-self: end; }
+.estrella-trabajo.explota .forma { animation: estrella-explota .45s ease-in forwards; }
+@keyframes estrella-explota { 0% { scale: 1.25; } 40% { scale: 1.7; filter: brightness(2) drop-shadow(0 0 40px #fff); } 100% { scale: 0; opacity: 0; } }
+.mundo-dialog.viajando .estrella-trabajo { animation: aparece .7s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.75s + var(--i) * .28s); }
+.nombre-const { position: absolute; right: 10px; bottom: 0; margin: 0; font-weight: 700; letter-spacing: .2em; font-size: 13px; text-transform: uppercase; color: #fff; text-shadow: 0 0 8px var(--pink); }
+@media (max-width: 700px) { .estrella-trabajo .forma { width: 80px; height: 80px; } .nombre-estrella { max-width: 46vw; } .nombre-estrella b { font-size: 20px; } .estrella-trabajo { translate: -40px -50%; } .estrella-trabajo.lado-izq { translate: calc(-100% + 40px) -50%; }
+  .mundo-nave { width: 80px; top: auto; bottom: 18vh; } .mundo-planeta { width: 110vw; right: -40vw; bottom: -20vh; } .nombre-const { right: auto; left: 0; } }
+/* explosión */
+.sn-flash { position: fixed; z-index: 400; width: 140px; height: 140px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; }
+.sn-anillo { position: fixed; z-index: 400; width: 60px; height: 60px; border-radius: 50%; border: 4px solid #fff; pointer-events: none; box-shadow: 0 0 20px #fff; }
+.sn-estrella, .sn-chispa, .sn-punto { position: fixed; z-index: 401; pointer-events: none; }
+.sn-estrella { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.sn-chispa { clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.sn-punto { border-radius: 50%; }
 
 /* brillo holográfico (compartido) */
 .holo {
@@ -516,6 +518,6 @@ dialog::backdrop { background: rgba(59, 11, 63, .55); backdrop-filter: blur(4px)
 @keyframes pop-card { from { transform: translateY(40px) rotate(-6deg) scale(.9); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nebulosa, .planeta, .brillos svg, .nave-llegada, .sol, .mundo-btn, .nave-cuerpo, .cupula::after, .mundo-nave, .alien, .alien-cuerpo, .alien-cuerpo .brazo, .antena-luz, .estela, .letra, .wordmark svg, .bajar span, .tape-track, .ovni-btn .ovni, .luz, .ovni-pista, .mundo .bola, .deco-inline, .pop { animation: none !important; }
+  .nebulosa, .planeta, .brillos svg, .nave-llegada, .sol, .mundo-btn, .estrella-trabajo .forma, .estrella-trabajo .halo, .mini, .mundo-nave, .alien, .alien-cuerpo, .alien-cuerpo .brazo, .antena-luz, .estela, .letra, .wordmark svg, .bajar span, .tape-track, .ovni-btn .ovni, .luz, .ovni-pista, .mundo .bola, .deco-inline, .pop { animation: none !important; }
   .card .pic, .btn, .mundo .bola { transition: none; }
 }

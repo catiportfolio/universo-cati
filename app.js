@@ -179,50 +179,122 @@
     var baj = document.getElementById("mundo-bajada");
     baj.textContent = s.bajada || ""; baj.hidden = !s.bajada;
     document.getElementById("mundo-planeta").src = s.img;
-    var ul = document.getElementById("burbujas");
-    ul.textContent = "";
-    s.items.forEach(function (t, i) { var li = h("li", {}, burbuja(t, i, s.titulo)); li.style.setProperty("--n", i); ul.append(li); });
+    constelacion(s);
     mundoDlg.classList.remove("viajando"); void mundoDlg.offsetWidth;
     if (typeof mundoDlg.showModal === "function") mundoDlg.showModal(); else mundoDlg.setAttribute("open", "");
     mundoDlg.scrollTop = 0;
     if (!calma) mundoDlg.classList.add("viajando");
+    requestAnimationFrame(trazarLineas);
   }
   document.getElementById("mundo-volver").addEventListener("click", function () { mundoDlg.close(); });
   mundoDlg.addEventListener("close", function () { mundoDlg.classList.remove("viajando"); });
 
-  var PLATILLO = '<svg class="platillo" viewBox="0 0 220 70" aria-hidden="true"><ellipse cx="110" cy="30" rx="106" ry="24" fill="#f6efe4" stroke="#3b0b3f" stroke-width="4"/><ellipse cx="110" cy="24" rx="80" ry="10" fill="#ffd1ea" stroke="#3b0b3f" stroke-width="3"/><circle class="luz" cx="40" cy="36" r="6"/><circle class="luz l2" cx="80" cy="44" r="6"/><circle class="luz l3" cx="140" cy="44" r="6"/><circle class="luz" cx="180" cy="36" r="6"/><path d="M80 52 L70 66 M140 52 L150 66" stroke="#3b0b3f" stroke-width="4" stroke-linecap="round"/></svg>';
-  function burbuja(t, i, seccion) {
-    var src = tapa(t);
-    var meta = [t.tipo, t.anio].filter(Boolean).join(" · ");
-    var cupula = h("span", { class: "cupula" },
-      src ? h("img", { src: src, alt: "", loading: "lazy" }) : h("span", { class: "burbuja-texto", text: t.titulo }),
-      h("span", { class: "holo", "aria-hidden": "true" }),
-      h("span", { class: "reflejo", "aria-hidden": "true" }));
-    var cuerpo = h("span", { class: "nave-cuerpo" }, cupula);
-    cuerpo.insertAdjacentHTML("beforeend", PLATILLO);
-    var btn = h("button", { class: "navecita", type: "button", "aria-label": "Abrir " + t.titulo },
-      t.etiqueta ? h("span", { class: "label", text: t.etiqueta }) : null,
-      cuerpo,
-      h("span", { class: "rayo-nave", "aria-hidden": "true" }),
-      h("span", { class: "cap" }, h("b", { text: t.titulo }), meta ? h("span", { text: meta }) : null));
-    btn.style.setProperty("--i", i);
-    if (!calma && mouse) {
-      btn.addEventListener("pointermove", function (e) {
-        var r = cupula.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        cupula.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); cupula.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
-        cuerpo.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(1) + "deg");
+  /* ---------- constelación de trabajos ---------- */
+  var COLORES_ESTRELLA = [["#fff6c0", "#ffd84d", "#e0a400"], ["#e6f8ff", "#8fdcff", "#2f9fd4"], ["#ffb3da", "#ff1f8e", "#b0005f"], ["#fff0f8", "#ffc0df", "#f37ab7"]];
+  var FORMA = "0,-44 10.6,-14.6 41.8,-13.6 17.1,5.6 25.9,35.6 0,18 -25.9,35.6 -17.1,5.6 -41.8,-13.6 -10.6,-14.6";
+  var constEl = document.getElementById("constelacion");
+  var COLUMNAS = 4;
+  function posicion(i, n) {
+    var angosto = window.innerWidth < 700;
+    if (angosto) return { x: i % 2 ? 68 : 22, y: 80 + i * 170, lado: i % 2 ? "izq" : "der" };
+    var fila = Math.floor(i / COLUMNAS), col = i % COLUMNAS, enFila = Math.min(COLUMNAS, n - fila * COLUMNAS);
+    var x = enFila === 1 ? 40 : 8 + col * (72 / Math.max(1, enFila - 1));
+    var y = 90 + fila * 280 + (col % 2 ? -40 : 90);
+    return { x: x, y: y, lado: "der" };
+  }
+  function constelacion(s) {
+    constEl.textContent = "";
+    var n = s.items.length;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "lineas"); svg.setAttribute("aria-hidden", "true");
+    constEl.append(svg);
+    s.items.forEach(function (t, i) {
+      var pos = posicion(i, n), c = COLORES_ESTRELLA[i % COLORES_ESTRELLA.length];
+      var meta = [t.tipo, t.anio].filter(Boolean).join(" · ");
+      var btn = h("button", { class: "estrella-trabajo lado-" + pos.lado, type: "button", "aria-label": "Abrir " + t.titulo });
+      btn.innerHTML = '<svg class="forma" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="ge' + i + '" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".5" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient></defs><circle r="40" fill="' + c[1] + '" opacity=".35" class="halo"/><polygon points="' + FORMA + '" fill="url(#ge' + i + ')" stroke="#3b0b3f" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -22 Q-3 -31 2 -36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+      btn.append(h("span", { class: "nombre-estrella" },
+        t.etiqueta ? h("span", { class: "label", text: t.etiqueta }) : null,
+        h("b", { text: t.titulo }), meta ? h("span", { class: "m", text: meta }) : null));
+      btn.style.left = pos.x + "%"; btn.style.top = pos.y + "px";
+      btn.style.setProperty("--i", i); btn.dataset.i = i; btn.dataset.color = c[1];
+      btn.addEventListener("mouseenter", function () { constEl.querySelectorAll(".ln").forEach(function (l) { l.classList.toggle("activa", l.dataset.a == i || l.dataset.b == i); }); });
+      btn.addEventListener("mouseleave", function () { constEl.querySelectorAll(".ln.activa").forEach(function (l) { l.classList.remove("activa"); }); });
+      btn.addEventListener("click", function () {
+        var r = btn.querySelector(".forma").getBoundingClientRect();
+        supernova(r.left + r.width / 2, r.top + r.height / 2, c[1]);
+        btn.classList.add("explota");
+        setTimeout(function () { openFicha(t, s.titulo); }, calma ? 0 : 1150);
+        setTimeout(function () { btn.classList.remove("explota"); }, calma ? 0 : 1700);
       });
-      btn.addEventListener("pointerleave", function () { cuerpo.style.setProperty("--ry", "0deg"); });
-    }
-    btn.addEventListener("click", function () {
-      var r = cuerpo.getBoundingClientRect();
-      estallido(r.left + r.width / 2, r.bottom - 10, 22);
-      btn.classList.add("despega");
-      setTimeout(function () { openFicha(t, seccion); }, calma ? 0 : 520);
-      setTimeout(function () { btn.classList.remove("despega"); }, calma ? 0 : 1100);
+      constEl.append(btn);
     });
-    return btn;
+    var ultimo = posicion(n - 1, n);
+    constEl.style.height = (ultimo.y + 150) + "px";
+    constEl.append(h("p", { class: "nombre-const", text: "✦ constelación «" + s.titulo.toLowerCase() + "» ✦" }));
+  }
+  function trazarLineas() {
+    var svg = constEl.querySelector(".lineas"); if (!svg) return;
+    var caja = constEl.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + caja.width + " " + caja.height);
+    svg.innerHTML = "";
+    var ptos = Array.prototype.map.call(constEl.querySelectorAll(".estrella-trabajo"), function (b) {
+      var r = b.querySelector(".forma").getBoundingClientRect();
+      return [r.left + r.width / 2 - caja.left, r.top + r.height / 2 - caja.top];
+    });
+    var ns = "http://www.w3.org/2000/svg";
+    function linea(a, b, clase, ia, ib, k) {
+      var l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]);
+      l.setAttribute("class", "ln " + (clase || "")); l.dataset.a = ia; l.dataset.b = ib;
+      l.style.setProperty("--k", k || 0);
+      svg.append(l);
+    }
+    for (var i = 1; i < ptos.length; i++) linea(ptos[i - 1], ptos[i], "", i - 1, i, i);
+    // estrellitas y líneas sueltas que completan el dibujo
+    var semilla = ptos.length * 7;
+    function azar() { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; }
+    ptos.forEach(function (p, i) {
+      var q = [p[0] + (azar() - .5) * 240, p[1] + (azar() - .5) * 200];
+      if (i === 0 || i === ptos.length - 1) linea(p, q, "tenue", -1, -1, i + 1);
+      for (var k = 0; k < 3; k++) {
+        var c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", p[0] + (azar() - .5) * 320); c.setAttribute("cy", p[1] + (azar() - .5) * 220);
+        c.setAttribute("r", 1.5 + azar() * 2); c.setAttribute("class", "mini"); c.style.setProperty("--k", azar() * 3);
+        svg.append(c);
+      }
+    });
+  }
+  window.addEventListener("resize", function () { if (mundoDlg.open) requestAnimationFrame(trazarLineas); });
+
+  /* ---------- la gran explosión ---------- */
+  var COLORES_EXPLOSION = ["#ffd84d", "#fff27a", "#8fdcff", "#ff1f8e", "#ffc0df", "#ffffff", "#b56cff"];
+  function supernova(x, y, color) {
+    if (calma) return;
+    var capa = mundoDlg.open ? mundoDlg : document.body;
+    function pieza(clase, estilo) { var e = document.createElement("span"); e.className = clase; Object.assign(e.style, estilo); capa.append(e); return e; }
+    var flash = pieza("sn-flash", { left: x + "px", top: y + "px", background: "radial-gradient(circle, #fff 0%, " + color + " 30%, rgba(255,255,255,0) 70%)" });
+    flash.animate([{ transform: "translate(-50%,-50%) scale(.1)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(7)", opacity: 0 }], { duration: 700, easing: "cubic-bezier(.1,.8,.3,1)" }).onfinish = function () { flash.remove(); };
+    [0, 120, 260].forEach(function (d, k) {
+      var anillo = pieza("sn-anillo", { left: x + "px", top: y + "px", borderColor: k === 1 ? color : "#fff" });
+      anillo.animate([{ transform: "translate(-50%,-50%) scale(.1)", opacity: 1 }, { transform: "translate(-50%,-50%) scale(" + (9 + k * 3) + ")", opacity: 0 }], { duration: 900, delay: d, easing: "cubic-bezier(.1,.7,.3,1)", fill: "backwards" }).onfinish = function () { anillo.remove(); };
+    });
+    var tipos = ["sn-estrella", "sn-chispa", "sn-punto"];
+    for (var i = 0; i < 70; i++) {
+      var tipo = tipos[i % 3], tam = tipo === "sn-punto" ? 4 + Math.random() * 6 : 10 + Math.random() * 22;
+      var c = COLORES_EXPLOSION[Math.floor(Math.random() * COLORES_EXPLOSION.length)];
+      var e = pieza(tipo, { left: x + "px", top: y + "px", width: tam + "px", height: tam + "px", background: c, boxShadow: "0 0 10px " + c });
+      var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 380;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist, giro = (Math.random() - .5) * 900;
+      var dur = 1000 + Math.random() * 900;
+      e.animate([
+        { transform: "translate(-50%,-50%) scale(.2) rotate(0deg)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + dx * .8 + "px), calc(-50% + " + dy * .8 + "px)) scale(1.1) rotate(" + giro * .6 + "deg)", opacity: 1, offset: .45 },
+        { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + (dy + 90) + "px)) scale(.3) rotate(" + giro + "deg)", opacity: 0 }
+      ], { duration: dur, delay: Math.random() * 120, easing: "cubic-bezier(.12,.75,.35,1)", fill: "backwards" }).onfinish = (function (el) { return function () { el.remove(); }; })(e);
+    }
+    var contenido = mundoDlg.querySelector(".mundo-inner");
+    if (contenido) contenido.animate([{ transform: "translate(0,0)" }, { transform: "translate(-6px,4px)" }, { transform: "translate(5px,-5px)" }, { transform: "translate(-3px,2px)" }, { transform: "translate(0,0)" }], { duration: 380 });
   }
 
   /* ---------- galería con flechas y deslizar ---------- */
