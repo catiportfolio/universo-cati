@@ -69,7 +69,8 @@
 
     var bio = document.getElementById("bio");
     bio.textContent = "";
-    String(p.bio || "").split(/\n\s*\n/).forEach(function (par) { if (par.trim()) bio.append(h("p", { text: par.trim() })); });
+    if (p.documento && p.documento.length) bio.append(carnet(p));
+    else String(p.bio || "").split(/\n\s*\n/).forEach(function (par) { if (par.trim()) bio.append(h("p", { text: par.trim() })); });
 
     var facts = document.getElementById("facts");
     facts.textContent = "";
@@ -99,6 +100,32 @@
     line("YouTube", p.youtube, true); line("Mi CV", p.cv, true);
     if (!ul.children.length) ul.append(h("li", { class: "empty", text: "Muy pronto vas a encontrar acá cómo escribirme." }));
 
+  }
+  /* ---------- documento intergaláctico ---------- */
+  function carnet(p) {
+    var nombre = ((p.documento.filter(function (d) { return d.titulo === "Nombre"; })[0] || {}).dato || "Cati").toUpperCase();
+    var filas = h("dl", { class: "doc-datos" });
+    p.documento.forEach(function (d) { if (d.titulo || d.dato) filas.append(h("div", { class: "doc-fila" + (d.dato && d.dato.length > 40 ? " ancha" : "") }, h("dt", { text: d.titulo }), h("dd", { text: d.dato }))); });
+    var mrz = ("CAT<<" + nombre.replace(/[^A-Z]+/g, "<") + "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0, 44);
+    var doc = h("div", { class: "carnet", tabindex: "0", "aria-label": "Documento intergaláctico de " + nombre },
+      h("div", { class: "doc-cabeza" }, h("span", { class: "doc-escudo", "aria-hidden": "true", text: "✦" }),
+        h("div", {}, h("b", { text: "Documento intergaláctico" }), h("small", { text: "Universo Cati · Confederación de planetas rosas" })),
+        h("span", { class: "doc-num", text: "N.º 23-PD-2026" })),
+      h("div", { class: "doc-cuerpo" },
+        h("div", { class: "doc-foto" }, h("img", { src: "/images/personaje/cati-alien.webp", alt: "Foto del documento: Cati extraterrestre" })),
+        filas),
+      h("div", { class: "doc-pie" }, h("span", { class: "doc-sello", text: "Visa terrícola aprobada ✦" }), h("span", { class: "doc-firma", text: "Cati" })),
+      h("p", { class: "doc-mrz", "aria-hidden": "true", text: mrz }),
+      h("span", { class: "holo", "aria-hidden": "true" }));
+    if (!calma && mouse) {
+      doc.addEventListener("pointermove", function (e) {
+        var r = doc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        doc.style.setProperty("--rx", ((.5 - y) * 10).toFixed(1) + "deg"); doc.style.setProperty("--ry", ((x - .5) * 12).toFixed(1) + "deg");
+        doc.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); doc.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+      });
+      doc.addEventListener("pointerleave", function () { doc.style.setProperty("--rx", "0deg"); doc.style.setProperty("--ry", "0deg"); });
+    }
+    return doc;
   }
   function copy(text, btn) {
     try {

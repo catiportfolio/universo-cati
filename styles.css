@@ -658,3 +658,30 @@ dialog::backdrop { background: rgba(59, 11, 63, .55); backdrop-filter: blur(4px)
 .ovni-reparto .haz { position: absolute; z-index: 1; left: 18%; right: 18%; top: 55%; transform-origin: 50% 0; scale: 1 0; opacity: 0; transition: scale .5s ease-out, opacity .5s;
   background: linear-gradient(to bottom, rgba(255, 246, 190, .85), rgba(255, 220, 240, .35) 60%, rgba(255, 255, 255, 0)); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
 .ovni-reparto.luz-on .haz { scale: 1 1; opacity: 1; }
+
+/* ---------- documento intergaláctico ---------- */
+.carnet { position: relative; overflow: hidden; isolation: isolate; max-width: 640px; border-radius: 22px; border: 3px solid var(--texto); box-shadow: 8px 8px 0 var(--texto);
+  background: linear-gradient(135deg, #fff7fb 0%, #f3efff 45%, #eaf7fc 100%); color: var(--texto); padding: 18px 20px 14px; outline: none;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease; }
+.carnet::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background: repeating-radial-gradient(circle at 85% 20%, rgba(243, 156, 198, .25) 0 2px, transparent 2px 14px); }
+.carnet:hover .holo, .carnet:focus-visible .holo { opacity: .9; }
+.carnet .holo { border-radius: inherit; opacity: .35; }
+.doc-cabeza { display: flex; align-items: center; gap: 12px; border-bottom: 2px dashed rgba(59, 11, 63, .3); padding-bottom: 10px; }
+.doc-escudo { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; font-size: 20px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--texto); }
+.doc-cabeza b { display: block; font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(15px, 1.8vw, 20px); color: var(--pink); }
+.doc-cabeza small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.doc-num { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.doc-cuerpo { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px; padding-top: 14px; }
+.doc-foto { align-self: start; border-radius: 12px; overflow: hidden; border: 2px solid var(--texto); background: linear-gradient(160deg, #ffd6ea, #cfe3ff); aspect-ratio: 3 / 4; }
+.doc-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.doc-datos { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.doc-fila.ancha { grid-column: 1 / -1; }
+.doc-fila dt { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--pink); }
+.doc-fila dd { margin: 1px 0 0; font-family: var(--f-serif); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.15; }
+.doc-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.doc-sello { border: 3px solid var(--pink); color: var(--pink); border-radius: 10px; padding: 4px 12px; font-family: var(--f-poster); font-weight: 900; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; rotate: -6deg; opacity: .85; }
+.doc-firma { font-family: var(--f-poster); font-weight: 900; font-size: 26px; color: var(--texto); rotate: -4deg; border-bottom: 2px solid var(--texto); padding: 0 16px; }
+.doc-mrz { margin: 10px 0 0; font-family: var(--f-type); font-size: 12px; letter-spacing: .18em; white-space: nowrap; overflow: hidden; opacity: .55; }
+@media (max-width: 560px) { .doc-cuerpo { grid-template-columns: minmax(0, 1fr); } .doc-foto { width: 120px; } .doc-datos { grid-template-columns: minmax(0, 1fr); } .doc-num { display: none; } }
+@media (prefers-reduced-motion: reduce) { .carnet { transition: none; } }

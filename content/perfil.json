@@ -49,5 +49,43 @@
     "Sé manejar naves. Y cámaras.",
     "¿Me cebás un mate? En mi planeta no hay."
   ],
-  "roles": "Productora, directora, fotógrafa, modelo y guionista."
+  "roles": "Productora, directora, fotógrafa, modelo y guionista.",
+  "documento": [
+    {
+      "titulo": "Nombre",
+      "dato": "Catalina Vega"
+    },
+    {
+      "titulo": "Edad",
+      "dato": "23 años terrestres"
+    },
+    {
+      "titulo": "Planeta de origen",
+      "dato": "Puerto Deseado, Santa Cruz"
+    },
+    {
+      "titulo": "Base actual",
+      "dato": "Buenos Aires, Tierra"
+    },
+    {
+      "titulo": "Estudios",
+      "dato": "3.er año · Gestión de Medios y Entretenimiento · UADE"
+    },
+    {
+      "titulo": "Ocupación",
+      "dato": "Productora, directora, fotógrafa, modelo y guionista"
+    },
+    {
+      "titulo": "Rasgos",
+      "dato": "Curiosa · social · muy visual"
+    },
+    {
+      "titulo": "Se alimenta de",
+      "dato": "Moda, desfiles, fotografía, películas y videos"
+    },
+    {
+      "titulo": "Misión",
+      "dato": "Crear para expresarme, conectar y contar historias desde mi propia mirada."
+    }
+  ]
 }
