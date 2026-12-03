@@ -103,7 +103,6 @@
   }
   /* ---------- documento intergaláctico ---------- */
   function carnet(p) {
-    var nombre = ((p.documento.filter(function (d) { return d.titulo === "Nombre"; })[0] || {}).dato || "Cati").toUpperCase();
     var filas = h("dl", { class: "doc-datos" });
     p.documento.forEach(function (d) {
       if (!(d.titulo || d.dato)) return;
@@ -123,25 +122,7 @@
       tapas.forEach(function (t, i) { setTimeout(function () { if (t.classList.contains("abierta") !== abrir) t.click(); }, calma ? 0 : i * 110); });
       todo.textContent = abrir ? "volver a tapar" : "destapar todo";
     });
-    var mrz = ("CAT<<" + nombre.replace(/[^A-Z]+/g, "<") + "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0, 44);
-    var doc = h("div", { class: "carnet", tabindex: "0", "aria-label": "Documento intergaláctico de " + nombre },
-      h("div", { class: "doc-cabeza" }, h("span", { class: "doc-escudo", "aria-hidden": "true", text: "✦" }),
-        h("div", {}, h("b", { text: "Documento intergaláctico" }), h("small", { text: "Universo Cati · Confederación de planetas rosas" })),
-        h("span", { class: "doc-num", text: "N.º 23-PD-2026" })),
-      h("div", { class: "doc-cuerpo" },
-        h("div", { class: "doc-foto-col" }, h("div", { class: "doc-foto" }, h("img", { src: "/images/personaje/cati-alien-cabeza.webp", alt: "Foto carnet de Cati extraterrestre" })), todo),
-        filas),
-      h("div", { class: "doc-pie" }, h("span", { class: "doc-sello", text: "Visa terrícola aprobada ✦" }), h("span", { class: "doc-firma", text: "Cati" })),
-      h("p", { class: "doc-mrz", "aria-hidden": "true", text: mrz }),
-      h("span", { class: "holo", "aria-hidden": "true" }));
-    if (!calma && mouse) {
-      doc.addEventListener("pointermove", function (e) {
-        var r = doc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        doc.style.setProperty("--rx", ((.5 - y) * 10).toFixed(1) + "deg"); doc.style.setProperty("--ry", ((x - .5) * 12).toFixed(1) + "deg");
-        doc.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); doc.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
-      });
-      doc.addEventListener("pointerleave", function () { doc.style.setProperty("--rx", "0deg"); doc.style.setProperty("--ry", "0deg"); });
-    }
+    var doc = h("div", { class: "tiras" }, filas, todo);
     return doc;
   }
   function copy(text, btn) {
