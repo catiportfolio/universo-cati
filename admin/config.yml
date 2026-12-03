@@ -30,6 +30,7 @@ collections:
             fields:
               - { label: Nombre de la sección, name: titulo, widget: string }
               - { label: Frase debajo del nombre, name: bajada, widget: string, required: false }
+              - { label: "Cómo se muestra", name: estilo, widget: select, required: false, options: [{ label: "Constelación de estrellas", value: "" }, { label: "Muro de fotos que caen de los ovnis", value: "muro" }] }
               - label: Trabajos
                 name: trabajos
                 widget: list
@@ -42,6 +43,28 @@ collections:
                   - { label: Etiqueta rosa, name: etiqueta, widget: string, required: false, hint: "Ej: Nuevo, Idea, 134 mil vistas" }
                   - { label: Imagen de tapa, name: imagen, widget: image, required: false }
                   - { label: Más fotos (galería), name: galeria, widget: list, required: false, field: { label: Foto, name: foto, widget: image }, hint: "Se ven al abrir el trabajo, pasándolas con flechas." }
+                  - { label: "Vista especial", name: especial, widget: select, required: false, options: ["abuelo", "cronica"], hint: "No tocar: lo usa la página para el abuelo y Crónica." }
+                  - { label: "Campaña: texto chiquito de arriba", name: etiquetaCampana, widget: string, required: false }
+                  - { label: "Campaña: lema", name: lema, widget: string, required: false }
+                  - label: "Campaña: datos"
+                    name: datos
+                    widget: list
+                    required: false
+                    summary: "{{fields.titulo}}: {{fields.dato}}"
+                    fields:
+                      - { label: Título, name: titulo, widget: string }
+                      - { label: Dato, name: dato, widget: string }
+                  - label: "Campaña: grupos de referencias"
+                    name: referencias
+                    widget: list
+                    required: false
+                    summary: "{{fields.nombre}}"
+                    hint: "Cada grupo es un botón. En el concepto, escribí [palabra|id] para que esa palabra muestre el grupo."
+                    fields:
+                      - { label: "id (sin espacios)", name: id, widget: string }
+                      - { label: Nombre del botón, name: nombre, widget: string }
+                      - { label: Fotos, name: fotos, widget: list, field: { label: Foto, name: foto, widget: image } }
+                      - { label: Notas de cada foto, name: notas, widget: list, required: false }
                   - { label: "Marca (para campañas)", name: marca, widget: string, required: false }
                   - { label: "Mi rol", name: rol, widget: string, required: false, hint: "Ej: Productora y directora" }
                   - { label: "Concepto (para campañas)", name: concepto, widget: text, required: false, hint: "Aparece destacado en un recuadro." }
@@ -84,7 +107,14 @@ collections:
           - { label: Frase de presentación, name: frase, widget: string }
           - { label: "Lo que hago (debajo de la frase)", name: roles, widget: string, required: false }
           - { label: Cita en rosa, name: cita, widget: string, required: false }
-          - { label: Sobre mí, name: bio, widget: text }
+          - { label: Sobre mí (texto largo, de respaldo), name: bio, widget: text, required: false }
+          - label: "Sobre mí: tiras que se dan vuelta"
+            name: documento
+            widget: list
+            summary: "{{fields.titulo}}: {{fields.dato}}"
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Dato, name: dato, widget: string }
           - label: Mis planetas (datos rápidos)
             name: datos
             widget: list
