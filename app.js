@@ -105,14 +105,31 @@
   function carnet(p) {
     var nombre = ((p.documento.filter(function (d) { return d.titulo === "Nombre"; })[0] || {}).dato || "Cati").toUpperCase();
     var filas = h("dl", { class: "doc-datos" });
-    p.documento.forEach(function (d) { if (d.titulo || d.dato) filas.append(h("div", { class: "doc-fila" + (d.dato && d.dato.length > 40 ? " ancha" : "") }, h("dt", { text: d.titulo }), h("dd", { text: d.dato }))); });
+    p.documento.forEach(function (d) {
+      if (!(d.titulo || d.dato)) return;
+      var tapa = h("button", { class: "tapa", type: "button", "aria-pressed": "false", "aria-label": "Destapar " + d.titulo },
+        h("span", { class: "cara frente", "aria-hidden": "true" }, h("span", { text: "✦ tocá ✦" })),
+        h("span", { class: "cara dorso", text: d.dato }));
+      tapa.addEventListener("click", function (e) {
+        var on = tapa.classList.toggle("abierta"); tapa.setAttribute("aria-pressed", on ? "true" : "false");
+        tapa.setAttribute("aria-label", (on ? "" : "Destapar ") + d.titulo + (on ? ": " + d.dato : ""));
+        if (on && e.clientX) estallido(e.clientX, e.clientY, 10);
+      });
+      filas.append(h("div", { class: "doc-fila" + (d.dato && d.dato.length > 40 ? " ancha" : "") }, h("dt", { text: d.titulo }), h("dd", {}, tapa)));
+    });
+    var todo = h("button", { class: "doc-todo", type: "button", text: "destapar todo" });
+    todo.addEventListener("click", function () {
+      var tapas = filas.querySelectorAll(".tapa"), abrir = Array.prototype.some.call(tapas, function (t) { return !t.classList.contains("abierta"); });
+      tapas.forEach(function (t, i) { setTimeout(function () { if (t.classList.contains("abierta") !== abrir) t.click(); }, calma ? 0 : i * 110); });
+      todo.textContent = abrir ? "volver a tapar" : "destapar todo";
+    });
     var mrz = ("CAT<<" + nombre.replace(/[^A-Z]+/g, "<") + "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0, 44);
     var doc = h("div", { class: "carnet", tabindex: "0", "aria-label": "Documento intergaláctico de " + nombre },
       h("div", { class: "doc-cabeza" }, h("span", { class: "doc-escudo", "aria-hidden": "true", text: "✦" }),
         h("div", {}, h("b", { text: "Documento intergaláctico" }), h("small", { text: "Universo Cati · Confederación de planetas rosas" })),
         h("span", { class: "doc-num", text: "N.º 23-PD-2026" })),
       h("div", { class: "doc-cuerpo" },
-        h("div", { class: "doc-foto" }, h("img", { src: "/images/personaje/cati-alien.webp", alt: "Foto del documento: Cati extraterrestre" })),
+        h("div", { class: "doc-foto-col" }, h("div", { class: "doc-foto" }, h("img", { src: "/images/personaje/cati-alien-cabeza.webp", alt: "Foto carnet de Cati extraterrestre" })), todo),
         filas),
       h("div", { class: "doc-pie" }, h("span", { class: "doc-sello", text: "Visa terrícola aprobada ✦" }), h("span", { class: "doc-firma", text: "Cati" })),
       h("p", { class: "doc-mrz", "aria-hidden": "true", text: mrz }),
