@@ -180,6 +180,7 @@
     var cont = document.getElementById("trabajos");
     var escena = document.getElementById("sistema-solar");
     escena.querySelectorAll(".mundo-btn").forEach(function (n) { n.remove(); });
+    secciones.forEach(function (s) { (s.trabajos || []).forEach(function (t) { if (t && t.especial === "abuelo") leerVistas(t); }); });
     SECCIONES = secciones.map(function (s) {
       return { titulo: s.titulo, bajada: s.bajada, estilo: s.estilo, items: (s.trabajos || []).filter(function (t) { return t && t.titulo; }) };
     }).filter(function (s) { return s.items.length; });
@@ -526,11 +527,19 @@
   function limpiarEspecial() { espTimers.forEach(clearInterval); espTimers.forEach(clearTimeout); espTimers = []; }
   espDlg.addEventListener("close", limpiarEspecial);
   function pal(texto, clave) { return h("span", { class: "pal", tabindex: "0", "data-c": clave, text: texto }); }
+  var VISTAS = { texto: "135 mil vistas", numero: 135000 };
+  function leerVistas(t) {
+    var m = String(t.etiqueta || "").match(/([\d.,]+)\s*(mil)?/i);
+    if (!m) return;
+    var n = parseFloat(m[1].replace(/\./g, "").replace(",", ".")); if (m[2]) n *= 1000;
+    if (n > 0) VISTAS = { texto: t.etiqueta, numero: Math.round(n) };
+  }
   function abrirAbuelo(t) {
+    leerVistas(t);
     limpiarEspecial(); espBody.textContent = "";
     var link = safeUrl(t.link);
     var relato = h("p", { class: "relato" }, "Mi abuelo cuenta a cámara la noche en que ", pal("vio un ovni", "ovni"), " en nuestro pueblo, ", pal("Puerto Deseado", "pueblo"),
-      ", Santa Cruz. Él ", pal("me pidió que lo filme", "rec"), " para contar su historia, y yo con gusto lo hice. Hoy tiene ", pal("134 mil vistas", "vistas"), ".");
+      ", Santa Cruz. Él ", pal("me pidió que lo filme", "rec"), " para contar su historia, y yo con gusto lo hice. Hoy tiene ", pal(VISTAS.texto, "vistas"), ".");
     var cielo = h("div", { class: "cielo-noche" });
     var est = h("div", { class: "estrellas-noche", "aria-hidden": "true" });
     for (var i = 0; i < 60; i++) { var s = h("i"); s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 60 + "%"; s.style.animationDelay = Math.random() * 3 + "s"; est.append(s); }
@@ -552,14 +561,14 @@
       cielo.querySelectorAll(".capa").forEach(function (k) { k.classList.toggle("on", k.dataset.c === c); });
       limpiarEspecial();
       if (c === "rec") { var seg = 0, tc = cielo.querySelector(".tc"); espTimers.push(setInterval(function () { seg++; tc.textContent = "00:" + String(Math.floor(seg / 60)).padStart(2, "0") + ":" + String(seg % 60).padStart(2, "0"); }, 1000)); }
-      if (c === "vistas") { var n = 0, el = cielo.querySelector(".cuenta"); var iv = setInterval(function () { n = Math.min(134000, n + 2900); el.textContent = n.toLocaleString("es-AR"); if (n >= 134000) clearInterval(iv); }, calma ? 1 : 20); espTimers.push(iv); }
+      if (c === "vistas") { var n = 0, el = cielo.querySelector(".cuenta"); var iv = setInterval(function () { n = Math.min(VISTAS.numero, n + Math.ceil(VISTAS.numero / 46)); el.textContent = n.toLocaleString("es-AR"); if (n >= VISTAS.numero) clearInterval(iv); }, calma ? 1 : 20); espTimers.push(iv); }
     }
     espBody.querySelectorAll(".pal").forEach(function (p) { ["mouseenter", "click", "focus"].forEach(function (ev) { p.addEventListener(ev, function () { mostrar(p.dataset.c); }); }); });
     abrirDialogo(espDlg); mostrar("ovni");
   }
   function abrirCronica(t) {
     limpiarEspecial(); espBody.textContent = "";
-    var FR = ["¡Hola! Sí, soy de Puerto Deseado.", "Mi abuelo vio un ovni y me pidió que lo filmara.", "Lo subí a YouTube… ¡y ya tiene 134 mil vistas!", "Ahora estoy escribiendo una peli sobre eso. Es una comedia, obvio."];
+    var FR = ["¡Hola! Sí, soy de Puerto Deseado.", "Mi abuelo vio un ovni y me pidió que lo filmara.", "Lo subí a YouTube… ¡y ya tiene " + VISTAS.texto + "!", "Ahora estoy escribiendo una peli sobre eso. Es una comedia, obvio."];
     var src = safeUrl(t.imagen) || "/images/uploads/cronica-cati-alien.jpg", link = safeUrl(t.link);
     var globo = h("p", { class: "globo-tv", role: "status", "aria-live": "polite" }), ap = h("span", { class: "aplauso", text: "APLAUSOS" }), flash = h("div", { class: "flash-tv" });
     var tele = h("div", { class: "tele" }, h("img", { src: src, alt: "Cati extraterrestre en un programa de televisión" }), h("div", { class: "foco", "aria-hidden": "true" }),
