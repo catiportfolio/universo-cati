@@ -96,7 +96,7 @@
       ul.append(h("li", {}, h("span", { class: "lbl", text: lbl }), v,
         isLink ? null : h("button", { class: "mini", type: "button", onclick: function (e) { copy(val, e.currentTarget); } }, "copiar")));
     }
-    line("Mail", p.mail); line("Teléfono", p.telefono); line("Instagram", p.instagram, true);
+    line("Mail", p.mail); line("Teléfono", p.telefono); line("Instagram", p.instagram);
     line("YouTube", p.youtube, true); line("Mi CV", p.cv, true);
     if (!ul.children.length) ul.append(h("li", { class: "empty", text: "Muy pronto vas a encontrar acá cómo escribirme." }));
 
@@ -106,23 +106,9 @@
     var filas = h("dl", { class: "doc-datos" });
     p.documento.forEach(function (d) {
       if (!(d.titulo || d.dato)) return;
-      var tapa = h("button", { class: "tapa", type: "button", "aria-pressed": "false", "aria-label": "Destapar " + d.titulo },
-        h("span", { class: "cara frente", "aria-hidden": "true" }, h("span", { text: "✦ tocá ✦" })),
-        h("span", { class: "cara dorso", text: d.dato }));
-      tapa.addEventListener("click", function (e) {
-        var on = tapa.classList.toggle("abierta"); tapa.setAttribute("aria-pressed", on ? "true" : "false");
-        tapa.setAttribute("aria-label", (on ? "" : "Destapar ") + d.titulo + (on ? ": " + d.dato : ""));
-        if (on && e.clientX) estallido(e.clientX, e.clientY, 10);
-      });
-      filas.append(h("div", { class: "doc-fila" + (d.dato && d.dato.length > 40 ? " ancha" : "") }, h("dt", { text: d.titulo }), h("dd", {}, tapa)));
+      filas.append(h("div", { class: "doc-fila" + (d.dato && d.dato.length > 40 ? " ancha" : "") }, h("dt", { text: d.titulo }), h("dd", { class: "dato-visible", text: d.dato })));
     });
-    var todo = h("button", { class: "doc-todo", type: "button", text: "destapar todo" });
-    todo.addEventListener("click", function () {
-      var tapas = filas.querySelectorAll(".tapa"), abrir = Array.prototype.some.call(tapas, function (t) { return !t.classList.contains("abierta"); });
-      tapas.forEach(function (t, i) { setTimeout(function () { if (t.classList.contains("abierta") !== abrir) t.click(); }, calma ? 0 : i * 110); });
-      todo.textContent = abrir ? "volver a tapar" : "destapar todo";
-    });
-    var doc = h("div", { class: "tiras" }, filas, todo);
+    var doc = h("div", { class: "tiras" }, filas);
     return doc;
   }
   function copy(text, btn) {
@@ -572,7 +558,7 @@
   }
   function abrirCronica(t) {
     limpiarEspecial(); espBody.textContent = "";
-    var FR = ["¡Hola! Sí, soy de Puerto Deseado.", "Mi abuelo vio un ovni y me pidió que lo filmara.", "Lo subí a YouTube… ¡y ya tiene " + VISTAS.texto + "!", "Ahora estoy escribiendo una peli sobre eso. Es una comedia, obvio."];
+    var FR = ["Mi abuelo vio un ovni y me pidió que lo filmara.", "Lo subí a YouTube… ¡y ya tiene " + VISTAS.texto + "!", "Ahora estoy escribiendo una peli sobre eso. Es una comedia, obvio.", "Lo más lindo fue compartirlo con mi abuelo."];
     var src = safeUrl(t.imagen) || "/images/uploads/cronica-cati-alien.jpg", link = safeUrl(t.link);
     var globo = h("p", { class: "globo-tv", role: "status", "aria-live": "polite" }), ap = h("span", { class: "aplauso", text: "APLAUSOS" }), flash = h("div", { class: "flash-tv" });
     var tele = h("div", { class: "tele" }, h("img", { src: src, alt: "Cati extraterrestre en un programa de televisión" }), h("div", { class: "foco", "aria-hidden": "true" }),

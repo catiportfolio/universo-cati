@@ -134,6 +134,6 @@ collections:
             hint: "Lo que dice Cati extraterrestre en el globito cuando la tocan. La primera es el saludo."
           - { label: Mail, name: mail, widget: string, required: false }
           - { label: Teléfono, name: telefono, widget: string, required: false }
-          - { label: Instagram (link), name: instagram, widget: string, required: false }
+          - { label: "Instagram (ej: @catiportfolio_)", name: instagram, widget: string, required: false }
           - { label: Canal de YouTube (link), name: youtube, widget: string, required: false }
           - { label: CV (link a Canva o Drive), name: cv, widget: string, required: false }
