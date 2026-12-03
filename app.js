@@ -542,7 +542,7 @@
     leerVistas(t);
     limpiarEspecial(); espBody.textContent = "";
     var link = safeUrl(t.link);
-    var relato = h("p", { class: "relato" }, "Mi abuelo cuenta a cámara la noche en que ", pal("vio un ovni", "ovni"), " en nuestro pueblo, ", pal("Puerto Deseado", "pueblo"),
+    var relato = h("p", { class: "relato" }, "Mi abuelo cuenta a cámara la noche en que ", pal("vio un ovni", "ovni"), " en ", pal("Puerto Deseado", "pueblo"),
       ", Santa Cruz. Él ", pal("me pidió que lo filme", "rec"), " para contar su historia, y yo con gusto lo hice. Hoy tiene ", pal(VISTAS.texto, "vistas"), ".");
     var cielo = h("div", { class: "cielo-noche" });
     var est = h("div", { class: "estrellas-noche", "aria-hidden": "true" });
