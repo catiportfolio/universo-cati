@@ -90,7 +90,9 @@ collections:
           - { label: Título, name: titulo, widget: string }
           - { label: Estado, name: estado, widget: string, required: false, hint: "Ej: En escritura, En rodaje, Estreno 2027" }
           - { label: Tipo, name: tipo, widget: string, required: false }
-          - { label: Sinopsis, name: sinopsis, widget: text }
+          - { label: "Frases del afiche (una por renglón)", name: sinopsis, widget: text }
+          - { label: "Mi rol en la peli", name: roles, widget: string, required: false }
+          - { label: "Temas (etiquetitas)", name: temas, widget: list, required: false }
           - { label: Imagen, name: imagen, widget: image, required: false, hint: "Opcional. Si no ponés imagen, se muestra el dibujo del ovni." }
           - { label: Link, name: link, widget: string, required: false }
           - { label: Texto del botón, name: textoLink, widget: string, required: false }

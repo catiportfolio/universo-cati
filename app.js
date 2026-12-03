@@ -153,6 +153,10 @@
     if (d.estado) meta.append(h("b", { text: d.estado }));
     if (d.tipo) meta.append(d.tipo);
     document.getElementById("f-text").textContent = d.sinopsis || "";
+    var roles = document.getElementById("f-roles"); roles.textContent = d.roles || ""; roles.hidden = !d.roles;
+    var temas = document.getElementById("f-temas"); temas.textContent = "";
+    (d.temas || []).forEach(function (t) { if (t) temas.append(h("li", { text: t })); });
+    temas.hidden = !temas.children.length;
     var link = safeUrl(d.link), lp = document.getElementById("f-link");
     lp.textContent = "";
     if (link) lp.append(h("a", { class: "btn", href: link, target: "_blank", rel: "noopener" }, (d.textoLink || "Ver más") + " →"));
